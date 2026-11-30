@@ -1323,7 +1323,7 @@ Standortberechtigung wird benötigt, um die aktuelle Wi-Fi-SSID zu lesen. Dies i
   <!-- Passkey Backup Settings -->
   <string name="passkeys_backup_eligibility_title">Synchronisierung von Passkeys erlauben</string>
   <string name="passkeys_backup_eligibility_summary">Teilt Websites mit, dass Passkeys auf andere Geräte kopiert werden können, z. B. durch die Synchronisierung der Datenbank. Einige Websites behandeln solche Passkeys anders.</string>
-  <string name="passkeys_backup_state_title">Passwörter als synchronisiert melden</string>
+  <string name="passkeys_backup_state_title">Passkeys als synchronisiert melden</string>
   <string name="passkeys_backup_state_summary">Teilt Websites mit, dass Passkeys gesichert oder mit anderen Geräten synchronisiert werden. Aktivieren, wenn die Datenbank synchronisiert oder gesichert wird.</string>
   <!-- Passkey User Verification -->
   <string name="passkeys_force_user_verification_when_preferred_title">Benutzerüberprüfung erzwingen, wenn bevorzugt</string>

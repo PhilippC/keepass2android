@@ -531,11 +531,11 @@
   <string name="no_thanks">それほど気に入っていません</string>
   <string name="donate_title">Keepass2Android に寄付する</string>
   <string name="donate_author_description">ドイツ、カールスルーエ\n趣味開発者</string>
-  <string name="donate_open_source_info">Keepass2Android は自由かつオープンソース (GPLv3) であり、私は空き時間に開発を行っています - もし便利だと思っていただけたなら、ご寄付をいただけると継続の助けになります。ありがとう!</string>
+  <string name="donate_open_source_info">Keepass2Android は無料のオープンソース (GPLv3) アプリで、広告も有料機能もありません。私が空き時間に開発しています。もしお役に立てたなら、ご寄付いただけると開発を続ける助けになります。ありがとうございます!</string>
   <string name="donate_intro">もし私とばったり出くわしたなら、飲みに行こうと誘っていただけますか? オンラインでそのようにするのはいかがでしょうか。</string>
   <string name="donate_intro2">ビール片手に開発するのはけしからん、って? じゃあ、コーラとポテトならどうですか?</string>
   <!-- %1$s (label) is not shown, only the price -->
-  <string name="donate_thank_you"></string>
+  <string name="donate_thank_you">ありがとうございます :-) 寄付のオプションは表示設定で非表示にできることをご存じでしたか?グレーアウトしている場合は、有効になるまでしばらく Keepass2Android をご利用ください。</string>
   <string name="enter_http_login_title">WebDav のログイン情報を入力:</string>
   <string name="hint_http_url">フォルダーまたはファイルの URL (例: mycloud.me.com/webdav/)</string>
   <string name="enter_owncloud_login_title">OwnCloud のログイン情報を入力:</string>

@@ -766,7 +766,7 @@ Notificació per indicar que una sincronització es fa en segon pla.</string>
   <string name="cleartextTrafficPermitted_summary">Les connexions HTTP no són segures. Només activa-ho si tens altres mesures de seguretat implementades.</string>
   <string-array name="ChangeLog_1_15_net">
     <item>Update to Target SDK version 36</item>
-    <item></item>
+    <item>Millores en la gestió d\'URL per a WebDav amb caràcters no ASCII</item>
     <item>Improvements to OneDrive Authentication</item>
     <item>Minor bug fixes</item>
   </string-array>
