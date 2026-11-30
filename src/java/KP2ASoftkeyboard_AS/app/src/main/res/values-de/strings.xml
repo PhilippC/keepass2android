@@ -116,17 +116,17 @@
     <!-- Instruction to touch the bubble to start typing -->
     <string name="touch_to_finish">Hier berühren, um diesen Hinweis zu schließen und mit dem Tippen zu beginnen!</string>
     <!-- Tutorial tip 1 - The keyboard opens any time you touch a text field -->
-    <string name="tip_to_open_keyboard"><b>\"Die Tastatur wird immer dann geöffnet, wenn Sie ein Textfeld berühren.\"</b></string>
+    <string name="tip_to_open_keyboard"><b>\"Die Tastatur wird immer dann geöffnet, wenn du ein Textfeld anklickst.\"</b></string>
     <!-- Tutorial tip 2 - Touch and hold a key to view accents (examples) -->
-    <string name="tip_to_view_accents"><b>\"Halten Sie eine Taste gedrückt, um Akzente anzuzeigen\"\n\"(ø, ö, ô, ó usw.).\"</b></string>
+    <string name="tip_to_view_accents"><b>Halte eine Taste gedrückt, um Akzente anzuzeigen\n(ø, ö, ô, ó usw.)</b></string>
     <!-- Tutorial tip 3 - How to switch to number/symbol keyboard -->
-    <string name="tip_to_open_symbols"><b>„Wechseln Sie zu Ziffern und Symbolen, indem Sie diese Taste berühren.“</b></string>
+    <string name="tip_to_open_symbols"><b>Wechsle zu Ziffern und Symbolen, indem du diese Taste anklickst.</b></string>
     <!-- Tutorial tip 4 - How to switch back to alphabet keyboard -->
-    <string name="tip_to_close_symbols"><b>„Durch erneutes Drücken dieser Taste gelangen Sie zurück zu den Buchstaben.“</b></string>
+    <string name="tip_to_close_symbols"><b>Durch erneutes Anklicken dieser Taste gelangst du zurück zu den Buchstaben</b></string>
     <!-- Tutorial tip 5 - How to launch keyboard settings -->
-    <string name="tip_to_launch_settings"><b>„Halten Sie diese Taste gedrückt, um die Tastatureinstellungen, wie beispielsweise die automatische Vervollständigung, zu ändern.“</b></string>
+    <string name="tip_to_launch_settings"><b>Halte diese Taste gedrückt, um die Tastatureinstellungen, wie beispielsweise die automatische Vervollständigung, zu ändern</b></string>
     <!-- Tutorial tip 6 - Done with the tutorial -->
-    <string name="tip_to_start_typing"><b>„Probieren Sie es aus!“</b></string>
+    <string name="tip_to_start_typing"><b>Probier es aus!</b></string>
     <!-- Label for soft enter key when it performs GO action.  Must be short to fit on key! -->
     <string name="label_go_key">Los</string>
     <!-- Label for soft enter key when it performs NEXT action.  Must be short to fit on key! -->
@@ -150,23 +150,23 @@
     <!-- Message that gets put at the top of the warning dialog if the user is attempting to use
          voice input in a currently unsupported locale. Voice input will work for such a user,
          but it will only recognize them in English. -->
-    <string name="voice_warning_locale_not_supported">Spracheingaben werden derzeit nicht für Ihre Sprache unterstützt, funktionieren jedoch in Englisch.</string>
+    <string name="voice_warning_locale_not_supported">Spracheingaben werden derzeit nicht für deine Sprache unterstützt, funktionieren jedoch in Englisch.</string>
     <!-- Message of the warning dialog that shows when a user initiates voice input for
          the first time, or turns it on in settings. -->
     <string name="voice_warning_may_not_understand">Die Spracheingabe ist eine Funktion im Versuchsstadium, die die vernetzte Spracherkennung von Google verwendet.</string>
     <!-- An additional part of the warning dialog for voice input that only shows when the user
          actually initiates voice input, rather than just turning it on in settings. -->
-    <string name="voice_warning_how_to_turn_off">Wenn Sie die Spracheingabe deaktivieren möchten, rufen Sie die Tastatureinstellungen auf.</string>
+    <string name="voice_warning_how_to_turn_off">Um die Spracheingabe zu deaktivieren, rufe die Tastatureinstellungen auf.</string>
     <!-- Message to show when user clicks the swiping hint (which says
         "Swipe across keyboard to speak"). Also shown when enabling settings. -->
-    <string name="voice_hint_dialog_message">Um die Spracheingabe zu verwenden, drücken Sie die Mikrofontaste oder ziehen Sie Ihren Finger über die Bildschirmtastatur.</string>
+    <string name="voice_hint_dialog_message">Um die Spracheingabe zu verwenden, drücke die Mikrofontaste oder ziehe deinen Finger über die Bildschirmtastatur.</string>
     <!-- Short message to tell the user the system is ready for them to speak. -->
     <string name="voice_listening">Jetzt sprechen</string>
     <!-- Short message shown after the user finishes speaking. -->
     <string name="voice_working">Vorgang läuft</string>
     <!-- Short message shown before the user should speak. -->
     <!-- Short message shown when a generic error occurs. -->
-    <string name="voice_error">Fehler. Versuchen Sie es erneut.</string>
+    <string name="voice_error">Fehler. Bitte erneut versuchen.</string>
     <!-- Short message shown for a network error. -->
     <string name="voice_network_error">Keine Verbindung</string>
     <!-- Short message shown for a network error where the utterance was really long,
@@ -184,7 +184,7 @@
 	search is not installed. -->
     <string name="voice_not_installed">Sprachsuche nicht installiert</string>
     <!-- Short hint shown in candidate view to explain voice input. -->
-    <string name="voice_swipe_hint"><b>„Hinweis:“</b>„ Ziehen Sie zum Sprechen den Finger über die Tastatur.“</string>
+    <string name="voice_swipe_hint"><b>Hinweis:</b> Ziehe zum Sprechen den Finger über die Tastatur.</string>
     <!-- Short hint shown in candidate view to explain that user can speak punctuation. -->
     <string name="voice_punctuation_hint"><b>Hinweis: </b>Versuche beim nächsten Mal, Satzzeichen wie „Punkt“, „Komma“ oder „Fragezeichen“ per Sprachbefehl einzugeben.</string>
     <!-- Label on button to stop recognition. Must be short to fit on button. -->
@@ -214,13 +214,13 @@
     <string name="auto_submit_summary">Drücken Sie auf die Eingabetaste, wenn Sie einen Suchvorgang durchführen oder zum nächsten Feld wechseln.</string>
     <!-- IME Tutorial screen (ROMAN) -->
     <!-- appears above image showing the user to click on a TextView to show the IME -->
-    <string name="open_the_keyboard"><font size="17"><b>„Tastatur öffnen“\n</b></font><font size="3">\n</font>„Berühren Sie ein beliebiges Textfeld.“</string>
+    <string name="open_the_keyboard"><font size="17"><b>Tastatur öffnen\n</b></font><font size="3">\n</font>Klicke ein beliebiges Textfeld an.</string>
     <!-- appears above the image showing the back button used to close the keyboard -->
     <string name="close_the_keyboard"><font size="17"><b>Tastatur schließen\n</b></font><font size="3">\n</font>Drücken die Zurück-Taste.</string>
     <!-- appears above image showing how to use touch and hold -->
-    <string name="touch_and_hold"><font size="17"><b>„Für Optionen eine Taste berühren und gedrückt halten“\n</b></font><font size="3">\n</font>„Greifen Sie auf Satzzeichen und Akzente zu.“</string>
+    <string name="touch_and_hold"><font size="17"><b>Halte für Optionen eine Taste gedrückt\n</b></font><font size="3">\n</font>Zugriff auf Satzzeichen und Akzente.</string>
     <!-- appears above image showing how to access keyboard settings -->
-    <string name="keyboard_settings"><font size="17"><b>„Tastatureinstellungen“\n</b></font><font size="3">\n</font>„Berühren und halten Sie die Taste „<b>\"?123\"</b>“ gedrückt.“</string>
+    <string name="keyboard_settings"><font size="17"><b>Tastatureinstellungen\n</b></font><font size="3">\n</font>Halte die Taste <b>\"?123\"</b> gedrückt.</string>
     <!-- popular web domains for the locale - most popular, displayed on the keyboard -->
     <string name="popular_domain_0">".com"</string>
     <!-- popular web domains for the locale - item 1, displayed in the popup -->
@@ -244,7 +244,7 @@
     <!-- Preferences item for enabling to send user statistics to Google -->
     <string name="prefs_enable_log">Nutzer-Feedback aktivieren</string>
     <!-- Description for enabling to send user statistics to Google -->
-    <string name="prefs_description_log">Tragen Sie zur Verbesserung dieses Eingabemethodeneditors bei, indem Sie automatisch Nutzungsstatistiken und Absturzberichte an Google senden.</string>
+    <string name="prefs_description_log">Hilf, diesen Eingabemethoden-Editor zu verbessern, indem du Nutzungsstatistiken und Absturzberichte automatisch an Google sendest.</string>
     <!-- Preferences item for enabling to correct suggestions by touching words you have typed -->
     <string name="prefs_enable_recorrection">Wortkorrektur</string>
     <!-- The summary for the preferences item for enabling to correct suggestions by touching words you have typed -->
