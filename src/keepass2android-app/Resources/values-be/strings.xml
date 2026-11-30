@@ -366,6 +366,8 @@
   <string name="field_value">Значэнне поля</string>
   <string name="protection">Абароненае поле</string>
   <string name="add_binary">Дадаць файл</string>
+  <string name="capture_size_small">Малы</string>
+  <string name="capture_size_medium">Сярэдні</string>
   <string name="add_extra_string">Дадаць дадатковы радок</string>
   <string name="configure_totp">Наладзіць TOTP</string>
   <string name="totp_secret_key">Сакрэтны ключ</string>
@@ -517,6 +519,7 @@
   <string name="donate_missedbday_question">Вы прапусцілі мой дзень нараджэння 10 траўня. Калі вам падабаецца гэтая праграма, то чаму б не павіншаваць мяне і не адправіць невялічкі падарунак?</string>
   <string name="ok_donate">Раскажыце мне яшчэ!</string>
   <string name="no_thanks">Не, дастаткова</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Увядзіце даныя для ўваходу на WebDav:</string>
   <string name="hint_http_url">URL-адрас файла або каталога (напрыклад: mycloud.me.com/webdav/)</string>
   <string name="enter_owncloud_login_title">Увядзіце даныя для ўваходу на OwnCloud:</string>
@@ -861,4 +864,10 @@
   <string name="AutofillWarning_FillDomainInUntrustedApp">Калі ёсць упэўненасць, што \"%2$s\" належыць \"%1$s\" або вы давяраеце \"%2$s\", не злоўжывайце ўліковымі данымі (напрыклад, гэта давераная праграма браўзера). Калі ўсё добра, можна працягнуць. Калі не, скасуйце.</string>
   <string name="AutofillWarning_trustAsBrowser">Заўсёды ўхваляць у \"%1$s\"</string>
   <string name="english_ime_settings">Налады клавіятуры Android</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Адкрыць налады</string>
+  <string name="passkey_app_unverified_continue">Працягнуць</string>
 </resources>

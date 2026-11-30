@@ -371,6 +371,8 @@
   <string name="field_value">Feltværdi</string>
   <string name="protection">Beskyttet felt</string>
   <string name="add_binary">Tilføj filvedhæftning</string>
+  <string name="capture_size_small">Lille</string>
+  <string name="capture_size_medium">Mellem</string>
   <string name="add_extra_string">Tilføj ekstra streng</string>
   <string name="configure_totp">Konfigurer TOTP</string>
   <string name="totp_secret_key">Hemmelig nøgle</string>
@@ -522,6 +524,7 @@
   <string name="donate_missedbday_question">Åh, du gik glip af min fødselsdag d. 10. maj! Synes du om denne app, må du meget gerne sende mig en fødselsdagshilsen og en lille fødselsdagsgave. Det er endnu ikke for sent at gøre mig glad! :-)</string>
   <string name="ok_donate">Fortæl mig mere!</string>
   <string name="no_thanks">Nej, så meget synes jeg ikke om den</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Angiv WebDav-login:</string>
   <string name="enter_smb_login_title">Angiv SFTP-logindata:</string>
   <string name="hint_http_url">URL til mappe eller fil (f.eks.: mycloud.me.com/webdav/)</string>
@@ -924,4 +927,10 @@ Filen er beskadiget.\n
   <string name="AutofillWarning_FillDomainInUntrustedApp">Hvis du stoler på at \"%2$s\" tilhører \"%1$s\", eller du stoler på at app\'en \"%2$s\" ikke misbruger legitimationsoplysningerne (f.eks. fordi det er en betroet browser app), er det ok at fortsætte. Ellers bedes du annullere.</string>
   <string name="AutofillWarning_trustAsBrowser">Accepter altid i \"%1$s\"</string>
   <string name="english_ime_settings">Indstillinger for Keepass2Android-tastatur</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Åbn indstillinger</string>
+  <string name="passkey_app_unverified_continue">Fortsæt</string>
 </resources>

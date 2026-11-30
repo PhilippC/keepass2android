@@ -260,6 +260,11 @@
   <string name="space">Espaço</string>
   <string name="search_label">Procurar</string>
   <string name="show_password">Mostrar senha</string>
+  <string name="hide_password">Ocultar senha</string>
+  <string name="hidden_protected_field">Oculto, %1$d caracteres</string>
+  <string name="browse">Navegar</string>
+  <string name="select_icon">Selecionar ícone</string>
+  <string name="selected">Selecionado</string>
   <string name="sort_menu">Ordenar por...</string>
   <string name="sort_name">Ordenar por nome</string>
   <string name="sort_db">Ordenar por data de criação</string>
@@ -375,6 +380,15 @@
   <string name="field_value">Valor do campo</string>
   <string name="protection">Campo protegido</string>
   <string name="add_binary">Adicione o arquivo anexo...</string>
+  <string name="attach_browse_file">Navegar por arquivo...</string>
+  <string name="attach_take_photo">Tirar foto...</string>
+  <string name="capture_photo_title">Tirar foto</string>
+  <string name="capture_flip_camera">Virar câmera</string>
+  <string name="camera_permission_required">É necessária permissão da câmera para tirar uma foto.</string>
+  <string name="capture_attachment_size_warning">Selecione o tamanho da foto</string>
+  <string name="capture_size_small">Pequeno</string>
+  <string name="capture_size_medium">Médio</string>
+  <string name="capture_size_original">Original</string>
   <string name="add_extra_string">Adicionar sequência de caracteres adicional</string>
   <string name="configure_totp">Configurar TOPT</string>
   <string name="totp_secret_key">Chave secreta</string>
@@ -416,6 +430,8 @@
   <string name="show_local_backups">Exibir backups locais</string>
   <string name="AcceptAllServerCertificates_title">Certificados SSL</string>
   <string name="AcceptAllServerCertificates_summary">Definir o comportamento quando uma validação de certificado falhar. Nota: você pode instalar certificados no seu dispositivo se a validação falhar!</string>
+  <string name="OneDriveBrokerMode_title">Entrada por dispositivo do OneDrive (broker)</string>
+  <string name="OneDriveBrokerMode_summary">Controla se a entrada no OneDrive usa o gerenciador de conta Microsoft do dispositivo (broker), o que é necessário em alguns dispositivos de trabalho gerenciados pelo Intune/Entra. Automático tenta primeiro a entrada via broker e recorre à entrada normal caso falhe. Escolha \"Nunca\" se a entrada no OneDrive falhar repetidamente neste dispositivo.</string>
   <string name="ClearOfflineCache_title">Limpar o cache?</string>
   <string name="ClearOfflineCache_question">Isso excluirá todos arquivos da base de dados em cache. Quaisquer alterações feitas sem acessar a base de dados de origem e ainda não sincronizadas serão perdidas! Continuar?</string>
   <string name="CheckForFileChangesOnSave_title">Verificar modificações</string>
@@ -499,7 +515,7 @@
   <string name="UseOnlineMode">Sincronizar cópia do cache com a origem</string>
   <string name="UseOfflineMode_Info">A base de dados é carregada do cache interno. As alterações são armazenadas só no cache interno e só serão sincronizadas ao selecionar Sincronizar cópia de cache com origem.</string>
   <string name="InOfflineMode">Trabalhando só no cache interno.</string>
-  <string name="ServerNotReachable">Não foi possível acessar o servidor. Verifique sua conexão com a internet e o endereço do servidor.</string>
+  <string name="ServerNotReachable">O servidor não pôde ser alcançado. Verifique sua conexão com a Internet e o endereço do servidor.</string>
   <string name="SynchronizingCachedDatabase">Sincronizando banco de dados em cache…</string>
   <string name="DownloadingRemoteFile">Carregando arquivo de orígem…</string>
   <string name="UploadingFile">Salvar arquivo…</string>
@@ -529,6 +545,26 @@
   <string name="donate_missedbday_question">Ah, você esqueceu do meu aniversário no dia 10 de maio! Se você gosta deste app, porque não enviar-me algumas saudações de aniversário e um pequeno presente de aniversário? Ainda não é tarde demais para me fazer feliz! :-)</string>
   <string name="ok_donate">Conte-me mais!</string>
   <string name="no_thanks">Não, não me agrada muito</string>
+  <string name="donate_title">Doe para o Keepass2Android</string>
+  <string name="donate_author_description">Karlsruhe, Alemanha\nDesenvolvedor por hobby</string>
+  <string name="donate_open_source_info">Keepass2Android é gratuito e de código aberto (GPLv3), sem anúncios e sem recursos pagos. Eu o desenvolvo no meu tempo livre – se você o achar útil, uma doação me ajuda a mantê-lo. Obrigado!</string>
+  <string name="donate_intro">Se você me encontrasse na rua, me convidaria para uma cerveja? Por que não fazer isso virtualmente?</string>
+  <string name="donate_intro2">Você acha que eu não deveria tomar e beber uma cerveja? Que tal um refrigerante e algumas batatas fritas?</string>
+  <string name="donate_oktoberfest_beer">Cerveja Oktoberfest</string>
+  <string name="donate_small_beer">Cerveja pequena</string>
+  <string name="donate_coke">Coca e batatas fritas</string>
+  <string name="donate_product_with_price">%1$s (%2$s)</string>
+  <string name="donate_other_amount">Ou escolha um valor (único):</string>
+  <!-- %1$s (label) is not shown, only the price -->
+  <string name="donate_amount_price">%2$s</string>
+  <string name="donate_yearly">Anualmente</string>
+  <string name="donate_one_time">Uma Única Vez</string>
+  <string name="donate_product_yearly_with_price">%1$s a cada ano (%2$s por ano)</string>
+  <string name="donate_subscription_active">%1$s todo ano: ativo, obrigado! Toque para gerenciar.</string>
+  <string name="donate_thank_you">Muito obrigado :-) Você sabia que é possível ocultar a opção de doação nas configurações de exibição? Se estiver desativada, por favor continue usando o Keepass2Android por um tempo até que seja habilitada.</string>
+  <string name="donate_pending">Obrigado! Sua doação será concluída assim que o pagamento for processado.</string>
+  <string name="donate_billing_unavailable">Doações pelo Google Play não estão disponíveis no momento: %1$s</string>
+  <string name="donate_failed">A doação não pôde ser concluída: %1$s</string>
   <string name="enter_http_login_title">Insira os dados de login WebDav:</string>
   <string name="enter_smb_login_title">Insira os dados de login do Samba:</string>
   <string name="hint_http_url">URL do arquivo ou pasta (ex: mycloud.me.com/webdav/)</string>
@@ -635,6 +671,7 @@
   <string name="TrayTotp_SettingsField_title">TOTP configurações nome do campo</string>
   <string name="TrayTotp_SettingsField_summary">Digite o nome do campo do campo de configurações para TrayTotp aqui.</string>
   <string name="TrayTotp_prefs">TrayTotp</string>
+  <string name="Passkey_prefs">Configurações de Chave de Acesso</string>
   <string name="DebugLog_prefs_prefs">Arquivo de Log para Depuração</string>
   <string name="DebugLog_title">Usar arquivo de log</string>
   <string name="FtpDebug_title">Registro de depuração FTP/SFTP</string>
@@ -762,10 +799,17 @@
   <string name="webdav_chunked_upload_size_summary">Tamanho dos blocos quando enviando para servidores WebDav, em bytes.</string>
   <string name="cleartextTrafficPermitted_title">Permitir tráfego de rede de texto não criptografado no WebDav</string>
   <string name="cleartextTrafficPermitted_summary">As conexões HTTP não são seguras. Habilite isso apenas se você tiver outras medidas de segurança em vigor.</string>
+  <string-array name="ChangeLog_1_16">
+    <item>Adicionado suporte para passkeys (Android 14 e posteriores) 🎉. Para começar, abra Configurações - Aplicativo - Configurações de de Chave de Acesso.</item>
+    <item>Mudou para cobrança do Google Play para doações (para variantes publicadas no Google Play), conforme solicitado pelo Google</item>
+    <item>Recurso de captura de fotos incorporado adicionado</item>
+    <item>Compatibilidade aprimorada com o Talkback</item>
+  </string-array>
   <string-array name="ChangeLog_1_15_net">
+    <item>Atualização para o Target SDK versão 36</item>
     <item>Melhorias no tratamento de URL para WebDav com caracteres não ASCII</item>
-    <item>Improvements to OneDrive Authentication</item>
-    <item>Minor bug fixes</item>
+    <item>Melhorias na autenticação do OneDrive</item>
+    <item>Pequenas correções de bugs</item>
   </string-array>
   <string-array name="ChangeLog_1_15">
     <item>Sincronização em segundo plano implementada: O Keepass2Android agora usa a cópia interna em cache do banco de dados para carregar e salvar, tornando essas operações mais rápidas. Em seguida, a sincronização com o banco de dados remoto é iniciada. </item>
@@ -1154,6 +1198,7 @@
     * provavelmente introduziu novos bugs :-)
   </string>
   <string name="ChangeLog_keptDonate">Estendida a possibilidade de doar uma cerveja ou outra coisa</string>
+  <string name="ChangeLog_tryInAppDonation">Teste a nova opção de doação no aplicativo!</string>
   <string name="ChangeLog_0_7">    <b>Versão 0.7</b>\n
     * Maior velocidade de carregamento: transformações principais agora 10 vezes mais rápidas!\n
     * Adicionado teclado virtual Keepass2Android: mude para este teclado para inserir credenciais. Protege você contra detectores de senha baseados na área de transferência (desative as notificações antigas da área de transferência nas opções)\n
@@ -1229,6 +1274,11 @@
     <item>Avisar quando a validação falhar</item>
     <item>Não aceitar certificados inválidos</item>
   </string-array>
+  <string-array name="OneDriveBrokerMode_options">
+    <item>Automático (recomendado)</item>
+    <item>Sempre usar login do dispositivo</item>
+    <item>Nunca usar login do dispositivo</item>
+  </string-array>
   <string name="ClearClipboardWarning">Certifique-se de que isto funciona no seu sistema e considere usar o teclado embutido se não.</string>
   <string name="PluginDescription">Descrição fornecida pelo plugin:</string>
   <string name="autofill_hint">Keepass2Android suporta o Autopreenchimento  do sistema Android, mas parece que você ainda não o ativou.</string>
@@ -1296,4 +1346,57 @@
   <string name="pref_enable_periodic_background_sync_summary">Se ativado, o aplicativo sincronizará periodicamente os bancos de dados desbloqueados. Isso respeita as configurações de conexão de rede acima.</string>
   <string name="pref_periodic_background_sync_interval_title">Intervalo de tempo de sincronização periódica em segundo plano</string>
   <string name="pref_periodic_background_sync_interval_summary">Defina o intervalo para sincronização em segundo plano em minutos.</string>
+  <string name="credential_provider_service_subtitle">Senhas e chaves de acesso</string>
+  <string name="credential_provider_password_creation_description">Salvar senha em nova entrada</string>
+  <string name="credential_provider_locked_database_description">Banco de dados está bloqueado. Toque para desbloquear.</string>
+  <string name="credential_provider_passkey_creation_description">Salvar chave de acesso</string>
+  <string name="passkey_entry_title">Chave de acesso para %1$s</string>
+  <string name="passkey_unknown_username">Desconhecido</string>
+  <string name="open_app_name">Abrir %1$s</string>
+  <string name="manage_credentials">Gerenciar credenciais</string>
+  <!-- Passkey Settings Screen -->
+  <string name="pref_passkeys_screen_summary">Sincronização, verificação de usuário e navegadores confiáveis</string>
+  <string name="pref_passkeys_backup_category_title">Sincronizar &amp; e fazer backup</string>
+  <string name="pref_passkeys_uv_category_title">Verificação do usuário</string>
+  <string name="passkeys_uv_setting_change_subtitle">Confirme sua identidade para alterar esta configuração.</string>
+  <!-- Passkey Backup Settings -->
+  <string name="passkeys_backup_eligibility_title">Permitir a sincronização de chaves de acesso</string>
+  <string name="passkeys_backup_eligibility_summary">Informa aos sites que as chaves de acesso podem ser copiadas para outros dispositivos, por exemplo, sincronizando seu banco de dados. Alguns sites tratam essas chaves de acesso de forma diferente.</string>
+  <string name="passkeys_backup_state_title">Relatar chaves de acesso como sincronizadas</string>
+  <string name="passkeys_backup_state_summary">Informa aos sites que as chaves de acesso estão salvas ou sincronizadas em outros dispositivos. Ative se você sincronizar ou fazer backup do seu banco de dados.</string>
+  <!-- Passkey User Verification -->
+  <string name="passkeys_force_user_verification_when_preferred_title">Forçar verificação de usuário quando preferido</string>
+  <string name="passkeys_force_user_verification_when_preferred_summary">Quando um site solicita a verificação de usuário \"preferida\", ainda exige biometria ou bloqueio do dispositivo antes de usar uma chave de acesso.</string>
+  <string name="passkeys_force_uv_not_available">Esta opção requer um bloqueio de tela (PIN, padrão ou senha) ou uma biometria forte neste dispositivo. Sem isso, as chaves de acesso não poderiam mais ser usadas. Por favor, configure um bloqueio de tela primeiro.</string>
+  <string name="passkey_user_verification_required_title">Verificação do usuário necessária</string>
+  <string name="passkey_user_verification_required_description">Confirme sua identidade para usar esta chave de acesso.</string>
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="pref_passkeys_browsers_category_title">Navegadores</string>
+  <string name="passkeys_enable_provider_title">Usar como provedor de chave de acesso</string>
+  <string name="passkeys_enable_provider_summary">Abra as configurações do Android para senhas e chaves de acesso, onde você pode habilitar o Keepass2Android.</string>
+  <string name="passkeys_provider_enabled_summary">Keepass2Android está ativado para senhas e chaves de acesso. Toque para abrir as configurações do Android.</string>
+  <string name="passkeys_provider_not_enabled_summary">Não habilitado. Toque para abrir as configurações do Android para senhas e chaves de acesso e selecione Keepass2Android como serviço preferido. Se já estiver selecionado, selecione \"Nenhum\" primeiro e depois Keepass2Android novamente.</string>
+  <string name="passkey_provider_hint">Keepass2Android agora suporta chaves de acesso, mas ainda não está habilitado como provedor de chave de acesso. Abra as configurações do Android e selecione o Keepass2Android como serviço preferido. Se já estiver selecionado, selecione \"Nenhum\" primeiro e depois Keepass2Android novamente.</string>
+  <string name="passkey_provider_enable">Abrir as configurações</string>
+  <string name="chrome_autofill_hint_title">Use Keepass2Android no Chrome</string>
+  <string name="chrome_autofill_hint">O Chrome está configurado para preencher senhas com o Gerenciador de Senhas do Google. Para usar o Keepass2Android no Chrome, abra as configurações do Chrome e selecione \"Preenchimento automático usando outro serviço\".</string>
+  <string name="chrome_autofill_open_settings">Abrir configurações do Chrome</string>
+  <string name="passkeys_privileged_apps_title">Navegadores confiáveis</string>
+  <string name="passkeys_privileged_apps_summary">Navegadores que podem usar chaves de acesso para sites, além da lista interna de navegadores conhecidos. Selecione apenas navegadores em que você confia: um navegador confiável pode usar suas senhas de acesso para qualquer site.</string>
+  <string name="passkeys_privileged_apps_none">Não há navegadores instalados que não estejam já na lista incorporada.</string>
+  <string name="passkeys_privileged_apps_not_installed">%1$s (não instalado)</string>
+  <string name="passkey_unknown_browser_title">Navegador desconhecido</string>
+  <string name="passkey_unknown_browser_message">%1$s (%2$s) quer usar uma chave de acesso para um site, mas ela não está na lista de navegadores conhecidos.\n\nConfie neste navegador apenas se tiver certeza de que ele é legítimo: um navegador confiável pode usar suas chaves de acesso para qualquer site.\n\nCertificado de assinatura (SHA-256):\n%3$s</string>
+  <string name="passkey_unknown_browser_add">Confiar no navegador</string>
+  <string name="passkey_request_interrupted">A solicitação foi interrompida. Por favor, tente novamente.</string>
+  <string name="passkey_create_failed">A chave de acesso não pôde ser registrada. A entrada foi salva no banco de dados, mas não funcionará; você pode excluí-la.</string>
+  <string name="passkey_user_verification_unavailable">Este site requer verificação do usuário. Configure um bloqueio de tela para usar sua chave de acesso.</string>
+  <string name="credential_provider_no_match_open_database">Nenhuma chave de acesso correspondente. Abra outro banco de dados</string>
+  <string name="passkey_group_not_searchable">A chave de acesso foi salva no grupo \"%1$s\", onde a pesquisa está desativada. %2$s não a oferecerá para login até que você a mova para outro grupo.</string>
+  <string name="passkey_already_registered">Uma chave de acesso para esta conta já está salva em %1$s.</string>
+  <string name="credential_provider_entry_not_found">A entrada não foi encontrada. Desbloqueie o banco de dados que a contém e tente novamente.</string>
+  <string name="passkey_app_not_linked">%1$s não tem permissão para usar chaves de acesso para %2$s: o site não lista este aplicativo como um de seus aplicativos.</string>
+  <string name="passkey_app_unverified_title">O aplicativo não pôde ser verificado</string>
+  <string name="passkey_app_unverified_message">Keepass2Android não pôde verificar se %1$s (%2$s) está autorizado a usar chaves de acesso para %3$s, porque a lista de aplicativos do site não pôde ser carregada.\n\nContinue apenas se você confiar neste aplicativo. Ele será verificado novamente na próxima vez.</string>
+  <string name="passkey_app_unverified_continue">Continuar</string>
 </resources>

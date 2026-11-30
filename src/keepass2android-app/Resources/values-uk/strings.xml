@@ -366,6 +366,8 @@
   <string name="field_value">Значення поля</string>
   <string name="protection">Захищене поле</string>
   <string name="add_binary">Додати файл</string>
+  <string name="capture_size_small">Малий</string>
+  <string name="capture_size_medium">Середній</string>
   <string name="add_extra_string">Додати рядок</string>
   <string name="configure_totp">Налаштувати TOTP</string>
   <string name="totp_secret_key">Таємний ключ</string>
@@ -512,6 +514,7 @@
   <string name="donate_missedbday_question">Ой, ви пропустили мій день народження 10 травня! Якщо вам подобається ця програма, чому б не відправити мені привітання та невеличкий подарунок? Ще не занадто пізно зробити мене щасливим! :-)</string>
   <string name="ok_donate">Розкажіть мені ще!</string>
   <string name="no_thanks">Ні, більше не треба</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Введіть дані входу WebDav:</string>
   <string name="hint_http_url">URL-адреса теки чи файлу (н-д: mycloud.me.com/webdav/)</string>
   <string name="enter_owncloud_login_title">Введіть дані входу OwnCloud:</string>
@@ -861,4 +864,10 @@
   <string name="AutofillWarning_FillDomainInUntrustedApp">Якщо ви впевнені, що домен \"%2$s\" належить \"%1$s\", або якщо ви впевнені, що програма \"%2$s\" не скомпрометує облікові дані (наприклад, якщо це довірений веббраузер), тоді немає чого хвилюватися. Якщо ви не впевнені, скасуйте цю дію.</string>
   <string name="AutofillWarning_trustAsBrowser">Завжди схвалювати в \"%1$s\"</string>
   <string name="english_ime_settings">Налаштування клавіатури Android</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Відкрити налаштування</string>
+  <string name="passkey_app_unverified_continue">Продовжити</string>
 </resources>

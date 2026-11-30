@@ -258,6 +258,11 @@
   <string name="space">Boşluk</string>
   <string name="search_label">Arama</string>
   <string name="show_password">Parolayı göster</string>
+  <string name="hide_password">Şifreyi gizle</string>
+  <string name="hidden_protected_field">Gizli, %1$d karakter</string>
+  <string name="browse">Göz At</string>
+  <string name="select_icon">İkon Seç</string>
+  <string name="selected">Seçili</string>
   <string name="sort_menu">Sırala...</string>
   <string name="sort_name">Ada göre sırala</string>
   <string name="sort_db">Oluşturma tarihine göre sırala</string>
@@ -341,6 +346,7 @@
   <string name="QuickUnlockDefaultEnabled_title">ÇabukAç varsayılan olarak etkinleştir</string>
   <string name="QuickUnlockDefaultEnabled_summary">ÇabukAç varsayılan olarak etkinleştirileceğini tanımlar.</string>
   <string name="ViewDatabaseSecure_title">Veri tabanı ekranını koru</string>
+  <string name="DisableSecureDisplayCheck_title">Güvenli görüntüleme kontrolünü atla</string>
   <string name="ViewDatabaseSecure_summary">Etkinse, ekran görüntüsüne izin verilmez ve uygulamanın küçük resmi son uygulamalar listesinde gözükmez.</string>
   <string name="QuickUnlockIconHidden_title">ÇabukAç simgesini gizle</string>
   <string name="QuickUnlockIconHidden_summary">ÇabukAç, bir bildirim simgesi görüntülemeden ne yazık ki çalışmıyor. Şeffaf bir simge kullanmak için bu seçeneği seçin.</string>
@@ -371,6 +377,15 @@
   <string name="field_value">Alan değeri</string>
   <string name="protection">Korunmuş alan</string>
   <string name="add_binary">Ek dosya ekle...</string>
+  <string name="attach_browse_file">Dosyalara göz at…</string>
+  <string name="attach_take_photo">Fotoğraf çek…</string>
+  <string name="capture_photo_title">Fotoğraf çek</string>
+  <string name="capture_flip_camera">Kamerayı çevir</string>
+  <string name="camera_permission_required">Fotoğraf çekmek için kamera izni gerekli.</string>
+  <string name="capture_attachment_size_warning">Fotoğraf boyutunu seç</string>
+  <string name="capture_size_small">Küçük</string>
+  <string name="capture_size_medium">Orta</string>
+  <string name="capture_size_original">Orijinal</string>
   <string name="add_extra_string">Ek dize ekle</string>
   <string name="configure_totp">TOTP\'yi yapılandır</string>
   <string name="totp_secret_key">Gizli anahtar</string>
@@ -403,6 +418,7 @@
   <string name="NoDonationReminder_summary">Sana bir kuruş bile vermeyeceğim ya da zaten bağış yapmıştım. Yazarın doğum gününde bile bağış isteme.</string>
   <string name="UseOfflineCache_title">Veritabanını önbelleğe al</string>
   <string name="UseOfflineCache_summary">Veritabanı dosyalarının bir kopyasını uygulama önbellek dizininde tutun. Bu seçenek veritabanı dosyasına erişemediğinizde bile veritabanını kullanmanızı sağlar.</string>
+  <string name="SyncOfflineCacheInBackground_title">Arkaplanda senkronize et</string>
   <string name="CreateBackups_title">Yerel yedekler</string>
   <string name="CreateBackups_summary">Bir veritabanı başarıyla yükledikten sonra yerel bir yedek kopyasını oluştur.</string>
   <string name="UpdatingBackup">Yerel yedek güncelleştiriliyor...</string>
@@ -493,6 +509,7 @@
   <string name="UseOnlineMode">Önbellek kopyasını kaynakla eşitle</string>
   <string name="UseOfflineMode_Info">Veritabanı önbellekten yüklendi. Önbellek kopyasını kaynakla eşitle seçeneği seçilene kadar değişiklikler sadece önbellekteki dosyada uygulanacak.</string>
   <string name="InOfflineMode">Sadece önbellekteki dosya ile çalışıyor.</string>
+  <string name="ServerNotReachable">Sunucuya bağlanılamadı. Lütfen internet bağlantınızı ve sunucu adresini kontrol edin.</string>
   <string name="SynchronizingCachedDatabase">Önbelleğe alınan veritabanı eşleştiriliyor…</string>
   <string name="DownloadingRemoteFile">Kaynak dosya yükleniyor…</string>
   <string name="UploadingFile">Dosyayı kaydet…</string>
@@ -522,6 +539,24 @@
   <string name="donate_missedbday_question">Oh, 10 Mayıs doğum günümü kaçırdın! Bu uygulamayı beğendiysen, neden bana bir doğum günü kutlaması ve hediyesi göndermiyorsun? Henüz beni mutlu etmek için çok geç değil! :-)</string>
   <string name="ok_donate">Daha fazla bilgi ver!</string>
   <string name="no_thanks">Hayır, çok hoşuma gitmiyor</string>
+  <string name="donate_title">Keepass2Android için Bağışta Bulun</string>
+  <string name="donate_author_description">Karlsruhe, Almanya\nHobi geliştirici</string>
+  <string name="donate_open_source_info">Keepass2Android bedava ve açık kaynaklı (GPLv3), ayrıca reklamsız ve ücretli özellik yok. Boş zamanımda geliştiriyorum. Eğer kullanışlı bulduysan, bir bağış bu yolda devam etmeme yardım edecektir. Teşekkürler!</string>
+  <string name="donate_intro">Benimle sokakta tanışsan, beni bira içmeye çağırır mıydın? Bunu neden sanaldan yapmayasın?</string>
+  <string name="donate_intro2">Uygulama geliştirip bira içmemi istemiyor musun? Kola ve biraz patates kızartmasına ne dersin?</string>
+  <string name="donate_oktoberfest_beer">Oktoberfest birası</string>
+  <string name="donate_small_beer">Küçük bira</string>
+  <string name="donate_coke">Kola ve patates kızartması</string>
+  <string name="donate_product_with_price">%1$s (%2$s)</string>
+  <string name="donate_other_amount">Veya bir miktar seçin (bir seferlik):</string>
+  <!-- %1$s (label) is not shown, only the price -->
+  <string name="donate_amount_price">%2$s</string>
+  <string name="donate_yearly">Yıllık</string>
+  <string name="donate_one_time">Bir seferlik</string>
+  <string name="donate_thank_you">Çok teşekkür ederim :-) Bağış opsiyonunu görünüm ayarlarında gizleyebileceğinizi biliyor muydunuz? Eğer düğme yoksa lütfen Keepass2Android\'i kullanmaya düğme açılana kadar bir süre devam edin.</string>
+  <string name="donate_pending">Teşekkürler! Bağışınız ödeme işlendikten sonr atamamlanacaktır.</string>
+  <string name="donate_billing_unavailable">Google Play üzerinden bağışlar şu anda kullanılamıyor: %1$s</string>
+  <string name="donate_failed">Bağış tamamlanamadı: %1$s</string>
   <string name="enter_http_login_title">WebDav oturum açma verilerini girin:</string>
   <string name="enter_smb_login_title">Samba oturum açma verilerini girin:</string>
   <string name="hint_http_url">Klasör veya dosyanın URL (örn: mycloud.me.com/webdav/)</string>
@@ -628,6 +663,7 @@
   <string name="TrayTotp_SettingsField_title">TOTP ayarları alan adı</string>
   <string name="TrayTotp_SettingsField_summary">TrayTotp için ayarlar alanının adını buraya girin.</string>
   <string name="TrayTotp_prefs">TrayTotp</string>
+  <string name="Passkey_prefs">Geçiş Anahtarı Ayarları</string>
   <string name="DebugLog_prefs_prefs">Hata ayıklama günlük dosyası</string>
   <string name="DebugLog_title">Günlük dosyası kullan</string>
   <string name="FtpDebug_title">FTP/SFTP hata ayıklama günlüğü</string>
@@ -745,16 +781,24 @@
   <string name="DbQuicklockedChannel_desc">Çabuk Aç ile kilitlenen veritabanı hakkında bildirim</string>
   <string name="EntryChannel_name">Kayıt bildirimleri</string>
   <string name="EntryChannel_desc">Seçili kayıta erişimi kolaylaştırmak için bildirim.</string>
+  <string name="BackgroundSyncChannel_name">Senkronizasyon işlemi</string>
   <string name="CloseDbAfterFailedAttempts">Üç başarısız biyometrik kilit açma denemesinden sonra veritabanını kapat</string>
   <string name="hint_smb_credentials">Kişisel Windows bilgisayarınızdaki dosyalara erişmek istiyorsanız, bilgisayar adını veya yerel IP adresini ana bilgisayar URL\'si olarak kullanın; bilgisayar adını etki alanı olarak ve Windows oturum açma bilgilerini (genellikle Microsoft hesabınızla aynıdır) kullanıcı adı ve parola olarak girin.</string>
   <string name="WarnFingerprintInvalidated">Uyarı! Örneğin cihaz ayarlarınıza yeni bir parmak izi ekledikten sonra, biyometrik kimlik doğrulama Android tarafından geçersiz kılınabilir. Ana şifrenizle her zaman kilidin nasıl açılacağını bildiğinizden emin olun!</string>
   <string name="webdav_chunked_upload_size_title">WebDav yüklemesi için parça boyutu</string>
+  <string name="webdav_chunked_upload_size_summary">WebDav sunucularına yükleme yapılırken kullanılacak yığınların bayt cinsinden gösterimi</string>
   <string name="cleartextTrafficPermitted_title">WebDav\'da düz metin ağ trafiğine izin ver</string>
   <string name="cleartextTrafficPermitted_summary">HTTP bağlantıları güvenli değildir. Yalnızca başka güvenlik önlemleri uyguluyorsanız bunu etkinleştirin.</string>
+  <string-array name="ChangeLog_1_15_net">
+    <item>Update to Target SDK version 36</item>
+    <item>Improvements to URL handling for WebDav with non-ASCII characters</item>
+    <item>OneDrive Yetkilendirmesinde Geliştirmeler</item>
+    <item>Küçük hata düzeltmeleri</item>
+  </string-array>
   <string-array name="ChangeLog_1_14">
     <item>.net 9 ve Target SDK sürüm 35\'e güncelleyin. Bu, Android 15\'te şeffaf durum çubuğu ile birlikte gelir, çünkü uçtan uca artık varsayılan ayardır.</item>
     <item>Küçük UI iyileştirmeleri</item>
-    <item>Removed buttons for donate and find plugins, in order to comply with Google Play policies</item>
+    <item>Google Play poliçelerine uymak amacıyla eklenti bulma ve bağış tuşları gizlendi</item>
   </string-array>
   <string-array name="ChangeLog_1_14_net">
     <item>WebDav iyileştirmeleri: Klasörleri listeleme hatası düzeltildi; parçalı yüklemeler ve işlemler için destek eklendi.</item>
@@ -1228,6 +1272,11 @@
     <item>Doğrulama başarısız olduğunda uyar</item>
     <item>Geçersiz sertifikaları kabul etme</item>
   </string-array>
+  <string-array name="OneDriveBrokerMode_options">
+    <item>Otomatik (önerilen)</item>
+    <item>Her zaman cihaz girişini kullan</item>
+    <item>Asla cihaz girişini kullanma</item>
+  </string-array>
   <string name="ClearClipboardWarning">Bunun sisteminizde çalıştığından emin olun, eğer çalışmıyorsa yerleşik klavyeyi kullanın.</string>
   <string name="PluginDescription">Eklenti tarafından sağlanan açıklama:</string>
   <string name="autofill_hint">Keepass2Android, Android\'in Otomatik Doldurma özelliğini destekliyor ancak henüz etkinleştirilmemişe benziyor.</string>
@@ -1270,4 +1319,44 @@
   <string name="switch_keyboard_for_totp_enabled">Not: Uygulama - Şifre erişimi - Otomatik doldurma hizmeti - TOTP girişleri için otomatik doldurma özelliğini etkinleştirdiniz. Bu, TOTP ile bir girişi açtığınızda bu pencerenin görünmesine neden olabilir.</string>
   <string name="switch_keyboard_inside_kp2a_enabled">Not: Keepass2Android içinde Uygulama - Güvenlik - Yerleşik klavyeyi kullan seçeneğini etkinleştirdiniz. Bu, uygulamayı açtığınızda veya bir girişi düzenlediğinizde bu pencerenin görünmesine neden olabilir.</string>
   <string name="switch_keyboard_on_search_enabled">Not: Uygulama - Güvenlik - Şifre erişimi - Klavye değiştirme - Klavyeyi değiştir seçeneğini etkinleştirdiniz. Bu, tarayıcıdan bir girişi aradığınızda bu pencerenin görünmesine neden olabilir.</string>
+  <string name="user_interaction_required">Kullanıcı interaksiyonu gereli. Lütfen uygulmayı açın.</string>
+  <string name="failed_to_access_database">Veritabanı şu anda kullanımda ve veritabanına erişilemiyor.</string>
+  <string name="configure_ssids">SSID yapılandırın</string>
+  <string name="add_current_ssid">Geçerli SSID ekleyin</string>
+  <string name="enter_ssid_hint">SSID girin</string>
+  <string name="add_ssid">Başka bir SSID ekleyin</string>
+  <string name="no_ssids">Hiç SSID eklenmedi. Otomatik arkaplan senkronizasyonu herhangi bir Wi-Fi içerisinde uygulanacak.</string>
+  <string name="ssid_empty_or_exists">SSID boş veya zaten listede</string>
+  <string name="remove_ssid_title">SSID\'yi kaldırın</string>
+  <string name="remove_ssid_message">Bu SSID\'yi silmek istediğinize emin misiniz?</string>
+  <string name="permission_needed">İzin Gerekli</string>
+  <string name="credential_provider_service_subtitle">Şifreler ve geçiş anahtarları</string>
+  <string name="credential_provider_locked_database_description">Veritabanı kilitli. Kilidi açmak için dokunun.</string>
+  <string name="credential_provider_passkey_creation_description">Geçiş anahtarını kaydet</string>
+  <string name="passkey_entry_title">%1$s için geçiş anahtarı</string>
+  <string name="passkey_unknown_username">Bilinmeyen</string>
+  <string name="open_app_name">%1$s Aç</string>
+  <!-- Passkey Settings Screen -->
+  <string name="pref_passkeys_backup_category_title">Senkronizasyon &amp; yedekleme</string>
+  <string name="pref_passkeys_uv_category_title">Kullanıcı doğrulaması</string>
+  <string name="passkeys_uv_setting_change_subtitle">Bu ayarı değiştirmek için kimliğinizi doğrulayın.</string>
+  <!-- Passkey Backup Settings -->
+  <string name="passkeys_backup_eligibility_title">Giriş anahtarları senkronizasyonuna izin ver</string>
+  <string name="passkeys_backup_state_title">Giriş anahtarlarını senkronize edilmiş olarak bildir</string>
+  <!-- Passkey User Verification -->
+  <string name="passkeys_force_user_verification_when_preferred_title">Tercih edildiğinde kullanıcı doğrulamasını zorla</string>
+  <string name="passkey_user_verification_required_title">Kullanıcı doğrulaması gerekli</string>
+  <string name="passkey_user_verification_required_description">Bu geçiş anahtarını kullanmak için kimliğinizi doğrulayın.</string>
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="pref_passkeys_browsers_category_title">Tarayıcılar</string>
+  <string name="passkeys_enable_provider_title">Geçiş anahtarı sağlayıcısı olarak kullan</string>
+  <string name="passkey_provider_enable">Ayarları aç</string>
+  <string name="passkeys_privileged_apps_title">Güvenilir tarayıcılar</string>
+  <string name="passkey_unknown_browser_title">Bilinmeyen tarayıcı</string>
+  <string name="passkey_unknown_browser_add">Tarayıcıya güven</string>
+  <string name="passkey_request_interrupted">İstek kesildi. Lütfen tekrar deneyin.</string>
+  <string name="credential_provider_no_match_open_database">Eşleşen geçiş anahtarı yok. Başka bir veritabanı açın</string>
+  <string name="passkey_already_registered">Bu hesap için bir geçiş anahtarı zaten %1$s içerisinde kaydedilmiş.</string>
+  <string name="passkey_app_unverified_title">Uygulama doğrulanamadı</string>
+  <string name="passkey_app_unverified_continue">Devam Et</string>
 </resources>

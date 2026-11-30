@@ -373,6 +373,8 @@
   <string name="field_value">Valore del campo</string>
   <string name="protection">Campo protetto</string>
   <string name="add_binary">Aggiungi un allegato</string>
+  <string name="capture_size_small">Piccolo</string>
+  <string name="capture_size_medium">Medio</string>
   <string name="add_extra_string">Aggiungi campo</string>
   <string name="configure_totp">Configura TOTP</string>
   <string name="totp_secret_key">Chiave segreta</string>
@@ -527,6 +529,7 @@
   <string name="donate_missedbday_question">Oh, il 10 maggio ti sei perso il mio compleanno! Se ti piace questa app, perché non mi mandi gli auguri di buon compleanno ed un piccolo regalo? Non è ancora troppo tardi per farmi felice! :-)</string>
   <string name="ok_donate">Dimmi di più!</string>
   <string name="no_thanks">No, non mi piace più di tanto</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Inserisci i dati di accesso WebDav:</string>
   <string name="enter_smb_login_title">Inserisci i dati di accesso Samba:</string>
   <string name="hint_http_url">URL della cartella o del file (es: mycloud.me.com/webdav/)</string>
@@ -1269,4 +1272,10 @@ Prima release pubblica
   <string name="pref_enable_periodic_background_sync_title">Sincronizzazione periodica in background</string>
   <string name="pref_periodic_background_sync_interval_title">Intervallo di sincronizzazione periodica in background</string>
   <string name="pref_periodic_background_sync_interval_summary">Imposta l\'intervallo per la sincronizzazione in background in minuti.</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Apri le impostazioni</string>
+  <string name="passkey_app_unverified_continue">Continua</string>
 </resources>

@@ -366,6 +366,8 @@
   <string name="field_value">Giá trị mục</string>
   <string name="protection">Mục được bảo vệ</string>
   <string name="add_binary">Thêm tập tin đính kèm…</string>
+  <string name="capture_size_small">Nhỏ</string>
+  <string name="capture_size_medium">Trung bình</string>
   <string name="add_extra_string">Thêm chuỗi bổ sung</string>
   <string name="configure_totp">Định cấu hình TOTP</string>
   <string name="totp_secret_key">Chìa khoá bí mật</string>
@@ -517,6 +519,7 @@
   <string name="donate_missedbday_question">Ồ, bạn đã bỏ lỡ ngày sinh nhật của tôi 10 tháng 5! Nếu bạn thích ứng dụng này, sao không gởi cho tôi vài lời chúc mừng và một món quà sinh nhật nhỏ? Chưa phải quá trễ để làm tôi hạnh phúc! :-)</string>
   <string name="ok_donate">Cho tôi biết thêm!</string>
   <string name="no_thanks">Không, tôi không thích nó lắm</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Nhập thông tin đăng nhập WebDav:</string>
   <string name="hint_http_url">URL của thư mục hoặc tập tin (ví dụ: mycloud.me.com/webdav/)</string>
   <string name="enter_owncloud_login_title">Nhập thông tin đăng nhập OwnCloud:</string>
@@ -914,4 +917,10 @@
   <string name="AutofillWarning_FillDomainInUntrustedApp">Nếu bạn tin tưởng \"%2$s\" thuộc về \"%1$s\" hoặc bạn tin tưởng ứng dụng \"%2$s\" không sử dụng sai thông tin xác thực (ví dụ: vì đây là ứng dụng trình duyệt đáng tin cậy), bạn có thể tiếp tục. Nếu không, xin vui lòng hủy bỏ.</string>
   <string name="AutofillWarning_trustAsBrowser">Luôn chấp nhận trong \"%1$s\"</string>
   <string name="english_ime_settings">Cài đặt bàn phím Keepass2Android</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Open Settings</string>
+  <string name="passkey_app_unverified_continue">Tiếp tục</string>
 </resources>
