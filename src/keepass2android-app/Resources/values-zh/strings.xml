@@ -258,6 +258,11 @@
   <string name="space">空格</string>
   <string name="search_label">搜索</string>
   <string name="show_password">显示密码</string>
+  <string name="hide_password">隐藏密码</string>
+  <string name="hidden_protected_field">已隐藏，共 %1$d 个字符</string>
+  <string name="browse">浏览</string>
+  <string name="select_icon">选择图标</string>
+  <string name="selected">已选择</string>
   <string name="sort_menu">排序...</string>
   <string name="sort_name">按名称排序</string>
   <string name="sort_db">按创建日期排序</string>
@@ -373,8 +378,15 @@
   <string name="field_value">字段值</string>
   <string name="protection">受保护的字段</string>
   <string name="add_binary">添加附件...</string>
+  <string name="attach_browse_file">浏览文件…</string>
+  <string name="attach_take_photo">拍照…</string>
+  <string name="capture_photo_title">拍照</string>
+  <string name="capture_flip_camera">切换摄像头</string>
+  <string name="camera_permission_required">拍照需要相机权限。</string>
+  <string name="capture_attachment_size_warning">选择照片尺寸</string>
   <string name="capture_size_small">小</string>
   <string name="capture_size_medium">中</string>
+  <string name="capture_size_original">原图</string>
   <string name="add_extra_string">添加额外的字符串</string>
   <string name="configure_totp">配置 TOTP</string>
   <string name="totp_secret_key">密钥</string>
@@ -416,6 +428,8 @@
   <string name="show_local_backups">显示本地备份</string>
   <string name="AcceptAllServerCertificates_title">SSL 证书</string>
   <string name="AcceptAllServerCertificates_summary">定义当证书验证失败时的行为。注意：如果验证失败您可以在您的设备上安装证书！</string>
+  <string name="OneDriveBrokerMode_title">OneDrive 设备登录（代理）</string>
+  <string name="OneDriveBrokerMode_summary">控制 OneDrive 登录是否使用设备上的 Microsoft 账户管理器（代理），部分由 Intune/Entra 管理的工作设备需要此方式。“自动”会优先尝试代理登录，失败时回退到常规登录。如果 OneDrive 在此设备上反复登录失败，请选择“从不”。</string>
   <string name="ClearOfflineCache_title">清除缓存？</string>
   <string name="ClearOfflineCache_question">此操作将删除所有缓存数据库文件。你的所有未与文件源同步的修改将会丢失！继续？</string>
   <string name="CheckForFileChangesOnSave_title">检查修改</string>
@@ -499,6 +513,7 @@
   <string name="UseOnlineMode">缓存副本同步至文件源</string>
   <string name="UseOfflineMode_Info">已从内部缓存加载数据库。数据库的更改将只会保存在内部缓存中，且只在点击“缓存副本同步至文件源”后才会进行同步。</string>
   <string name="InOfflineMode">仅使用内部缓存。</string>
+  <string name="ServerNotReachable">无法连接到服务器。请检查您的网络连接和服务器地址。</string>
   <string name="SynchronizingCachedDatabase">同步缓存的数据库…</string>
   <string name="DownloadingRemoteFile">正在加载源文件…</string>
   <string name="UploadingFile">保存文件…</string>
@@ -528,7 +543,26 @@
   <string name="donate_missedbday_question">呃，您错过了我5月10日的生日！如果您喜欢本应用，为什么不送我点生日问候与生日礼物？还不算太晚，这会让我非常高兴！:-)</string>
   <string name="ok_donate">愿闻其详</string>
   <string name="no_thanks">不，我不是那么喜欢。</string>
+  <string name="donate_title">捐赠支持 Keepass2Android</string>
+  <string name="donate_author_description">德国卡尔斯鲁厄\n业余开发者</string>
+  <string name="donate_open_source_info">Keepass2Android 是免费开源软件（GPLv3），无广告且无付费功能。我在业余时间开发它——如果您觉得它有帮助，您的捐赠将支持我持续维护和更新。非常感谢！</string>
+  <string name="donate_intro">如果您在街上遇见我，愿意请我喝杯啤酒吗？何不在线上请我一杯呢？</string>
+  <string name="donate_intro2">您觉得写代码时不应该喝啤酒？那来份可乐和薯条怎么样？</string>
+  <string name="donate_oktoberfest_beer">慕尼黑啤酒节啤酒</string>
+  <string name="donate_small_beer">小杯啤酒</string>
+  <string name="donate_coke">可乐和薯条</string>
+  <string name="donate_product_with_price">%1$s（%2$s）</string>
+  <string name="donate_other_amount">或选择其他金额（单次捐赠）：</string>
   <!-- %1$s (label) is not shown, only the price -->
+  <string name="donate_amount_price">%2$s</string>
+  <string name="donate_yearly">按年</string>
+  <string name="donate_one_time">单次</string>
+  <string name="donate_product_yearly_with_price">每年 %1$s（每年 %2$s）</string>
+  <string name="donate_subscription_active">每年 %1$s：已生效，感谢支持！点击管理。</string>
+  <string name="donate_thank_you">非常感谢 :-) 您知道吗？您可以在显示设置中隐藏捐赠选项。如果该选项呈灰色不可用，请继续使用 Keepass2Android 一段时间，直到它启用。</string>
+  <string name="donate_pending">非常感谢！付款处理完成后，您的捐赠即会生效。</string>
+  <string name="donate_billing_unavailable">目前无法通过 Google Play 捐赠：%1$s</string>
+  <string name="donate_failed">无法完成捐赠：%1$s</string>
   <string name="enter_http_login_title">输入 WebDav 登录数据：</string>
   <string name="enter_smb_login_title">输入 Samba 登录数据：</string>
   <string name="hint_http_url">文件夹或文件 URL（如: mycloud.me.com/webdav/）</string>
@@ -635,6 +669,7 @@
   <string name="TrayTotp_SettingsField_title">TOTP 字段名称设置</string>
   <string name="TrayTotp_SettingsField_summary">在这里输入设置字段的字段名称 TrayTotp</string>
   <string name="TrayTotp_prefs">TrayTotp</string>
+  <string name="Passkey_prefs">通行密钥设置</string>
   <string name="DebugLog_prefs_prefs">调试用日志文件</string>
   <string name="DebugLog_title">使用日志文件</string>
   <string name="FtpDebug_title">FTP/SFTP 调试记录</string>
@@ -762,11 +797,17 @@
   <string name="webdav_chunked_upload_size_summary">上传到 WebDav 服务器的分块大小，单位为字节。</string>
   <string name="cleartextTrafficPermitted_title">允许 WebDAV 中的明文网络流量</string>
   <string name="cleartextTrafficPermitted_summary">HTTP 连接不安全。只有当您有其他安全措施时才启用它。</string>
+  <string-array name="ChangeLog_1_16">
+    <item>新增通行密钥支持（Android 14 及更高版本）🎉。要开始使用，请打开“设置 - 应用 - 通行密钥设置”。</item>
+    <item>根据 Google 的要求，捐赠功能已切换为 Google Play 结算（适用于在 Google Play 发布的版本）</item>
+    <item>新增内置拍照功能</item>
+    <item>改进了与 TalkBack 的兼容性</item>
+  </string-array>
   <string-array name="ChangeLog_1_15_net">
-    <item>Update to Target SDK version 36</item>
+    <item>更新至 Target SDK 版本 36</item>
     <item>改进针对带有非 ASCII 字符的 WebDav 的 URL 处理</item>
-    <item>Improvements to OneDrive Authentication</item>
-    <item>Minor bug fixes</item>
+    <item>改进 OneDrive 身份验证</item>
+    <item>修复少量错误</item>
   </string-array>
   <string-array name="ChangeLog_1_15">
     <item>添加了后台同步：Keepass2Android 现在使用数据库的内部缓存副本进行加载和保存，以使这些操作更快。操作完成后，将启动与远程数据库的同步。</item>
@@ -1130,6 +1171,7 @@ Thanks to Niki Hüttner (www.close-cut.de) for the new logo!\n</string>
 * fixed bugs in Edit activity\n
 * probably introduced new bugs :-)</string>
   <string name="ChangeLog_keptDonate">捐出一杯啤酒或别的来支持我们的发展吧。</string>
+  <string name="ChangeLog_tryInAppDonation">试试全新的应用内捐赠选项吧！</string>
   <string name="ChangeLog_0_7"><b>Version 0.7</b>\n
 * Increased loading speed: key transformations now 10x faster!\n
 * Added Keepass2Android soft-keyboard: Switch to this keyboard for entering credentials. Shields you from clipboard-based password sniffers (disable old clipboard notifications in the options)\n
@@ -1204,6 +1246,11 @@ Initial public release
     <item>在验证失败时发出警告</item>
     <item>不接受无效的证书</item>
   </string-array>
+  <string-array name="OneDriveBrokerMode_options">
+    <item>自动（推荐）</item>
+    <item>始终使用设备登录</item>
+    <item>从不使用设备登录</item>
+  </string-array>
   <string name="ClearClipboardWarning">请确认您的系统可以使用，否则请使用内置键盘。</string>
   <string name="PluginDescription">为插件提供说明：</string>
   <string name="autofill_hint">Keepass2Android 支持 Android 的自动填充功能，但看起来你还没有启用它。</string>
@@ -1271,10 +1318,57 @@ Initial public release
   <string name="pref_enable_periodic_background_sync_summary">如启用，应用会定期同步解锁的数据库。这遵守上面的网络连接设置。</string>
   <string name="pref_periodic_background_sync_interval_title">定期后台同步间隔</string>
   <string name="pref_periodic_background_sync_interval_summary">设置分钟为单位的后台同步间隔</string>
+  <string name="credential_provider_service_subtitle">密码和通行密钥</string>
+  <string name="credential_provider_password_creation_description">将密码保存到新条目</string>
+  <string name="credential_provider_locked_database_description">数据库已锁定，点击解锁。</string>
+  <string name="credential_provider_passkey_creation_description">保存通行密钥</string>
+  <string name="passkey_entry_title">%1$s 的通行密钥</string>
+  <string name="passkey_unknown_username">未知</string>
+  <string name="open_app_name">打开 %1$s</string>
+  <string name="manage_credentials">管理凭据</string>
   <!-- Passkey Settings Screen -->
+  <string name="pref_passkeys_screen_summary">同步、用户验证和受信任的浏览器</string>
+  <string name="pref_passkeys_backup_category_title">同步与备份</string>
+  <string name="pref_passkeys_uv_category_title">用户验证</string>
+  <string name="passkeys_uv_setting_change_subtitle">请验证您的身份以更改此设置。</string>
   <!-- Passkey Backup Settings -->
+  <string name="passkeys_backup_eligibility_title">允许同步通行密钥</string>
+  <string name="passkeys_backup_eligibility_summary">告知网站通行密钥可能会被复制到其他设备（例如通过同步数据库）。部分网站会对这类通行密钥采取不同处理方式。</string>
+  <string name="passkeys_backup_state_title">将通行密钥报告为已同步</string>
+  <string name="passkeys_backup_state_summary">告知网站通行密钥已备份或同步到其他设备。如果您会同步或备份数据库，请启用此项。</string>
   <!-- Passkey User Verification -->
+  <string name="passkeys_force_user_verification_when_preferred_title">请求“首选”时强制用户验证</string>
+  <string name="passkeys_force_user_verification_when_preferred_summary">当网站请求“首选”用户验证时，在使用通行密钥前仍要求通过生物识别或设备锁验证。</string>
+  <string name="passkeys_force_uv_not_available">此选项要求设备已设置屏幕锁（PIN 码、图案或密码）或强生物识别。否则将无法继续使用通行密钥。请先设置屏幕锁。</string>
+  <string name="passkey_user_verification_required_title">需要用户验证</string>
+  <string name="passkey_user_verification_required_description">请验证您的身份以使用此通行密钥。</string>
   <!-- Passkey trusted (privileged) browsers -->
+  <string name="pref_passkeys_browsers_category_title">浏览器</string>
+  <string name="passkeys_enable_provider_title">设为通行密钥提供程序</string>
+  <string name="passkeys_enable_provider_summary">打开 Android 的密码和通行密钥设置，您可以在其中启用 Keepass2Android。</string>
+  <string name="passkeys_provider_enabled_summary">已为密码和通行密钥启用 Keepass2Android。点击打开 Android 设置。</string>
+  <string name="passkeys_provider_not_enabled_summary">未启用。点击打开 Android 的密码和通行密钥设置，并将 Keepass2Android 设为首选服务。如果已经选中，请先选择“无”，然后再重新选择 Keepass2Android。</string>
+  <string name="passkey_provider_hint">Keepass2Android 现已支持通行密钥，但尚未启用为通行密钥提供程序。请打开 Android 设置并将 Keepass2Android 设为首选服务。如果已经选中，请先选择“无”，然后再重新选择 Keepass2Android。</string>
   <string name="passkey_provider_enable">打开设置</string>
+  <string name="chrome_autofill_hint_title">在 Chrome 中使用 Keepass2Android</string>
+  <string name="chrome_autofill_hint">Chrome 当前设置为使用 Google 密码管理工具填充密码。要在 Chrome 中使用 Keepass2Android，请打开 Chrome 设置并选择“使用其他服务自动填充”。</string>
+  <string name="chrome_autofill_open_settings">打开 Chrome 设置</string>
+  <string name="passkeys_privileged_apps_title">受信任的浏览器</string>
+  <string name="passkeys_privileged_apps_summary">除内置的已知浏览器列表外，允许为网站使用通行密钥的浏览器。请仅选择您信任的浏览器：受信任的浏览器可以为任何网站使用您的通行密钥。</string>
+  <string name="passkeys_privileged_apps_none">没有已安装且未包含在内置列表中的其他浏览器。</string>
+  <string name="passkeys_privileged_apps_not_installed">%1$s（未安装）</string>
+  <string name="passkey_unknown_browser_title">未知浏览器</string>
+  <string name="passkey_unknown_browser_message">%1$s（%2$s）想要为网站使用通行密钥，但它不在已知浏览器列表中。\n\n仅在您确定此浏览器合法时才信任它：受信任的浏览器可以为任何网站使用您的通行密钥。\n\n签名证书（SHA-256）：\n%3$s</string>
+  <string name="passkey_unknown_browser_add">信任浏览器</string>
+  <string name="passkey_request_interrupted">请求已中断，请重试。</string>
+  <string name="passkey_create_failed">无法注册通行密钥。该条目已保存到数据库中，但无法正常使用，您可以将其删除。</string>
+  <string name="passkey_user_verification_unavailable">此网站需要用户验证。请设置屏幕锁以使用您的通行密钥。</string>
+  <string name="credential_provider_no_match_open_database">没有匹配的通行密钥。打开另一个数据库</string>
+  <string name="passkey_group_not_searchable">通行密钥已保存在群组“%1$s”中，但该群组已关闭搜索功能。在您将其移动到其他群组之前，%2$s 不会在登录时提供该通行密钥。</string>
+  <string name="passkey_already_registered">此账户的通行密钥已保存在 %1$s 中。</string>
+  <string name="credential_provider_entry_not_found">未找到该条目。请解锁包含此条目的数据库后重试。</string>
+  <string name="passkey_app_not_linked">%1$s 不允许使用 %2$s 的通行密钥：该网站未将此应用列为关联应用。</string>
+  <string name="passkey_app_unverified_title">无法验证应用</string>
+  <string name="passkey_app_unverified_message">Keepass2Android 无法检查 %1$s（%2$s）是否允许使用 %3$s 的通行密钥，因为无法加载该网站的关联应用列表。\n\n仅在您信任此应用时继续。下次将会重新检查。</string>
   <string name="passkey_app_unverified_continue">继续</string>
 </resources>
