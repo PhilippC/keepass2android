@@ -1060,38 +1060,104 @@ public class KP2AKeyboard extends InputMethodService
                 applyNavBarInsetsToInputViewLayout();
             }
         }, 100);
+        mHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                applyNavBarInsetsToInputViewLayout();
+            }
+        }, 400);
     }
+
+    private View mInsetsLayoutListenerView;
 
     private void applyNavBarInsetsToInputViewLayout() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return;
         final View inputView = mKeyboardSwitcher.getInputView();
         if (inputView == null) return;
 
-        WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
-        android.view.WindowMetrics metrics = wm.getCurrentWindowMetrics();
-        android.graphics.Insets nav =
-                metrics.getWindowInsets().getInsets(WindowInsets.Type.navigationBars());
+        if (mInsetsLayoutListenerView != inputView) {
+            mInsetsLayoutListenerView = inputView;
+            // the input view is laid out after the window is shown or the keyboard was switched:
+            // re-evaluate then (the margin is only changed if the result differs)
+            inputView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
+                public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                           int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                    if (bottom - top != oldBottom - oldTop) {
+                        v.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                applyNavBarInsetsToInputViewLayout();
+                            }
+                        });
+                    }
+                }
+            });
+        }
 
-        android.view.Window win = getWindow() != null ? getWindow().getWindow() : null;
-        View decor = win != null ? win.getDecorView() : null;
-        int decorWidth = decor != null ? decor.getWidth() : 0;
-        int decorHeight = decor != null ? decor.getHeight() : 0;
-        int displayWidth = metrics.getBounds().width();
-        int displayHeight = metrics.getBounds().height();
+        // Make sure we are notified when the insets of the IME window change.
+        inputView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                applyInsetsToInputViewLayout(v, insets);
+                return insets;
+            }
+        });
 
-        final int tolerancePx = 2;
-        boolean windowAlreadyExcludesHorizontalNav = decorWidth > 0
-                && decorWidth <= (displayWidth - nav.left - nav.right + tolerancePx);
+        // Use the insets that were actually dispatched to the IME window (not the display-wide
+        // metrics): they only contain the part of the system bars the IME window really
+        // overlaps. This avoids a blank strip if the window is already placed above the
+        // navigation bar and still covers the gesture/IME-switcher area if it is not.
+        WindowInsets rootInsets = inputView.getRootWindowInsets();
+        if (rootInsets == null) {
+            // not attached yet: use the display's insets, this is corrected later.
+            WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+            rootInsets = wm.getCurrentWindowMetrics().getWindowInsets();
+        }
+        applyInsetsToInputViewLayout(inputView, rootInsets);
+    }
 
-        int effectiveLeft = windowAlreadyExcludesHorizontalNav ? 0 : nav.left;
-        int effectiveRight = windowAlreadyExcludesHorizontalNav ? 0 : nav.right;
-        // Do not infer bottom-nav exclusion from decor height: IME windows are naturally
-        // shorter than display height, so that heuristic wrongly drops bottom inset.
+    /**
+     * Returns the number of pixels between the bottom edge of the view (without its margin) and the
+     * bottom edge of the window's decor view, including the view's own bottom margin.
+     * Returns 0 if the view is not laid out yet.
+     */
+    private int getSpaceBelowView(View view) {
+        if (!view.isAttachedToWindow() || view.getHeight() <= 0) return 0;
+        int bottom = view.getBottom();
+        View current = view;
+        while (current.getParent() instanceof View) {
+            View parent = (View) current.getParent();
+            if (parent.getParent() instanceof View) {
+                // parent is not the root: translate into the coordinates of its parent
+                bottom += parent.getTop() - parent.getScrollY();
+            }
+            current = parent;
+        }
+        return current.getHeight() - bottom;
+    }
+
+    private void applyInsetsToInputViewLayout(View inputView, WindowInsets windowInsets) {
+        android.graphics.Insets nav = windowInsets.getInsets(
+                WindowInsets.Type.navigationBars() | WindowInsets.Type.captionBar());
+        int effectiveLeft = nav.left;
+        int effectiveRight = nav.right;
         int effectiveBottom = nav.bottom;
 
         ViewGroup.LayoutParams lp = inputView.getLayoutParams();
         if (lp instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
+
+            // Depending on the Android version, the IME window already reserves space below the
+            // input view for the navigation bar (e.g. Android 13), or it does not (edge-to-edge,
+            // newer versions). Measure the space below the input view that is not caused by our
+            // own margin (in window coordinates, so independent of window animations) and only
+            // add the part of the inset that is not reserved yet.
+            int reservedBelow = getSpaceBelowView(inputView) - mlp.bottomMargin;
+            if (reservedBelow > 0) {
+                effectiveBottom = Math.max(0, effectiveBottom - reservedBelow);
+            }
+
             if (mlp.leftMargin != effectiveLeft || mlp.rightMargin != effectiveRight
                     || mlp.bottomMargin != effectiveBottom) {
                 mlp.leftMargin   = effectiveLeft;
