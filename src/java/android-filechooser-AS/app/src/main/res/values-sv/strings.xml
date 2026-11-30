@@ -22,8 +22,8 @@
     <string name="afc_hint_folder_name">mappnamn</string>
     <string name="afc_hint_save_as_filename">filnamn</string>
     <string name="afc_hint_search">sök</string>
-    <string name="afc_msg_app_doesnot_have_permission_to_create_files">Detta program har inte behörighet att skapa filer/mappar</string>
-    <string name="afc_msg_app_doesnot_have_permission_to_delete_files">Detta program har inte behörighet att ta bort filer/mappar</string>
+    <string name="afc_msg_app_doesnot_have_permission_to_create_files">Den här applikationen har inte behörighet att skapa filer/mappar</string>
+    <string name="afc_msg_app_doesnot_have_permission_to_delete_files">Den här applikationen har inte behörighet att ta bort filer/mappar</string>
     <string name="afc_msg_cancelled">Avbruten</string>
     <string name="afc_msg_cannot_connect_to_file_provider_service">Kan inte ansluta till tjänsten som tillhandahåller filen</string>
     <string name="afc_msg_cannot_create_new_folder_here">Kan inte skapa ny mapp här</string>
@@ -56,15 +56,15 @@
     <string name="afc_title_sort_by">Sortera efter…</string>
     <string name="afc_yesterday">Igår</string>
     <plurals name="afc_title_choose_directories">
-        <item quantity="one">Välj mapp&#8230;</item>
-        <item quantity="other">Välj mappar&#8230;</item>
+        <item quantity="one">Välj mapp…</item>
+        <item quantity="other">Välj mappar…</item>
     </plurals>
     <plurals name="afc_title_choose_files">
-        <item quantity="one">Välj fil&#8230;</item>
-        <item quantity="other">Välj filer&#8230;</item>
+        <item quantity="one">Välj fil…</item>
+        <item quantity="other">Välj filer…</item>
     </plurals>
     <plurals name="afc_title_choose_files_directories">
-        <item quantity="one">Välj fil/mapp&#8230;</item>
-        <item quantity="other">Välj filer/mappar&#8230;</item>
+        <item quantity="one">Välj fil/mapp…</item>
+        <item quantity="other">Välj filer/mappar…</item>
     </plurals>
 </resources>
