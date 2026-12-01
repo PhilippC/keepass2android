@@ -440,6 +440,15 @@
             android:id="@+id/list_fragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
+        <!-- slim indicator for background operations: overlays the list so that showing/hiding it
+             does not move the list. Controlled by BackgroundOperationContainer. -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/background_ops_slim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:indeterminate="true"
+            android:visibility="gone" />
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fabCancelAddNew"
             android:layout_width="wrap_content"
