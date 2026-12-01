@@ -57,7 +57,11 @@ namespace Kp2aPasskey.Core
       var passkeyFieldsJson = new JSONObject();
       passkeyFieldsJson.Put(PwDefs.TitleField, title);
       passkeyFieldsJson.Put(PwDefs.UserNameField, username);
-      passkeyFieldsJson.Put(PwDefs.UrlField, relyingParty);
+      // The RP ID is a bare domain; the URL field needs a scheme so that it can be opened.
+      var url = relyingParty;
+      if (!string.IsNullOrEmpty(url) && !url.Contains("://"))
+        url = "https://" + url;
+      passkeyFieldsJson.Put(PwDefs.UrlField, url);
 
       // Add passkey extra fields
       passkeyFieldsJson.Put(PasskeyStorage.FieldUsername, passkey.Username);
