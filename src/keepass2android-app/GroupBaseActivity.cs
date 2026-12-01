@@ -1583,6 +1583,7 @@ namespace keepass2android
       base.OnActivityCreated(savedInstanceState);
 
       ListView.SetMultiChoiceModeListener(this);
+      ListView.FastScrollEnabled = true;
       if (App.Kp2a.OpenDatabases.Any(db => db.CanWrite))
       {
         ListView.ChoiceMode = ChoiceMode.MultipleModal;
