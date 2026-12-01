@@ -206,13 +206,18 @@ namespace keepass2android
     }
   }
 
-  public class PwGroupListAdapter : BaseAdapter
+  public class PwGroupListAdapter : BaseAdapter, ISectionIndexer
   {
 
     private readonly GroupBaseActivity _act;
     private readonly PwGroup _group;
     private List<PwGroup> _groupsForViewing;
     private List<PwEntry> _entriesForViewing;
+
+    //fast scroll sections (only used if the list is sorted by name)
+    private readonly List<string> _sectionLabels = new List<string>();
+    private readonly List<int> _sectionStartPositions = new List<int>();
+    private int[] _sectionOfPosition = new int[0];
 
     public bool InActionMode { get; set; }
 
@@ -271,6 +276,68 @@ namespace keepass2android
       {
         _groupsForViewing = new List<PwGroup>(_group.Groups);
       }
+
+      BuildSections(sortOrder is NameSortOrder);
+    }
+
+    private static string GetSectionLabel(string name)
+    {
+      if (string.IsNullOrEmpty(name))
+        return "#";
+      string first = name.TrimStart().Length > 0 ? name.TrimStart().Substring(0, 1) : "#";
+      if (!char.IsLetter(first[0]))
+        return "#";
+      return first.ToUpper(CultureInfo.CurrentCulture);
+    }
+
+    private void BuildSections(bool byName)
+    {
+      _sectionLabels.Clear();
+      _sectionStartPositions.Clear();
+      int count = _groupsForViewing.Count + _entriesForViewing.Count;
+      _sectionOfPosition = new int[count];
+      if (!byName)
+        return;
+
+      for (int i = 0; i < count; i++)
+      {
+        string name = i < _groupsForViewing.Count
+          ? _groupsForViewing[i].Name
+          : _entriesForViewing[i - _groupsForViewing.Count].Strings.ReadSafe(PwDefs.TitleField);
+        string label = GetSectionLabel(name);
+        if (_sectionLabels.Count == 0 || _sectionLabels[_sectionLabels.Count - 1] != label)
+        {
+          _sectionLabels.Add(label);
+          _sectionStartPositions.Add(i);
+        }
+        _sectionOfPosition[i] = _sectionLabels.Count - 1;
+      }
+    }
+
+    public Java.Lang.Object[] GetSections()
+    {
+      var sections = new Java.Lang.Object[_sectionLabels.Count];
+      for (int i = 0; i < sections.Length; i++)
+        sections[i] = new Java.Lang.String(_sectionLabels[i]);
+      return sections;
+    }
+
+    public int GetPositionForSection(int sectionIndex)
+    {
+      if (_sectionStartPositions.Count == 0)
+        return 0;
+      if (sectionIndex < 0)
+        sectionIndex = 0;
+      if (sectionIndex >= _sectionStartPositions.Count)
+        sectionIndex = _sectionStartPositions.Count - 1;
+      return _sectionStartPositions[sectionIndex];
+    }
+
+    public int GetSectionForPosition(int position)
+    {
+      if (position < 0 || position >= _sectionOfPosition.Length)
+        return 0;
+      return _sectionOfPosition[position];
     }
 
     public override int Count
