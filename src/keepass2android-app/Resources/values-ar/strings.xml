@@ -351,9 +351,11 @@
   <string name="field_value">بيانات الحقل</string>
   <string name="protection">حقل محمي</string>
   <string name="add_binary">إضافة مرفق</string>
+  <string name="attach_browse_file">…</string>
   <string name="capture_size_small">صغيرة</string>
   <string name="capture_size_medium">متوسطة</string>
   <string name="add_extra_string">إضافة نص إضافي</string>
+  <string name="totp_scan"></string>
   <string name="delete_extra_string">حذف النص الإضافي</string>
   <string name="database_loaded_quickunlock_enabled">%1$s: مقفل. \"فتح القفل السريع\" مفعل.</string>
   <string name="database_loaded_unlocked">%1$s: مفتوح.</string>
@@ -396,6 +398,7 @@
   <string name="ShowSeparateNotifications_summary">عرض إشعارات منفصلة عند \"نسخ اسم المستخدم وكلمة المرور إلى حافظة لوحة المفاتيح\" و \"تفعيل لوحة المفاتيح\".</string>
   <string name="AccServiceAutoFill_prefs">خدمة التعبئة التلقائية</string>
   <string name="AutoFill_prefs">استخدام خدمة التعبئة التلقائية</string>
+  <string name="AutoFillTotp_prefs_ShowNotification_summary"></string>
   <string name="ShowKp2aKeyboardNotification_title">إشعار لوحة المفاتيح KP2A</string>
   <string name="ShowKp2aKeyboardNotification_summary">جعل الإدخال الكامل متاحاً من خلال لوحة مفاتيح KP2A (موصى به).</string>
   <string name="OpenKp2aKeyboardAutomatically_title">تبديل لوحة المفاتيح</string>
@@ -561,6 +564,7 @@
   <string name="TrayTotp_SettingsField_title">اسم الحقل \"إعدادات TOTP\"</string>
   <string name="TrayTotp_SettingsField_summary">أدخل اسمًا لحقل \"إعدادات TrayTotp\" هنا.</string>
   <string name="TrayTotp_prefs">TrayTotp</string>
+  <string name="Passkey_prefs"></string>
   <string name="DebugLog_prefs_prefs">سجل الملفات لتصحيح الأخطاء</string>
   <string name="DebugLog_title">استخدم ملف المفتاح</string>
   <string name="DebugLog_summary">كتابة إخراج التطبيق إلى ملف سجل محلي</string>
