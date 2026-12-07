@@ -193,6 +193,8 @@
   <string name="maskpass_summary">Hide passwords by default</string>
   <string name="masktotp_title">Mask TOTP field</string>
   <string name="masktotp_summary">Hide TOTP field by default</string>
+  <string name="masknotes_title">Mask notes field</string>
+  <string name="masknotes_summary">Hide notes field by default</string>
   <string name="NoAutofillDisabling_title">No option to disable autofill</string>
   <string name="NoAutofillDisabling_summary">If activated, the app will not show the option to disable autofill for specific entries.</string>
   <string name="menu_about">About</string>

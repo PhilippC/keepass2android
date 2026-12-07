@@ -295,6 +295,15 @@
                   android:gravity="right|bottom"
                   android:layout_alignParentRight="true" android:importantForAccessibility="no"/>
         <TextView
+                  android:id="@+id/entry_comment_masked"
+                  android:layout_width="fill_parent"
+                  android:layout_height="wrap_content"
+                  android:password="true"
+                  android:visibility="gone"
+                  android:typeface="monospace"
+                  android:layout_toLeftOf="@id/comment_vdots"
+                  style="@style/EntryItem" />
+        <TextView
                   android:id="@+id/entry_comment"
                   android:layout_width="fill_parent"
                   android:layout_height="wrap_content"

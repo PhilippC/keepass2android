@@ -453,6 +453,8 @@ namespace keepass2android
           !prefs.GetBoolean(GetString(Resource.String.maskpass_key), Resources.GetBoolean(Resource.Boolean.maskpass_default));
       _showTotpDefault =
           !prefs.GetBoolean(GetString(Resource.String.masktotp_key), Resources.GetBoolean(Resource.Boolean.masktotp_default));
+      _maskNotes =
+          prefs.GetBoolean(GetString(Resource.String.masknotes_key), Resources.GetBoolean(Resource.Boolean.masknotes_default));
 
       RequestWindowFeature(WindowFeatures.IndeterminateProgress);
 
@@ -903,7 +905,12 @@ namespace keepass2android
     {
       if (!_showPassword.ContainsKey(protectedTextView))
       {
-        _showPassword[protectedTextView] = fieldKey == Kp2aTotp.TotpKey ? _showTotpDefault : _showPasswordDefault;
+        _showPassword[protectedTextView] = fieldKey switch
+        {
+          Kp2aTotp.TotpKey => _showTotpDefault,
+          PwDefs.NotesField => false,
+          _ => _showPasswordDefault
+        };
       }
       var protectedTextviewGroup = new ProtectedTextviewGroup { ProtectedField = protectedTextView, VisibleProtectedField = visibleTextView };
       _protectedTextViews.Add(protectedTextviewGroup);
@@ -1056,7 +1063,15 @@ namespace keepass2android
       {
         PopulateText(Resource.Id.entry_expires, Resource.Id.entryfield_container_expires, null);
       }
-      PopulateStandardText(Resource.Id.entry_comment, Resource.Id.entryfield_container_comment, PwDefs.NotesField);
+      if (_maskNotes)
+      {
+        PopulateStandardText(new List<int> { Resource.Id.entry_comment_masked, Resource.Id.entry_comment }, Resource.Id.entryfield_container_comment, PwDefs.NotesField);
+        RegisterProtectedTextView(PwDefs.NotesField, FindViewById<TextView>(Resource.Id.entry_comment_masked), FindViewById<TextView>(Resource.Id.entry_comment));
+      }
+      else
+      {
+        PopulateStandardText(Resource.Id.entry_comment, Resource.Id.entryfield_container_comment, PwDefs.NotesField);
+      }
       RegisterTextPopup(FindViewById<RelativeLayout>(Resource.Id.comment_container),
                         FindViewById(Resource.Id.comment_vdots), PwDefs.NotesField,
                         FindViewById(Resource.Id.entryfield_container_comment));
@@ -1158,7 +1173,8 @@ namespace keepass2android
     }
     private List<IPopupMenuItem> RegisterTextPopup(View container, View anchor, string fieldKey, View outerContainer)
     {
-      return RegisterTextPopup(container, anchor, fieldKey, Entry.Strings.GetSafe(fieldKey).IsProtected || fieldKey == Kp2aTotp.TotpKey, outerContainer);
+      return RegisterTextPopup(container, anchor, fieldKey,
+          Entry.Strings.GetSafe(fieldKey).IsProtected || fieldKey == Kp2aTotp.TotpKey || (fieldKey == PwDefs.NotesField && _maskNotes), outerContainer);
     }
 
     private List<IPopupMenuItem> RegisterTextPopup(View container, View anchor, string fieldKey, bool isProtected, View outerContainer)
@@ -1169,12 +1185,14 @@ namespace keepass2android
           container,
           anchor);
       popupItems.Add(new CopyToClipboardPopupMenuIcon(this, _stringViews[fieldKey], isProtected));
-      if (isProtected)
+      // notes are only toggleable when masked by the app setting (a database-protected notes field is shown as is)
+      if (isProtected && (fieldKey != PwDefs.NotesField || _maskNotes))
       {
         var valueView = container.FindViewById<TextView>(fieldKey switch
         {
           PwDefs.PasswordField => Resource.Id.entry_password,
           Kp2aTotp.TotpKey => Resource.Id.entry_totp,
+          PwDefs.NotesField => Resource.Id.entry_comment_masked,
           _ => Resource.Id.entry_extra
         });
         popupItems.Add(new ToggleVisibilityPopupMenuItem(this, valueView));
@@ -1383,6 +1401,7 @@ namespace keepass2android
     private ExportBinaryProcessManager _exportBinaryProcessManager;
     private bool _showPasswordDefault;
     private bool _showTotpDefault;
+    private bool _maskNotes;
     private int _historyIndex;
 
     protected override void OnSaveInstanceState(Bundle outState)
