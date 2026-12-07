@@ -483,6 +483,14 @@
   <string name="shared_file_title">Общий файл</string>
   <string name="shared_file_message">Что вы хотите сделать с %1$s?</string>
   <string name="shared_file_not_a_database">Этот файл не похож на базу данных KeePass.</string>
+  <string name="shared_file_open_as_database">Открыть как базу данных</string>
+  <string name="shared_file_attach_to_entry">Прикрепить к записи</string>
+  <string name="attach_file_info">Откройте существующую запись или добавьте новую, чтобы прикрепить \"%1$s\".</string>
+  <string name="attach_file_dialog_title">Прикрепить файл</string>
+  <string name="attach_file_button">Прикрепить</string>
+  <string name="attach_file_name_hint">Название вложения</string>
+  <string name="attach_file_name_exists">Вложение с таким именем уже существует.</string>
+  <string name="attach_file_done">Прикрепил %1$s к %2$s.</string>
   <string name="RecycleBin">Корзина</string>
   <string name="AskDeletePermanentlyEntry">Вы хотите окончательно удалить эту запись? Нажмите Нет, чтобы переместить в корзину.</string>
   <string name="AskDeletePermanentlyGroup">Вы хотите окончательно удалить эту группу? Нажмите Нет, чтобы переместить в корзину.</string>
