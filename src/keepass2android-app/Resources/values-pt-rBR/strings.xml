@@ -194,6 +194,8 @@
   <string name="maskpass_summary">Esconder senha por padrão</string>
   <string name="masktotp_title">Mascarar campo TOTP</string>
   <string name="masktotp_summary">Ocultar campo TOTP por padrão</string>
+  <string name="masknotes_title">Mascarar campo de notas</string>
+  <string name="masknotes_summary">Ocultar campo de notas por padrão</string>
   <string name="NoAutofillDisabling_title">Sem opção de desabilitar preenchimento automático</string>
   <string name="NoAutofillDisabling_summary">Se ativado, o app não irá mostrar a opção de desabilitar o preenchimento automático para entradas específicas.</string>
   <string name="menu_about">Sobre</string>
