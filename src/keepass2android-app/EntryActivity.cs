@@ -1598,6 +1598,48 @@ namespace keepass2android
 
     }
 
+    /// <summary>
+    /// Adds the contents of the file at the given uri as attachment, saves the database and then calls finishAction
+    /// </summary>
+    internal void AddBinaryToEntry(string name, Android.Net.Uri uri, Action<EntryActivity> finishAction)
+    {
+      byte[] data;
+      try
+      {
+        using (var stream = ContentResolver.OpenInputStream(uri))
+        {
+          data = EntryEditActivity.ReadFully(stream);
+        }
+      }
+      catch (Exception e)
+      {
+        Kp2aLog.Log(e.ToString());
+        App.Kp2a.ShowMessage(this, GetString(Resource.String.AttachFailed) + " " + Util.GetErrorMessage(e), MessageSeverity.Error);
+        return;
+      }
+
+      PwEntry initialEntry = Entry.CloneDeep();
+
+      PwEntry newEntry = Entry;
+      newEntry.History = newEntry.History.CloneDeep();
+      newEntry.CreateBackup(null);
+
+      newEntry.Touch(true, false); // Touch *after* backup
+      newEntry.Binaries.Set(name, new ProtectedBinary(false, data));
+
+      ActionOnOperationFinished closeOrShowError = new ActionInContextInstanceOnOperationFinished(ContextInstanceId, App.Kp2a, (success, message, context) =>
+      {
+        OnOperationFinishedHandler.DisplayMessage(this, message, true);
+        if (success)
+          finishAction(context as EntryActivity);
+      });
+
+      OperationWithFinishHandler runnable = new UpdateEntry(App.Kp2a, initialEntry, newEntry, closeOrShowError);
+
+      BlockingOperationStarter pt = new BlockingOperationStarter(App.Kp2a, runnable);
+      pt.Run();
+    }
+
     public bool GetVisibilityForProtectedView(TextView protectedView)
     {
       if (protectedView == null)

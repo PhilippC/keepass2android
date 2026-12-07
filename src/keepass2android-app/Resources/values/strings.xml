@@ -481,6 +481,17 @@
   <string name="AskOverwriteBinary_yes">Overwrite</string>
   <string name="AskOverwriteBinary_no">Rename</string>
   <string name="AttachFailed">Failed to add file attachment.</string>
+  <string name="shared_file_title">Shared file</string>
+  <string name="shared_file_message">What do you want to do with %1$s?</string>
+  <string name="shared_file_not_a_database">This file does not look like a KeePass database.</string>
+  <string name="shared_file_open_as_database">Open as database</string>
+  <string name="shared_file_attach_to_entry">Attach to entry</string>
+  <string name="attach_file_info">Open an existing entry or add a new entry to attach \"%1$s\".</string>
+  <string name="attach_file_dialog_title">Attach file</string>
+  <string name="attach_file_button">Attach</string>
+  <string name="attach_file_name_hint">Attachment name</string>
+  <string name="attach_file_name_exists">An attachment with this name already exists.</string>
+  <string name="attach_file_done">Attached %1$s to %2$s.</string>
   <string name="RecycleBin">Recycle Bin</string>
   <string name="AskDeletePermanentlyEntry">Do you want to delete this entry permanently? Press No to recycle.</string>
   <string name="AskDeletePermanentlyGroup">Do you want to delete this group permanently? Press No to recycle.</string>
