@@ -27,6 +27,11 @@ android {
         sourceCompatibility 11
         targetCompatibility 11
     }
+
+    packagingOptions {
+        // present in both jsch and bcprov
+        exclude 'META-INF/versions/*/OSGI-INF/MANIFEST.MF'
+    }
 }
 
 //apply plugin: 'com.getkeepsafe.dexcount'
