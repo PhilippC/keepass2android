@@ -22,7 +22,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -39,6 +44,7 @@ import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Logger;
 import com.jcraft.jsch.Session;
 import com.jcraft.jsch.SftpATTRS;
+import com.jcraft.jsch.SocketFactory;
 import com.jcraft.jsch.SftpException;
 import com.jcraft.jsch.UserInfo;
 
@@ -481,7 +487,81 @@ public class SftpStorage extends JavaFileStorageBase {
 
 	}
 
+	/**
+	 * Socket factory which tries all addresses a host name resolves to (e.g. AAAA and A records)
+	 * one after the other. JSch's default only uses the first address, so a broken IPv6 route
+	 * made the connection fail although the IPv4 address would work.
+	 */
+	static class FallbackSocketFactory implements SocketFactory {
+		// per-address timeout used for all but the last address if the user did not set a timeout,
+		// so that a dead address does not block the fallback to the next one for minutes
+		private static final int DEFAULT_ADDRESS_TIMEOUT_MS = 10000;
+		private static final java.util.concurrent.ConcurrentHashMap<String, InetAddress> LAST_WORKING_ADDRESS =
+				new java.util.concurrent.ConcurrentHashMap<>();
+		private final int connectTimeoutMs;
+
+		FallbackSocketFactory(int connectTimeoutMs) {
+			this.connectTimeoutMs = connectTimeoutMs;
+		}
+
+		@Override
+		public Socket createSocket(String host, int port) throws IOException {
+			InetAddress[] addresses = InetAddress.getAllByName(host);
+			// try the address which worked last time first: one SFTP operation opens several
+			// connections and a dead address should only cost its timeout once
+			InetAddress preferred = LAST_WORKING_ADDRESS.get(host + ":" + port);
+			if (preferred != null) {
+				for (int i = 1; i < addresses.length; i++) {
+					if (addresses[i].equals(preferred)) {
+						addresses[i] = addresses[0];
+						addresses[0] = preferred;
+						break;
+					}
+				}
+			}
+			IOException firstError = null;
+			for (int i = 0; i < addresses.length; i++) {
+				boolean isLast = i == addresses.length - 1;
+				int timeout = connectTimeoutMs;
+				if (timeout <= 0 && !isLast) {
+					timeout = DEFAULT_ADDRESS_TIMEOUT_MS;
+				}
+				Socket socket = new Socket();
+				try {
+					socket.connect(new InetSocketAddress(addresses[i], port), Math.max(timeout, 0));
+					socket.setTcpNoDelay(true);
+					LAST_WORKING_ADDRESS.put(host + ":" + port, addresses[i]);
+					return socket;
+				} catch (IOException e) {
+					Log.d(TAG, "connect to " + addresses[i] + " failed: " + e);
+					try {
+						socket.close();
+					} catch (IOException ignored) {
+					}
+					if (firstError == null) {
+						firstError = e;
+					} else {
+						firstError.addSuppressed(e);
+					}
+				}
+			}
+			throw firstError != null ? firstError : new UnknownHostException(host);
+		}
+
+		@Override
+		public InputStream getInputStream(Socket socket) throws IOException {
+			return socket.getInputStream();
+		}
+
+		@Override
+		public OutputStream getOutputStream(Socket socket) throws IOException {
+			return socket.getOutputStream();
+		}
+	}
+
 	private void sessionConnect(Session session, ConnectionInfo cInfo) throws JSchException {
+		int timeoutMs = cInfo.connectTimeoutSec != UNSET_SFTP_CONNECT_TIMEOUT ? cInfo.connectTimeoutSec * 1000 : 0;
+		session.setSocketFactory(new FallbackSocketFactory(timeoutMs));
 		if (cInfo.connectTimeoutSec != UNSET_SFTP_CONNECT_TIMEOUT) {
 			session.connect(cInfo.connectTimeoutSec * 1000);
 		} else {
