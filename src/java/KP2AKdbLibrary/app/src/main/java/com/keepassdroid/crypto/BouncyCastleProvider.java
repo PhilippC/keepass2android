@@ -30,7 +30,10 @@ public class BouncyCastleProvider extends Provider {
 	public BouncyCastleProvider() {
 		super("BouncyCastleProvider", 1.0, "");
 
-		put("Cipher.TWOFISH", org.bouncycastle.jce.provider.JCEBlockCipher.Twofish.class.getName());
+		// Twofish implementation from bcprov (org.bouncycastle:bcprov-jdk18on). Registered only in this
+		// private provider instance, not via Security.addProvider(), so it cannot clash with Android's
+		// built-in "BC" provider and AES requests still go to the platform/native providers.
+		put("Cipher.TWOFISH", org.bouncycastle.jcajce.provider.symmetric.Twofish.ECB.class.getName());
 	}
 
 }
