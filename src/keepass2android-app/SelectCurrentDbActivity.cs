@@ -339,8 +339,7 @@ namespace keepass2android
             GetIocFromUri(Intent.Data);
           }
         }
-        else if (Intent.Action == Intent.ActionSend && Intent.GetStringExtra(Intent.ExtraText) == null
-                 && Intent.GetParcelableExtra(Intent.ExtraStream) is Uri sharedFileUri)
+        else if (GetSharedFileUri(Intent) is Uri sharedFileUri)
         {
           ShowSharedFileDialog(sharedFileUri);
         }
@@ -401,11 +400,37 @@ namespace keepass2android
       base.OnStop();
     }
 
+    protected override void OnNewIntent(Intent intent)
+    {
+      base.OnNewIntent(intent);
+
+      //this activity is SingleInstance: a file shared while it is already running arrives here, not in OnCreate
+      if (GetSharedFileUri(intent) is Uri sharedFileUri)
+      {
+        Intent = intent;
+        AppTask = new NullTask();
+        ShowSharedFileDialog(sharedFileUri);
+      }
+    }
+
+    /// <summary>
+    /// Returns the uri of a file shared with ActionSend or null if the intent does not share a file (but e.g. text)
+    /// </summary>
+    private static Uri GetSharedFileUri(Intent intent)
+    {
+      if (intent.Action == Intent.ActionSend && intent.GetStringExtra(Intent.ExtraText) == null)
+        return intent.GetParcelableExtra(Intent.ExtraStream) as Uri;
+      return null;
+    }
+
     /// <summary>
     /// Asks the user whether a file shared to KP2A should be opened as database or attached to an entry
     /// </summary>
     private void ShowSharedFileDialog(Uri fileUri)
     {
+      //a previous share may still be waiting for the user's choice
+      _sharedFileDialog?.Dismiss();
+
       string fileName = EntryEditActivity.GetFileName(ContentResolver, fileUri) ?? fileUri.ToString();
       bool canBeDatabase = HasKeePassSignature(fileUri);
 
@@ -434,9 +459,9 @@ namespace keepass2android
       });
       builder.SetNeutralButton(GetString(Resource.String.cancel), (dlgSender, dlgEvt) => Finish());
 
-      var dialog = builder.Create();
-      dialog.Show();
-      dialog.GetButton((int)DialogButtonType.Positive).Enabled = canBeDatabase;
+      _sharedFileDialog = builder.Create();
+      _sharedFileDialog.Show();
+      _sharedFileDialog.GetButton((int)DialogButtonType.Positive).Enabled = canBeDatabase;
     }
 
     /// <summary>
@@ -828,6 +853,7 @@ namespace keepass2android
     public bool LaunchingOther { get; set; }
 
     private bool _waitingForSharedFileChoice;
+    private AndroidX.AppCompat.App.AlertDialog? _sharedFileDialog;
 
 
     private class MyBroadcastReceiver : BroadcastReceiver
