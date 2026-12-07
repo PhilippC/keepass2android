@@ -66,6 +66,7 @@ namespace keepass2android
             { Resource.Id.cancel_insert_element, 20 },
             { Resource.Id.insert_element, 20 },
             //only use the same id if elements can be shown simultaneously!
+            { Resource.Id.attach_file_infotext, 17 },
             { Resource.Id.dbreadonly_infotext, 16 },
             { Resource.Id.child_db_infotext, 15 },
             { Resource.Id.fingerprint_infotext, 14 },
@@ -135,6 +136,7 @@ namespace keepass2android
 
       UpdateBottomBarElementVisibility(Resource.Id.insert_element, false);
       UpdateBottomBarElementVisibility(Resource.Id.cancel_insert_element, false);
+      UpdateBottomBarElementVisibility(Resource.Id.attach_file_infotext, false);
 
     }
 
@@ -1013,6 +1015,15 @@ namespace keepass2android
       UpdateBottomBarElementVisibility(Resource.Id.dbreadonly_infotext, canShow);
     }
 
+
+    public void ShowAttachFileInfo(string fileName)
+    {
+      var infotextView = FindViewById<TextView>(Resource.Id.attach_file_infotext_text);
+      if (infotextView == null)
+        return;
+      infotextView.Text = GetString(Resource.String.attach_file_info, fileName);
+      UpdateBottomBarElementVisibility(Resource.Id.attach_file_infotext, true);
+    }
 
     protected void UpdateBottomBarElementVisibility(int resourceId, bool canShow)
     {
