@@ -291,6 +291,8 @@
   <string name="field_value">Nilai ruas</string>
   <string name="protection">Ruas dilindungi</string>
   <string name="add_binary">Tambahkan lampiran berkas</string>
+  <string name="capture_size_small">Kecil</string>
+  <string name="capture_size_medium">Sedang</string>
   <string name="add_extra_string">Tambahkan ekstra lema</string>
   <string name="delete_extra_string">Hapus ekstra lema</string>
   <string name="database_loaded_quickunlock_enabled">%1$s: Terkunci. BukaCepat diaktifkan.</string>
@@ -418,6 +420,7 @@
   <string name="donate_missedbday_question">Oh, anda melewatkan ulang tahun saya pada 10 Mei! Jika anda menyukai aplikasi ini, mengapa anda tidak mengirimi saya ucapan ulang tahun dan hadiah? Masih belum terlambat untuk membuat saya bahagia! :-)</string>
   <string name="ok_donate">Beri tahu lebih banyak!</string>
   <string name="no_thanks">Tidak, saya tidak terlalu menyukainya</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Masukkan data login WebDav:</string>
   <string name="hint_http_url">URL folder atau berkas (mis: mycloud.me.com/webdav/)</string>
   <string name="enter_owncloud_login_title">Masukkan data login OwnCloud:</string>
@@ -607,4 +610,10 @@
   </string-array>
   <string name="ClearClipboardWarning">Pastikan ini bekerja pada sistem anda dan pertimbangkan jika tidak untuk menggunakan built-in keyboard.</string>
   <string name="PluginDescription">Deskripsi disediakan oleh plugin:</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Buka pengaturan</string>
+  <string name="passkey_app_unverified_continue">Terus</string>
 </resources>

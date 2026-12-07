@@ -82,9 +82,9 @@
   <string name="ClearClipboard">Schránka vyčistená.</string>
   <string name="clipboard_timeout">Časový limit schránky</string>
   <string name="clipboard_timeout_summary">Čas pred vyčistením schránky po skopírovaní mena alebo hesla</string>
-  <string name="copy_username">Meno používateľa skopírované do schránky</string>
-  <string name="copy_password">Heslo skopírované do schránky</string>
-  <string name="copy_totp">Vyberte na skopírovanie jednorazového hesla do schránky</string>
+  <string name="copy_username">Kopírovať meno používateľa do schránky</string>
+  <string name="copy_password">Kopírovať heslo do schránky</string>
+  <string name="copy_totp">Kopírovať jednoraz. heslo do schránky</string>
   <string name="available_through_keyboard">Záznam je dostupný cez klávesnicu KP2A</string>
   <string name="app_language_pref_title">Jazyk aplikácie</string>
   <string name="entry_is_available">je dostupný</string>
@@ -258,6 +258,11 @@
   <string name="space">Miesto</string>
   <string name="search_label">Hľadať</string>
   <string name="show_password">Zobraziť heslo</string>
+  <string name="hide_password">Skryť heslo</string>
+  <string name="hidden_protected_field">Skryté, %1$d znakov</string>
+  <string name="browse">Prehľadávať</string>
+  <string name="select_icon">Vybrať ikonu</string>
+  <string name="selected">Vybrané</string>
   <string name="sort_menu">Zoradiť podľa...</string>
   <string name="sort_name">Zoradiť podľa mena</string>
   <string name="sort_db">Zoradiť podľa dátumu vytvor.</string>
@@ -341,7 +346,9 @@
   <string name="QuickUnlockDefaultEnabled_title">Zapnúť rýchle odomknutie</string>
   <string name="QuickUnlockDefaultEnabled_summary">Určuje, či je rýchle odomknutie štandardne zapnuté alebo nie.</string>
   <string name="ViewDatabaseSecure_title">Ochrana zobrazenia databázy</string>
+  <string name="DisableSecureDisplayCheck_title">Preskočiť kontrolu zabezpečenia obrazovky</string>
   <string name="ViewDatabaseSecure_summary">Ak je táto voľba zapnutá, nie je povolené vytváranie snímok obrazovky a aplikácia nie je zobrazená v zozname posledných aplikácií.</string>
+  <string name="DisableSecureDisplayCheck_summary">Povoliť zobrazenie citlivých údajov aj keď nie je aktuálna obrazovka označená systémom Android ako \"bezpečná\".</string>
   <string name="QuickUnlockIconHidden_title">Skryť ikonu rýchleho odomknutia</string>
   <string name="QuickUnlockIconHidden_summary">Rýchle odomknutie nemôže fungovať bez zobrazenia notifikačnej ikony. Ak chcete zobraziť priehľadnú ikonu, vyberte túto možnosť.</string>
   <string name="QuickUnlockIconHidden16_title">Skryť ikonu rýchleho odomknutia</string>
@@ -371,6 +378,15 @@
   <string name="field_value">Hodnota poľa</string>
   <string name="protection">Chránené pole</string>
   <string name="add_binary">Priložiť súbor...</string>
+  <string name="attach_browse_file">Prehľadávať súbor...</string>
+  <string name="attach_take_photo">Odfotografovať…</string>
+  <string name="capture_photo_title">Odfotografovať</string>
+  <string name="capture_flip_camera">Prevrátiť fotoaparát</string>
+  <string name="camera_permission_required">Na odfotografovanie sa vyžaduje oprávnenie pre fotoaparát</string>
+  <string name="capture_attachment_size_warning">Vybrať veľkosť fotografie</string>
+  <string name="capture_size_small">Malé</string>
+  <string name="capture_size_medium">Stredné</string>
+  <string name="capture_size_original">Pôvodná</string>
   <string name="add_extra_string">Pridať ďalší reťazec</string>
   <string name="configure_totp">Konfigurovať TOTP</string>
   <string name="totp_secret_key">Tajný kľúč</string>
@@ -412,6 +428,8 @@
   <string name="show_local_backups">Zobraziť lokálne zálohy</string>
   <string name="AcceptAllServerCertificates_title">Certifikáty SSL</string>
   <string name="AcceptAllServerCertificates_summary">Definujte postup pri zlyhaní overenia certifikátu. Poznámka: pri zlyhaní overenia môžete na zariadenie nainštalovať certifikáty!</string>
+  <string name="OneDriveBrokerMode_title">Prihlásenie zariadenia do OneDrive (cez sprostredkovateľa)</string>
+  <string name="OneDriveBrokerMode_summary">Určuje, či sa pri prihlásení do OneDrive používa správca účtu Microsoft v zariadení, ktorý je v niektorých pracovných zariadeniach. Automaticky vyskúša prihlásenie cez sprostredkovateľa a ak zlyhá, prejde k normálnemu prihlasovaniu. Ak prihlasovanie na tomto zariadení zlyháva, vyberte voľbu \"Nikdy\".</string>
   <string name="ClearOfflineCache_title">Vymazať vyrovnávaciu pamäť?</string>
   <string name="ClearOfflineCache_question">Týmto vymažete všetky databázy uložené vo vyrov. pamäti. Stratia sa všetky zmeny vykonané vtedy, keď nebol možný prístup k zdrojovej databáze a ak neprebehla synchronizácia. Pokračovať?</string>
   <string name="CheckForFileChangesOnSave_title">Skontrolovať zmeny</string>
@@ -431,7 +449,7 @@
   <string name="AutoFillTotp_prefs_CopyTotpToClipboard_summary">Pri autom. dopĺňaní záznamu s TOTP, skopírovať TOTP do schránky</string>
   <string name="AutoFillTotp_prefs_ActivateKeyboard_summary">Pri autom. dopĺňaní záznamu s TOTP, aktivovať vstavanú klávesnicu. Klávesnica má tlačidlo pre TOTP.</string>
   <string name="AutoFillTotp_prefs_ActivateKeyboard_title">Aktivovať vstavanú klávesnicu</string>
-  <string name="TotpCopiedToClipboard">TOTP skopírované do schránky</string>
+  <string name="TotpCopiedToClipboard">Kopírovať TOTP do schránky</string>
   <string name="ShowKp2aKeyboardNotification_title">Notifikácia klávesnice KP2A</string>
   <string name="ShowKp2aKeyboardNotification_summary">Sprístupniť celý záznam cez klávesnicu KP2A (odporúča sa).</string>
   <string name="OpenKp2aKeyboardAutomatically_title">Prepnúť klávesnicu</string>
@@ -495,6 +513,7 @@
   <string name="UseOnlineMode">Synchronizovať kópiu vo vyrov. pamäti so zdrojom</string>
   <string name="UseOfflineMode_Info">Databáza sa načítala z internej vyrov. pamäte. Zmeny sa uložia len do tejto pamäte a synchronizujú sa až po výbere voľby Synchronizovať kópiu vo vyrov. pamäti so zdrojom.</string>
   <string name="InOfflineMode">Práca len s internou vyrov. pamätou.</string>
+  <string name="ServerNotReachable">Server nie je v dosahu. Prosím, skontrolujte internetového pripojenie a adresu servera</string>
   <string name="SynchronizingCachedDatabase">Synchronizácia databázy vo vyr. pamäti…</string>
   <string name="DownloadingRemoteFile">Načítavanie zdrojového súboru…</string>
   <string name="UploadingFile">Uložiť súbor…</string>
@@ -524,6 +543,26 @@
   <string name="donate_missedbday_question">Ach, premeškali ste moje narodeniny, ktoré som mal 10. mája! Ak sa vám páči táto aplikácia, prečo mi nepošlete nejaký narodeninový pozdrav a malý darček? Ešte nie je neskoro na to, aby ste ma potešili! :-)</string>
   <string name="ok_donate">Povedzte mi viac!</string>
   <string name="no_thanks">Nie, nemám ho rád až natoľko</string>
+  <string name="donate_title">Podpora pre Keepass2Android</string>
+  <string name="donate_author_description">Karlsruhe, Germany\nHobby vývojár</string>
+  <string name="donate_open_source_info">Keepass2Android je voľne dostupný, s otvoreným zdrojovým kódom (GPLv3), bez reklám a platených funkcií. Vyvíjam ho vo svojom voľnom čase – ak bude pre vás užitočný, príspevok mi pomôže pokračovať v jeho ďalšom vývoji. Ďakujem!</string>
+  <string name="donate_intro">Keby ste ma stretli na ulici, pozvali by ste ma na pivo? A prečo to neurobiť virtuálne?</string>
+  <string name="donate_intro2">Myslíte, že by som nemal vyvíjať a piť pivo? A čo poviete na kolu a hranolky?</string>
+  <string name="donate_oktoberfest_beer">Pivo na Oktoberfeste</string>
+  <string name="donate_small_beer">Malé pivo</string>
+  <string name="donate_coke">Kola a hranolky</string>
+  <string name="donate_product_with_price">%1$s (%2$s)</string>
+  <string name="donate_other_amount">Alebo vyberte sumu (jednorazovo):</string>
+  <!-- %1$s (label) is not shown, only the price -->
+  <string name="donate_amount_price">%2$s</string>
+  <string name="donate_yearly">Ročne</string>
+  <string name="donate_one_time">Jedenkrát</string>
+  <string name="donate_product_yearly_with_price">%1$s každý rok (%2$s za rok)</string>
+  <string name="donate_subscription_active">%1$s každý rok: aktívne, ďakujem! Dotykom môžete upraviť.</string>
+  <string name="donate_thank_you">Veľmi pekne ďakujem. :-) Vedeli ste, že možnosť podpory môžete vypnúť v nastaveniach zobrazenia? Ak je sivá, prosím pokračuje chvíľu v používaní Keepass2Android, pokiaľ sa neaktivuje.</string>
+  <string name="donate_pending">Ďakujem! Vaša podpora bude skompletizovaná hneď ho spracovaní platby.</string>
+  <string name="donate_billing_unavailable">Podpora cez Google Play momentálne nie je dostupná: %1$s</string>
+  <string name="donate_failed">Podporu nebolo možné skompletizovať: %1$s</string>
   <string name="enter_http_login_title">Zadajte prihlas. údaje pre WebDav:</string>
   <string name="enter_smb_login_title">Zadajte prihlasovacie údaje pre Samba:</string>
   <string name="hint_http_url">URL priečinka alebo súboru (napr.: mycloud.me.com/webdav/)</string>
@@ -559,7 +598,7 @@
   <string name="sftp_shk_title">Algoritmus pre server. host. kľúč (voliteľne)</string>
   <string name="hint_sftp_shk">\"Mená oddeľované čiarkou/špec.</string>
   <string name="enter_ftp_login_title">Zadajte prihlas. údaje pre FTP:</string>
-  <string name="enter_mega_login_title">Zadajte svoje prihlasovacie údaje ku kontu MEGA:</string>
+  <string name="enter_mega_login_title">Zadajte svoje prihlasovacie údaje k účtu MEGA:</string>
   <string name="select_storage_type">Vyberte spôsob uloženia:</string>
   <string name="filestoragename_file">Lokálny súbor</string>
   <string name="filestoragename_androidget">Získať z inej aplikácie</string>
@@ -578,7 +617,7 @@
   <string name="filestoragename_gdriveKP2A">Google Drive (súbory KP2A)</string>
   <string name="filestoragehelp_gdriveKP2A">Ak nechcete poskytnúť KP2A prístup k celému úložisku Google Drive, môžete vybrať túto možnosť. Pamätajte na to, že najskôr musíte vytvoriť súbor s databázou, existujúce súbory aplikácia neuvidí. Buď vyberte takúto možnosť z obrazovky pre vytvorenie databázy, alebo už otvorenú databázu exportujte vybratím tejto možnosti.</string>
   <string name="filestoragename_pcloud">PCloud (priečinok KP2A)</string>
-  <string name="filestoragehelp_pcloud">Tento typ uloženia vyžaduje len prístup k priečinku pCloud \"Aplikácie/Keepass2Android\". Ak chcete použiť existujúcu databázu z konta pCloud, prosím uistite sa, že súbor je umiestnený v priečinku pCloud.</string>
+  <string name="filestoragehelp_pcloud">Tento typ uloženia vyžaduje len prístup k priečinku pCloud \"Aplikácie/Keepass2Android\". Ak chcete použiť existujúcu databázu z účtu pCloud, prosím uistite sa, že súbor je umiestnený v priečinku pCloud.</string>
   <string name="filestoragename_pcloudall">PCloud (úplný prístup)</string>
   <string name="filestoragename_onedrive">OneDrive</string>
   <string name="filestoragename_onedrive2">OneDrive</string>
@@ -587,7 +626,7 @@
   <string name="filestoragename_onedrive2_appfolder">Priečinok aplikácie Keepass2Android</string>
   <string name="filestoragename_sftp">SFTP (SSH File Transfer)</string>
   <string name="filestoragename_mega">MEGA</string>
-  <string name="filestoragehelp_mega">Pamätajte: pre správne fungovanie musí Keepass2Android stiahnuť zoznam všetkých súborov vo vašom konte Mega. Preto môže byť prístup ku kontám s mnohými súbormi pomalý.</string>
+  <string name="filestoragehelp_mega">Pamätajte: pre správne fungovanie musí Keepass2Android stiahnuť zoznam všetkých súborov vo vašom účte Mega. Preto môže byť prístup k účtom s mnohými súbormi pomalý.</string>
   <string name="filestoragename_content">Systémový prehliadač súborov</string>
   <string name="filestorage_setup_title">Inicializácia prístupu k súboru</string>
   <string name="database_location">Umiestnenie databázy</string>
@@ -630,6 +669,7 @@
   <string name="TrayTotp_SettingsField_title">Názov poľa pre nastavenia TOTP</string>
   <string name="TrayTotp_SettingsField_summary">Sem zadajte názov poľa s nastaveniami pre TrayTotp.</string>
   <string name="TrayTotp_prefs">TrayTotp</string>
+  <string name="Passkey_prefs">Nastavenia prístupového kľúča</string>
   <string name="DebugLog_prefs_prefs">Súbor so záznamami pre ladenie</string>
   <string name="DebugLog_title">Použiť súbor so záznamami</string>
   <string name="FtpDebug_title">FTP/SFTP záznam pre ladenie</string>
@@ -701,19 +741,23 @@
   <string name="Continue">Pokračovať</string>
   <string name="NoFilenameWarning">Zadaná URI pravdepodobne nie je názvom súboru. Ste si istí, že ide o platný súbor?</string>
   <string name="FirstInvalidCompositeKeyError">Neplatný kompozitný kľúč! Prosím skúste to ešte raz.</string>
-  <string name="RepeatedInvalidCompositeKeyHelp">    Neplatný kompozitný kľúč! Na odomknutie databázy skúste urobiť toto:\n
+  <string name="RepeatedInvalidCompositeKeyHelp">
+    Neplatný kompozitný kľúč! Na odomknutie databázy skúste urobiť toto:\n
 
     • Uistite sa, že ste zadali správne heslo. Na zobrazenie zadaného hesla kliknite na ikonu s okom.\n
     • Uistite sa, že je vybraný správny typ hesla a že sa zhoduje s typom použitým pri vytváraní databázy.\n
     • Uistite sa, že ste vybrali správny databázový súbor.
   </string>
-  <string name="HintLocalBackupInvalidCompositeKey">    \n
+  <string name="HintLocalBackupInvalidCompositeKey">
+    \n
     • Pomôcka: Ak si myslíte, že je súbor s databázou poškodený alebo si nepamätáte primárny kľúč po jeho úprave, môžete skúsiť použiť poslednú úspešne otvorenú verziu súboru (ťuknite na \"%1$s\") a vybrať lokálnu zálohu.
   </string>
-  <string name="HintLocalBackupOtherError">    \n
+  <string name="HintLocalBackupOtherError">
+    \n
     • Pomôcka: Keepass2Android uložil poslednú úspešne otvorenú verziu súboru do interného úložiska. Môžete ju otvoriť ťuknutím na \"%1$s\" a výberom lokálnej zálohy.
   </string>
-  <string name="CorruptDatabaseHelp">    Súbor je poškodený. \n
+  <string name="CorruptDatabaseHelp">
+    Súbor je poškodený. \n
     Tu je niekoľko tipov, ktoré vám môžu pomôcť odhaliť problém:\n
 
     • ak ste súbor skopírovali cez USB (režim MTP), skúste to ešte raz s použitím takého nástroja, ako je napr. MyPhoneExplorer. Režim MTP v niektorých prípadoch skracuje súbory.\n
@@ -757,8 +801,17 @@
   <string name="webdav_chunked_upload_size_summary">Veľkosť blokov pri odosielaní na servery WebDav v bajtoch.</string>
   <string name="cleartextTrafficPermitted_title">Povoliť sieťovú prevádzku vo WebDav v čistom texte</string>
   <string name="cleartextTrafficPermitted_summary">HTTP pripojenia nie sú bezpečné. Túto voľbu zapnite iba v prípade prijatia iných bezpečnostných opatrení.</string>
+  <string-array name="ChangeLog_1_16">
+    <item>Pridaná podpora pre prístupové kľúče (Android 14 a novšie) 🎉. Ak chcete začať, otvorte Nastavenia - Aplikácia - Nastavenia prístupového kľúča.</item>
+    <item>Prepnutie na zúčtovanie príspevkov cez Google Play (pre varianty publikované na Google Play), ako to požaduje Google</item>
+    <item>Pridaná zabudovaná funkcia pre zachytenie fotografie</item>
+    <item>Vylepšená kompatibilita s Talkback</item>
+  </string-array>
   <string-array name="ChangeLog_1_15_net">
+    <item>Aktualizácia na cieľovú verziu SDK 36</item>
     <item>Vylepšenie spracovávania URL pre WebDav so znakmi mimo ASCII</item>
+    <item>Vylepšenia autentifikácie pri OneDrive</item>
+    <item>Menšie opravy chýb</item>
   </string-array>
   <string-array name="ChangeLog_1_15">
     <item>Pridaná synchronizácia na pozadí: Keepass2Android teraz pri načítaní a ukladaní využíva kópiu databázy v internej vyrov. pamäti, kvôli zrýchleniu práce. Potom sa spustí synchronizácia so vzdialenou databázou.</item>
@@ -884,7 +937,7 @@
     * Obnovenie pozície kurzora pri prepnutí viditeľnosti hesla (ďakujeme používateľovi DDoSolitary!)\n
     * Vylepšenia implementácie pCloud (opäť ďakujeme používateľovi gilbsgilbs!)\n
     * Pridanie podpory automatického dopĺňania pre viacero ďalších prehliadačov\n
-    * Nová implementácia pre OneDrive: zahŕňa podporu pre OneDrive for Business, zdieľané súbory, voliteľný rozsah prístupu, viaceré kontá a opravuje problémy s prístupom offline\n
+    * Nová implementácia pre OneDrive: zahŕňa podporu pre OneDrive for Business, zdieľané súbory, voliteľný rozsah prístupu, viaceré účty a opravuje problémy s prístupom offline\n
     * Opravy chýb
   </string>
   <string name="ChangeLog_1_07">    Verzia 1.07\n
@@ -994,7 +1047,8 @@
     * Podpora pre režim viacerých okien na zariadeniach Samsung\n
     * Zvýšený predvolený počet kôl šifrovania pre nové databázy\n
     * Kontrola duplicitných kľúčov v prídavných poliach, aby sa zabránilo strate údajov\n
-  </string>
+  
+</string>
   <string name="ChangeLog_0_9_9c">    Verzia 0.9.9c\n
     * Bola vrátená tmavá téma\n
     * Pridaná možnosť nainštalovania iných balíčkov s ikonami (staršie ikony v štýle Windows sú dostupné v obchode Play)\n
@@ -1008,7 +1062,7 @@
     * Podpora frameworku Storage Access Framework (umožňuje zápis na kartu SD a jednotku Google Drive keď je KP2A offline)\n
     * Pokus o detekciu chybného používateľského vstupu pri zadávaní URL adries WebDAV (priečinok namiesto súboru)\n
     * Zmenené písmo pre heslá\n
-    * Umožnenie zmeny konta služby Dropbox\n
+    * Umožnenie zmeny účtu služby Dropbox\n
     * Opravená chyba: možnosť zapamätania hesla OTP\n
   </string>
   <string name="ChangeLog_0_9_7b">    Verzia 0.9.7b\n
@@ -1097,7 +1151,8 @@
     * Pridané písmo DejaVu Sans Mono na zobrazovanie hesiel\n
     * Opravy chýb
   </string>
-  <string name="ChangeLog_0_8_6">    <b>Verzia 0.8.6</b>\n
+  <string name="ChangeLog_0_8_6">
+    <b>Verzia 0.8.6</b>\n
     * Podpora pre šifru Twofish\n
     * Umožnenie úpravy skupín\n
     * Umožnenie presúvania záznamov a skupín\n
@@ -1132,11 +1187,13 @@
     * Menšie opravy chýb
   
   </string>
-  <string name="ChangeLog_0_8_2">    <b>Verzia 0.8.2</b>\n
+  <string name="ChangeLog_0_8_2">
+    <b>Verzia 0.8.2</b>\n
     * Podpora pre Digest Authentication vo WebDAV\n
     * Opravy chýb (správca súborov OI, otváranie URL)
   </string>
-  <string name="ChangeLog_0_8_1">    <b>Verzia 0.8.1</b>\n
+  <string name="ChangeLog_0_8_1">
+    <b>Verzia 0.8.1</b>\n
     * Opäť je možné nainštalovať KP2A Offline a \"Online\"\n
     * Pridané nové preklady (ďakujeme všetkým prispievateľom!)
   </string>
@@ -1148,6 +1205,7 @@
     * Možno vznikli nejaké nové chyby :-)
   </string>
   <string name="ChangeLog_keptDonate">Rozšírená možnosť kúpenia piva alebo niečoho iného</string>
+  <string name="ChangeLog_tryInAppDonation">Otestujte novú možnosť podpory v aplikácii!</string>
   <string name="ChangeLog_0_7">    <b>Verzia 0.7</b>\n
     * Zvýšená rýchlosť načítavania: transformácie kľúča sú teraz 10x rýchlejšie!\n
     * Pridaná softvérová klávesnica Keepass2Android: pri zadávaní prihlasovacích údajov prepnite na túto klávesnicu. Umožní vám zabrániť krádeži hesla sledovacími programami (v nastaveniach vypnite staršie notifikácie schránky)\n
@@ -1224,6 +1282,11 @@
     <item>Upozorniť pri zlyhaní overenia</item>
     <item>Neakceptovať neplatné certifikáty</item>
   </string-array>
+  <string-array name="OneDriveBrokerMode_options">
+    <item>Automaticky (odporúčané)</item>
+    <item>Vždy použiť prihlasovanie zariadenia</item>
+    <item>Nikdy nepoužiť prihlasovanie zariadenia</item>
+  </string-array>
   <string name="ClearClipboardWarning">Uistite sa, že to funguje na vašom systéme a v prípade nefunkčnosti zvážte použitie integrovanej klávesnice.</string>
   <string name="PluginDescription">Popis poskytovaný prídavným modulom:</string>
   <string name="autofill_hint">Keepass2Android podporuje automatické dopĺňanie systému Android, ale zdá sa, že ste ho ešte neaktivovali.</string>
@@ -1281,7 +1344,8 @@
   <string name="ssid_explanation">Definujte zozname SSID. Ak sa s využitím niektorého z nich prihlásite, prebehne autom. synchronizácia na pozadí.</string>
   <string name="remove_ssid_message">Naozaj chcete odstrániť toto SSID?</string>
   <string name="permission_needed">Vyžaduje sa oprávnenie</string>
-  <string name="permission_location_rationale">    Na prečítanie vášho aktuálneho Wi-Fi SSID je potrebné oprávnenie na zistenie polohy. Vyžaduje sa to vtedy, keď chcete obmedziť synchronizáciu na pozadí pre určité SSID.
+  <string name="permission_location_rationale">
+    Na prečítanie vášho aktuálneho Wi-Fi SSID je potrebné oprávnenie na zistenie polohy. Vyžaduje sa to vtedy, keď chcete obmedziť synchronizáciu na pozadí pre určité SSID.
   </string>
   <string name="BackgroundSyncWifiSsids_title">Synchronizácia na pozadí založená na Wi-Fi SSID</string>
   <string name="BackgroundSyncWifiOnly_title">Synchronizácia na pozadí len v sieti Wi-Fi</string>
@@ -1290,4 +1354,57 @@
   <string name="pref_enable_periodic_background_sync_summary">Ak je zapnuté, aplikácia pravidelne synchronizuje odomknuté databázy, s použitím nastavení pripojenia uvedených hore.</string>
   <string name="pref_periodic_background_sync_interval_title">Časový interval pravidelnej synchronizácie na pozadí</string>
   <string name="pref_periodic_background_sync_interval_summary">Nastavte interval (v minútach) synchronizácie na pozadí.</string>
+  <string name="credential_provider_service_subtitle">Heslá a prístupové kľúče</string>
+  <string name="credential_provider_password_creation_description">Uložiť heslo do nového záznamu</string>
+  <string name="credential_provider_locked_database_description">Databáza je uzamknutá. Odomknete ju dotykom.</string>
+  <string name="credential_provider_passkey_creation_description">Uložiť prístupový kľúč</string>
+  <string name="passkey_entry_title">Prístupový kľúč pre %1$s</string>
+  <string name="passkey_unknown_username">Neznáme</string>
+  <string name="open_app_name">Otvoriť %1$s</string>
+  <string name="manage_credentials">Spravovať prihlasovacie údaje</string>
+  <!-- Passkey Settings Screen -->
+  <string name="pref_passkeys_screen_summary">Synchronizácia, overenie používateľa a dôveryhodné prehliadače</string>
+  <string name="pref_passkeys_backup_category_title">Synchonizácia &amp; záloha</string>
+  <string name="pref_passkeys_uv_category_title">Overenie používateľa</string>
+  <string name="passkeys_uv_setting_change_subtitle">Pre zmenu tohto nastavenia musíte potvrdiť svoju identitu.</string>
+  <!-- Passkey Backup Settings -->
+  <string name="passkeys_backup_eligibility_title">Povoliť synchronizovanie prístupových kľúčov</string>
+  <string name="passkeys_backup_eligibility_summary">Informuje webové stránky, že prístupové kľúče možno skopírovať do iných zariadení, napríklad pri synchronizovaní databázy. Niektoré webové stránky pracujú s takými prístupovými kľúčmi odlišne.</string>
+  <string name="passkeys_backup_state_title">Oznámiť prístupové kľúče ako synchronizované</string>
+  <string name="passkeys_backup_state_summary">Informuje webové stránky, že prístupové kľúče sú zálohované alebo synchronizované s inými zariadeniami. Túto voľbu zapnite ak databázu synchronizujete alebo zálohujete.</string>
+  <!-- Passkey User Verification -->
+  <string name="passkeys_force_user_verification_when_preferred_title">Vynútiť overenie používateľa, ak je preferované</string>
+  <string name="passkeys_force_user_verification_when_preferred_summary">Ak stránka vyžaduje \"preferované\" overenie používateľa, stále sa vyžaduje biometrický zámok alebo zámok zariadenia pred použitím prístupového kľúča.</string>
+  <string name="passkeys_force_uv_not_available">Táto voľba vyžaduje zámok obrazovky (PIN, vzor či heslo) alebo silnú biometrickú ochranu na tomto zariadení. Bez toho by sa už nedali používať prístup. kľúče. Nastavte najskôr zámok obrazovky.</string>
+  <string name="passkey_user_verification_required_title">Vyžaduje sa overenie používateľa</string>
+  <string name="passkey_user_verification_required_description">Pre použitie tohto prístupového kľúča potvrďte svoju identitu.</string>
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="pref_passkeys_browsers_category_title">Prehliadače</string>
+  <string name="passkeys_enable_provider_title">Použiť ako poskytovateľa prístupového kľúča</string>
+  <string name="passkeys_enable_provider_summary">Otvorí nastavenia Androidu pre heslá a prístupové kľúče, kde môžete aktivovať Keepass2Android.</string>
+  <string name="passkeys_provider_enabled_summary">Keepass2Android je aktivovaný pre heslá a prístupové kľúče. Dotykom otvoríte nastavenia Androidu.</string>
+  <string name="passkeys_provider_not_enabled_summary">Neaktivované. Dotykom otvorte nastavenia Androidu pre heslá a prístupové kľúče. Vyberte Keepass2Android ako preferovanú službu. Ak už je vybratá, vyberte najskôr voľbu \"Žiadna\" a potom znovu Keepass2Android.</string>
+  <string name="passkey_provider_hint">Keepass2Android už podporuje prístupové kľúče, ale ešte nie je aktivovaný ako ich poskytovateľ. Otvorte nastavenia Androidu a vyberte Keepass2Android ako preferovanú službu. Ak už je vybraný, vyberte najskôr voľbu \"Žiadna\" a potom znovu Keepass2Android.</string>
+  <string name="passkey_provider_enable">Otvoriť nastavenia</string>
+  <string name="chrome_autofill_hint_title">Používať Keepass2Android v Chrome</string>
+  <string name="chrome_autofill_hint">Chrome vypĺňa heslá pomocou Správcu hesiel Google. Ak chcete použiť Keepass2Android v Chrome, otvorte nastavenia Chrome a vyberte \"Automatické dopĺňanie pomocou inej služby\".</string>
+  <string name="chrome_autofill_open_settings">Otvoriť nastavenia Chrome</string>
+  <string name="passkeys_privileged_apps_title">Dôveryhodné prehliadače</string>
+  <string name="passkeys_privileged_apps_summary">Prehliadače, ktoré môžu používať prístupové kľúče pre webové stránky, okrem tých, ktoré sú už obsiahnuté v zozname známych prehliadačov. Vyberte len také, ktorým dôverujete: dôveryhodný prehliadač môže používať prístupové kľúče pre akúkoľvek webovú stránku.</string>
+  <string name="passkeys_privileged_apps_none">Nie sú nainštalované prehliadače, ktoré by už neboli v integrovanom zozname.</string>
+  <string name="passkeys_privileged_apps_not_installed">%1$s (nenainštalované)</string>
+  <string name="passkey_unknown_browser_title">Neznámy prehliadač</string>
+  <string name="passkey_unknown_browser_message">%1$s (%2$s) chce použiť prístupový kľúč pre webovú stránku, ale nie je uvedený v zozname známych prehliadačov.\n\nDôverujte mu iba ak ste si istí, že je legitímny: dôveryhodný prehliadač môže používať prístupové kľúče pre akýkoľvek web.\n\nPodpisový certifikát (SHA-256):\n%3$s</string>
+  <string name="passkey_unknown_browser_add">Dôverovať prehliadaču</string>
+  <string name="passkey_request_interrupted">Požiadavka bola prerušená. Skúste to ešte raz.</string>
+  <string name="passkey_create_failed">Prístupový kľúč sa nedal zaregistrovať. Záznam bol uložený do databázy, ale nebude funkčný, môžete ho vymazať.</string>
+  <string name="passkey_user_verification_unavailable">Táto webová stránka vyžaduje overenie používateľa. Nastavte zámok obrazovky, aby ste mohli použiť prístupový kľúč.</string>
+  <string name="credential_provider_no_match_open_database">Žiadny zhodný prístupový kľúč. Otvorte inú databázu</string>
+  <string name="passkey_group_not_searchable">Prístupový kľúč bol uložený do skupiny \"%1$s\", kde je vypnuté vyhľadávanie. %2$s ho neponúkne pri prihlasovaní, pokiaľ ho nepresuniete do inej skupiny.</string>
+  <string name="passkey_already_registered">Prístupový kľúč pre tento účet je už uložený v %1$s.</string>
+  <string name="credential_provider_entry_not_found">Záznam sa nenašiel. Odomknite databázu, ktorá ho obsahuje a skúste to znovu.</string>
+  <string name="passkey_app_not_linked">%1$s nemôže používať prístupové kľúče pre %2$s: webová stránka neuvádza túto aplikáciu ako jednu zo svojich aplikácií.</string>
+  <string name="passkey_app_unverified_title">Aplikáciu nebolo možné overiť</string>
+  <string name="passkey_app_unverified_message">Keepass2Android nemohol overiť, či %1$s (%2$s) môže používať prístupové kľúče pre %3$s, pretože sa nepodarilo načítať zoznam aplikácii webovej stránky.\n\nPokračujte len ak tejto aplikácii dôverujete. Nabudúce prebehne opätovná kontrola.</string>
+  <string name="passkey_app_unverified_continue">Pokračovať</string>
 </resources>

@@ -366,6 +366,8 @@
   <string name="field_value">Mező értéke</string>
   <string name="protection">Védett mező</string>
   <string name="add_binary">Fájl csatolása...</string>
+  <string name="capture_size_small">Kicsi</string>
+  <string name="capture_size_medium">Közepes</string>
   <string name="add_extra_string">Kiegészítő szövegmezők hozzáadása</string>
   <string name="configure_totp">TOTP beállítása</string>
   <string name="totp_secret_key">Titkos kulcs</string>
@@ -517,6 +519,7 @@
   <string name="donate_missedbday_question">Ó, lecsúszta a születésnapomat május 10-én! Ha kedveli ezt az alkalmazást, miért nem küld valamiféle születésnapi üdvözletet, esetleg némi ajándékkel megtoldva?  Még nem késő, és igazán örülnék neki!  :-)</string>
   <string name="ok_donate">Mit kell tennem?</string>
   <string name="no_thanks">Köszönöm, annyira azért nem kedvelem</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">WebDav bejelentkezési adatok:</string>
   <string name="hint_http_url">Fájl vagy mappa URL-je (például mycloud.me.com/webdav/)</string>
   <string name="enter_owncloud_login_title">Adja meg az OwnCloud bejelentkezési adatait:</string>
@@ -694,11 +697,13 @@
 
     - Győződjön meg róla, hogy helyesen adta meg a jelszót. Használja a szem ikont a beírt jelszó felfedéséhez.\n
     - Győződjön meg róla, hogy a megfelelő jelszótípust választotta ki. Győződjön meg róla, hogy ez megegyezik az adatbázis létrehozásakor használt típussal.\n
-    - Győződjön meg róla, hogy a megfelelő adatbázisfájlt választotta ki.</string>
+    - Győződjön meg róla, hogy a megfelelő adatbázisfájlt választotta ki.
+</string>
   <string name="HintLocalBackupInvalidCompositeKey"> \n
     - Tipp: Ha úgy gondolja, hogy az adatbázis-fájlja sérült lehet, vagy nem emlékszik a főkulcsra (jelszó) a módosítás után, akkor a „%1$s” gombra koppintva és a helyi biztonsági mentést kiválasztva próbálkozhat a fájl utolsó sikeresen megnyitott verziójával.</string>
   <string name="HintLocalBackupOtherError">    \n
-    - Tipp: A Keepass2Android az utolsó sikeresen megnyitott fájlverziót a belső tárhelyen tárolja. Megnyithatja azt a „%1$s” koppintással és a helyi biztonsági mentés kiválasztásával.</string>
+    - Tipp: A Keepass2Android az utolsó sikeresen megnyitott fájlverziót a belső tárhelyen tárolja. Megnyithatja azt a „%1$s” koppintással és a helyi biztonsági mentés kiválasztásával.
+</string>
   <string name="CorruptDatabaseHelp">A fájl sérült. \n
     Néhány tipp, amely segíthet a probléma diagnosztizálásában:\n
 
@@ -839,4 +844,10 @@
   <string name="kp2a_switch_on_sendgodone_summary">Visszaváltás a Küldés/Ugrás/Kész gombok megnyomásakor</string>
   <string name="qr_scanning_error_no_google_play_services">A QR-kód beolvasásához szükséges a Google Play Service. Kérjük, telepítse vagy frissítse a szolgáltatást a készülékén.</string>
   <string name="english_ime_settings">Keepass2Android billentyűzetbeállítások</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Beállítások megnyitása</string>
+  <string name="passkey_app_unverified_continue">Folytatás</string>
 </resources>

@@ -231,6 +231,7 @@ namespace keepass2android
     {
       MenuInflater inflater = MenuInflater;
       inflater.Inflate(Resource.Menu.menu_selectdb, menu);
+      Util.PrepareDonateOptionMenu(menu, this);
       return base.OnCreateOptionsMenu(menu);
     }
 
@@ -249,7 +250,7 @@ namespace keepass2android
           App.Kp2a.Lock();
           return true;
         case Resource.Id.menu_donate:
-          return Util.GotoDonateUrl(this);
+          return Util.StartDonation(this);
         case Resource.Id.menu_app_settings:
           DatabaseSettingsActivity.Launch(this);
           return true;
@@ -262,6 +263,7 @@ namespace keepass2android
     protected override void OnCreate(Bundle savedInstanceState)
     {
       base.OnCreate(savedInstanceState);
+      PredictiveBack.Register(this, HandlePredictiveBackPressed);
       SetContentView(Resource.Layout.open_db_selection);
 
       var toolbar = FindViewById<AndroidX.AppCompat.Widget.Toolbar>(Resource.Id.mytoolbar);
@@ -457,6 +459,12 @@ namespace keepass2android
       return AppTask;
     }
 
+    protected override void OnSaveInstanceState(Bundle outState)
+    {
+      base.OnSaveInstanceState(outState);
+      AppTask?.ToBundle(outState);
+    }
+
     protected override void OnResume()
     {
       _isForeground = true;
@@ -497,7 +505,7 @@ namespace keepass2android
         }
 
         //database(s) unlocked
-        if ((App.Kp2a.OpenDatabases.Count() == 1) || (AppTask is SearchUrlTask))
+        if (((App.Kp2a.OpenDatabases.Count() == 1) || (AppTask is SearchUrlTask)) && (AppTask?.ExplicitlySelectDatabase != true))
         {
           LaunchingOther = true;
           GetEffectiveTask().LaunchFirstGroupActivity(this);
@@ -584,17 +592,33 @@ namespace keepass2android
 
     public override void OnBackPressed()
     {
+      HandleLegacyBackPressed();
+    }
+
+    private void HandleLegacyBackPressed()
+    {
       base.OnBackPressed();
+      ApplyBackNavigationExitState();
+    }
+
+    private void HandlePredictiveBackPressed()
+    {
+      ApplyBackNavigationExitState();
+      if (!IsFinishing)
+        Finish();
+    }
+
+    private void ApplyBackNavigationExitState()
+    {
       if (PreferenceManager.GetDefaultSharedPreferences(this)
           .GetBoolean(GetString(Resource.String.LockWhenNavigateBack_key), false))
       {
         App.Kp2a.Lock();
       }
+
       //by leaving the app with the back button, the user probably wants to cancel the task
       //The activity might be resumed (through Android's recent tasks list), then use a NullTask:
       AppTask = new NullTask();
-      if (!IsFinishing)
-        Finish();
     }
 
     public override void Finish()

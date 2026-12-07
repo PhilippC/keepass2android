@@ -25,6 +25,7 @@ public class ProgressUiAsStatusLoggerAdapter : IKp2aStatusLogger
   private string _lastMessage = "";
   private string _lastSubMessage = "";
   private bool _isVisible = false;
+  private DateTime _startTimeUtc = DateTime.UtcNow;
 
   public ProgressUiAsStatusLoggerAdapter(IProgressUi progressUi, IKp2aApp app)
   {
@@ -34,11 +35,16 @@ public class ProgressUiAsStatusLoggerAdapter : IKp2aStatusLogger
 
   public void SetNewProgressUi(IProgressUi progressUi)
   {
+    if (ReferenceEquals(_progressUi, progressUi))
+    {
+      //nothing to switch to: hiding and showing the same ui again would only make it flicker
+      return;
+    }
     _progressUi?.Hide();
     _progressUi = progressUi;
     if (_isVisible)
     {
-      progressUi?.Show();
+      ShowProgressUi(progressUi);
       progressUi?.UpdateMessage(_lastMessage);
       progressUi?.UpdateSubMessage(_lastSubMessage);
     }
@@ -50,8 +56,19 @@ public class ProgressUiAsStatusLoggerAdapter : IKp2aStatusLogger
 
   public void StartLogging(string strOperation, bool bWriteOperationToLog)
   {
-    _progressUi?.Show();
+    if (!_isVisible)
+    {
+      //keep the original start time if StartLogging is called again while the operation is running
+      _startTimeUtc = DateTime.UtcNow;
+    }
+    ShowProgressUi(_progressUi);
     _isVisible = true;
+  }
+
+  private void ShowProgressUi(IProgressUi? progressUi)
+  {
+    (progressUi as IProgressUiWithStartTime)?.SetOperationStartTime(_startTimeUtc);
+    progressUi?.Show();
   }
 
   public void EndLogging()
