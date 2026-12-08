@@ -51,6 +51,10 @@ dependencies {
     implementation 'com.pcloud.sdk:android:1.9.1'
     implementation 'com.google.code.gson:gson:2.8.6'
 
-    implementation 'com.github.mwiede:jsch:2.27.2'
+    implementation 'com.github.mwiede:jsch:2.28.9'
+    // On Android, JSch needs Bouncy Castle for mlkem768x25519 (post-quantum KEX), curve25519 and ed25519:
+    // D8 ignores JSch's multi-release (Java 11+) classes, so JSch uses its Bouncy Castle implementations.
+    // Note: JSch < 2.28 is incompatible with the ML-KEM classes of bcprov >= 1.86.
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
 
 }
