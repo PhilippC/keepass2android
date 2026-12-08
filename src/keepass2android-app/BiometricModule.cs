@@ -144,6 +144,19 @@ namespace keepass2android
     }
 
     /// <summary>
+    /// True if a strong (Class 3) biometric is enrolled. Only then a Keystore key bound to biometric authentication
+    /// can be created, even if a weak biometric is enrolled (<see cref="IsAvailable"/>).
+    /// </summary>
+    public bool IsStrongAvailable
+    {
+      get
+      {
+        return BiometricManager.From(Activity).CanAuthenticate(BiometricManager.Authenticators.BiometricStrong) ==
+               BiometricManager.BiometricSuccess;
+      }
+    }
+
+    /// <summary>
     /// True if biometric hardware is present, but none that currently counts as strong (Class 3). Keystore keys bound to
     /// biometric authentication, as used for the biometric unlock, cannot be created with weak biometrics.
     /// </summary>

@@ -351,7 +351,8 @@ namespace keepass2android
         SetError(Resource.String.fingerprint_weak_only);
         return;
       }
-      if (!fpModule.IsAvailable)
+      // A new setup needs an enrolled strong biometric, an enrolled weak one is not enough.
+      if (_unlockMode == FingerprintUnlockMode.Disabled ? !fpModule.IsStrongAvailable : !fpModule.IsAvailable)
       {
         SetError(Resource.String.fingerprint_no_enrolled);
         return;
