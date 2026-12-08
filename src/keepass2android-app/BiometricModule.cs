@@ -159,6 +159,17 @@ namespace keepass2android
                && IsHardwareAvailable;
       }
     }
+
+    /// <summary>
+    /// Hint to show after biometric unlock failed or was disabled: asks the user to re-enable biometric unlock, unless the
+    /// device only has weak biometrics, where re-enabling is not possible and the hint explains this instead.
+    /// </summary>
+    public string GetReenableHint()
+    {
+      return Activity.GetString(HasOnlyWeakBiometric
+          ? Resource.String.fingerprint_weak_only
+          : Resource.String.fingerprint_reenable2);
+    }
   }
 
   public abstract class BiometricCrypt : IBiometricIdentifier

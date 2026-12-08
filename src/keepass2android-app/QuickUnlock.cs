@@ -342,7 +342,7 @@ namespace keepass2android
       var btn = FindViewById<ImageButton>(Resource.Id.fingerprintbtn);
       //key invalidated permanently
       btn.SetImageResource(Resource.Drawable.ic_fingerprint_error);
-      btn.Tag = GetString(Resource.String.fingerprint_key_unavailable) + " " + GetString(Resource.String.fingerprint_reenable2);
+      btn.Tag = GetString(Resource.String.fingerprint_key_unavailable) + " " + new BiometricModule(this).GetReenableHint();
       _biometryIdentifier = null;
 
       ClearFingerprintUnlockData();
