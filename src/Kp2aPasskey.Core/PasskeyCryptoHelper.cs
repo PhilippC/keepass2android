@@ -70,12 +70,14 @@ namespace Kp2aPasskey.Core
     public const long CoseAlgEs256 = -7;   // ECDSA with SHA-256 (ES256_ALGORITHM)
     public const long CoseAlgRs256 = -257; // RSASSA-PKCS1-v1_5 with SHA-256 (RS256_ALGORITHM)
     public const long CoseAlgEd25519 = -8; // EdDSA with Ed25519 (ED_DSA_ALGORITHM)
+    public const long CoseAlgEs384 = -35;  // ECDSA with SHA-384 on P-384
+    public const long CoseAlgEs512 = -36;  // ECDSA with SHA-512 on P-521
 
     /// <summary>
     /// True if <see cref="GenerateKeyPair"/> knows the algorithm. Ed25519 may still fail on some devices.
     /// </summary>
     public static bool IsAlgorithmSupported(long algorithmId) =>
-      algorithmId is CoseAlgEs256 or CoseAlgRs256 or CoseAlgEd25519;
+      algorithmId is CoseAlgEs256 or CoseAlgRs256 or CoseAlgEd25519 or CoseAlgEs384 or CoseAlgEs512;
 
     // COSE Key Common Parameter Labels (https://www.iana.org/assignments/cose/cose.xhtml#key-common-parameters)
     private const int CoseKeyKeytype = 1;   // Key Type
@@ -93,9 +95,11 @@ namespace Kp2aPasskey.Core
 
     // COSE Elliptic Curves (https://www.iana.org/assignments/cose/cose.xhtml#elliptic-curves)
     private const int CoseCurveP256 = 1;     // NIST P-256 (secp256r1)
+    private const int CoseCurveP384 = 2;     // NIST P-384 (secp384r1)
+    private const int CoseCurveP521 = 3;     // NIST P-521 (secp521r1)
     private const int CoseCurveEd25519 = 6;  // Ed25519 for use with EdDSA
 
-    private const int Rs256KeySizeInBits = 2048;
+    private const int Rs256KeySizeInBits = 3072;
 
     /// <summary>
     /// Generate a key pair for passkey based on the supported algorithms
@@ -120,9 +124,23 @@ namespace Kp2aPasskey.Core
             }
           case CoseAlgEs256:
             {
-              var keyPair = GenerateEs256KeyPair();
+              var keyPair = GenerateEcKeyPair("secp256r1");
               if (keyPair != null)
                 return (keyPair, CoseAlgEs256);
+              break;
+            }
+          case CoseAlgEs384:
+            {
+              var keyPair = GenerateEcKeyPair("secp384r1");
+              if (keyPair != null)
+                return (keyPair, CoseAlgEs384);
+              break;
+            }
+          case CoseAlgEs512:
+            {
+              var keyPair = GenerateEcKeyPair("secp521r1");
+              if (keyPair != null)
+                return (keyPair, CoseAlgEs512);
               break;
             }
           case CoseAlgRs256:
@@ -138,20 +156,19 @@ namespace Kp2aPasskey.Core
       }
 
       var errorMsg = $"No supported algorithm found. Requested: [{string.Join(", ", algorithmIds)}]. " +
-        $"Supported: EdDSA(-8, may vary by device), ES256(-7), RS256(-257)";
+        $"Supported: EdDSA(-8, may vary by device), ES256(-7), ES384(-35), ES512(-36), RS256(-257)";
       Kp2aLog.Log("PasskeyCryptoHelper: " + errorMsg);
       return null;
     }
 
     /// <summary>
-    /// Generate an EC (secp256r1 / P-256) key pair
+    /// Generate an EC key pair on the given curve (secp256r1, secp384r1 or secp521r1)
     /// </summary>
-    private static AndroidKeyPair? GenerateEs256KeyPair()
+    private static AndroidKeyPair? GenerateEcKeyPair(string curveName)
     {
       try
       {
-        const string es256CurveName = "secp256r1";
-        var spec = new ECGenParameterSpec(es256CurveName);
+        var spec = new ECGenParameterSpec(curveName);
         var keyPairGenerator = KeyPairGenerator.GetInstance("EC");
         keyPairGenerator?.Initialize(spec);
         return keyPairGenerator?.GenerateKeyPair();
@@ -164,7 +181,7 @@ namespace Kp2aPasskey.Core
     }
 
     /// <summary>
-    /// Generate an RSA key pair (2048 bits)
+    /// Generate an RSA key pair (<see cref="Rs256KeySizeInBits"/> bits)
     /// </summary>
     private static AndroidKeyPair? GenerateRs256KeyPair()
     {
@@ -267,9 +284,17 @@ namespace Kp2aPasskey.Core
         // Determine signature algorithm directly from key type — no string matching on .Algorithm
         string algorithmSignature = privateKeyParams switch
         {
-          ECPrivateKeyParameters => "SHA256withECDSA",
+          // ES256/ES384/ES512 use the hash matching the curve (P-256/P-384/P-521)
+          ECPrivateKeyParameters ec => ec.Parameters.Curve.FieldSize switch
+          {
+            384 => "SHA384withECDSA",
+            521 => "SHA512withECDSA",
+            _ => "SHA256withECDSA"
+          },
           RsaPrivateCrtKeyParameters => "SHA256withRSA",
           Ed25519PrivateKeyParameters => "Ed25519",
+          // ML-DSA (e.g. from KeePassXC): signer is named like the parameter set, e.g. "ML-DSA-65"
+          MLDsaPrivateKeyParameters mlDsa => mlDsa.Parameters.Name,
           _ => throw new SecurityException($"Unknown key type: {privateKeyParams.GetType().Name}")
         };
 
@@ -370,9 +395,10 @@ namespace Kp2aPasskey.Core
       {
         return ConvertEd25519PublicKeyToMap(publicKey);
       }
-      else if (keyTypeId == CoseAlgEs256 && keyAlgorithm?.Equals("EC", StringComparison.OrdinalIgnoreCase) == true)
+      else if (keyTypeId is CoseAlgEs256 or CoseAlgEs384 or CoseAlgEs512 &&
+               keyAlgorithm?.Equals("EC", StringComparison.OrdinalIgnoreCase) == true)
       {
-        return ConvertEcPublicKeyToMap(publicKey);
+        return ConvertEcPublicKeyToMap(publicKey, keyTypeId);
       }
       else if (keyTypeId == CoseAlgRs256 && keyAlgorithm?.Equals("RSA", StringComparison.OrdinalIgnoreCase) == true)
       {
@@ -382,8 +408,15 @@ namespace Kp2aPasskey.Core
       return null;
     }
 
-    private static CBORObject ConvertEcPublicKeyToMap(IPublicKey ecPublicKey)
+    private static CBORObject ConvertEcPublicKeyToMap(IPublicKey ecPublicKey, long algorithmId)
     {
+      var (curveId, coordinateLength) = algorithmId switch
+      {
+        CoseAlgEs384 => (CoseCurveP384, 48),
+        CoseAlgEs512 => (CoseCurveP521, 66),
+        _ => (CoseCurveP256, 32)
+      };
+
       // Use BouncyCastle to parse the X.509 SubjectPublicKeyInfo
       var encoded = ecPublicKey.GetEncoded();
       if (encoded == null) throw new ArgumentException("Cannot encode EC public key");
@@ -396,15 +429,15 @@ namespace Kp2aPasskey.Core
       var x = ecParams.Q.AffineXCoord.GetEncoded();
       var y = ecParams.Q.AffineYCoord.GetEncoded();
 
-      // Ensure coordinates are exactly 32 bytes (P-256)
-      if (x.Length != 32 || y.Length != 32)
-        throw new ArgumentException($"Invalid P-256 coordinate length: x={x.Length}, y={y.Length}");
+      // Coordinates must have the exact size of the curve (32 for P-256, 48 for P-384, 66 for P-521)
+      if (x.Length != coordinateLength || y.Length != coordinateLength)
+        throw new ArgumentException($"Invalid EC coordinate length for algorithm {algorithmId}: x={x.Length}, y={y.Length}");
 
       // Build COSE EC2 key structure
       return CBORObject.NewMap()
         .Add(CoseKeyKeytype, CoseKtyEc2)
-        .Add(CoseKeyAlgorithm, (int)CoseAlgEs256)
-        .Add(CoseKeyCurve, CoseCurveP256)
+        .Add(CoseKeyAlgorithm, (int)algorithmId)
+        .Add(CoseKeyCurve, curveId)
         .Add(CoseKeyX, x)
         .Add(CoseKeyY, y);
     }
