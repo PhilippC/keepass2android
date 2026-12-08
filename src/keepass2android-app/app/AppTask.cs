@@ -624,6 +624,97 @@ namespace keepass2android
   }
 
 
+  /// <summary>
+  /// User shared a file to KP2A and is about to select (or create) an entry to attach it to
+  /// </summary>
+  public class AttachFileToEntryTask : AppTask
+  {
+    public const String FileUriKey = "AttachFile_Uri";
+    public const String FileNameKey = "AttachFile_Name";
+
+    public string FileUri { get; set; }
+
+    public string FileName { get; set; }
+
+    public override void Setup(Bundle b)
+    {
+      base.Setup(b);
+      FileUri = b.GetString(FileUriKey);
+      FileName = b.GetString(FileNameKey);
+    }
+
+    public override IEnumerable<IExtra> Extras
+    {
+      get
+      {
+        foreach (IExtra e in base.Extras)
+          yield return e;
+        yield return new StringExtra { Key = FileUriKey, Value = FileUri };
+        yield return new StringExtra { Key = FileNameKey, Value = FileName };
+      }
+    }
+
+    public override void SetupGroupBaseActivityButtons(GroupBaseActivity groupBaseActivity)
+    {
+      groupBaseActivity.SetupNormalButtons();
+      groupBaseActivity.ShowAttachFileInfo(FileName);
+    }
+
+    public override void AfterAddNewEntry(EntryEditActivity entryEditActivity, PwEntry newEntry)
+    {
+      EntryActivity.Launch(entryEditActivity, newEntry, -1, this, ActivityFlags.ForwardResult);
+      //no need to call Finish here, that's done in EntryEditActivity ("closeOrShowError")
+    }
+
+    public override void CompleteOnCreateEntryActivity(EntryActivity activity, Thread notifyPluginsOnOpenThread)
+    {
+      if (!App.Kp2a.CurrentDb.CanWrite)
+      {
+        App.Kp2a.ShowMessage(activity, activity.GetString(Resource.String.FileReadOnlyMessagePre), MessageSeverity.Error);
+        return;
+      }
+
+      float density = activity.Resources.DisplayMetrics.Density;
+      int padding = (int)(24 * density);
+      var nameEdit = new EditText(activity) { Text = FileName, Hint = activity.GetString(Resource.String.attach_file_name_hint) };
+      nameEdit.SetSingleLine(true);
+      nameEdit.SetSelection(nameEdit.Text.Length);
+      var container = new FrameLayout(activity);
+      container.SetPadding(padding, padding / 2, padding, 0);
+      container.AddView(nameEdit);
+
+      MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+      builder.SetTitle(activity.GetString(Resource.String.attach_file_dialog_title));
+      builder.SetView(container);
+      builder.SetCancelable(false);
+      builder.SetPositiveButton(activity.GetString(Resource.String.attach_file_button), (dlgSender, dlgEvt) => { });
+      //Cancel closes the entry, the task stays active in the group list
+      builder.SetNegativeButton(activity.GetString(Resource.String.cancel), (dlgSender, dlgEvt) => activity.Finish());
+
+      var dialog = builder.Create();
+      dialog.Show();
+
+      //set the handler after Show so that the dialog is not dismissed when the name is invalid
+      dialog.GetButton((int)DialogButtonType.Positive).Click += (sender, args) =>
+      {
+        string name = nameEdit.Text.Trim();
+        if (name.Length == 0 || activity.Entry.Binaries.Get(name) != null)
+        {
+          nameEdit.Error = activity.GetString(name.Length == 0 ? Resource.String.attach_file_name_hint : Resource.String.attach_file_name_exists);
+          return;
+        }
+        activity.AddBinaryToEntry(name, Android.Net.Uri.Parse(FileUri), thenActiveActivity =>
+        {
+          dialog.Dismiss();
+          App.Kp2a.ShowMessage(thenActiveActivity,
+            thenActiveActivity.GetString(Resource.String.attach_file_done, name, thenActiveActivity.Entry.Strings.ReadSafe(PwDefs.TitleField)),
+            MessageSeverity.Info);
+          thenActiveActivity.CloseAfterTaskComplete();
+        });
+      };
+    }
+  }
+
   public enum ActivationCondition
   {
     Never,

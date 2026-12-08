@@ -903,7 +903,7 @@ namespace keepass2android
     void AddBinaryOrAsk(Uri filename)
     {
 
-      string strItem = GetFileName(filename);
+      string strItem = GetFileName(ContentResolver, filename);
       if (String.IsNullOrEmpty(strItem))
         strItem = "attachment.bin";
 
@@ -1255,7 +1255,7 @@ namespace keepass2android
 
     }
 
-    public String GetFileName(Uri uri)
+    public static String GetFileName(ContentResolver contentResolver, Uri uri)
     {
       String result = null;
       if (uri.Scheme.Equals("content"))
@@ -1264,7 +1264,7 @@ namespace keepass2android
 
         try
         {
-          cursor = ContentResolver.Query(uri, null, null, null, null);
+          cursor = contentResolver.Query(uri, null, null, null, null);
 
           if (cursor != null && cursor.MoveToFirst())
           {
@@ -1303,7 +1303,7 @@ namespace keepass2android
 
     void AddBinary(Uri filename, bool overwrite)
     {
-      string strItem = GetFileName(filename);
+      string strItem = GetFileName(ContentResolver, filename);
       if (!overwrite)
       {
         string strFileName = UrlUtil.StripExtension(strItem);

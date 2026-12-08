@@ -106,6 +106,7 @@
   <string name="fingerprint_success">Biometric authentication succeeded</string>
   <string name="fingerprint_os_error">Biometric Unlock requires Android 6.0 or later.</string>
   <string name="fingerprint_hardware_error">No biometric hardware detected.</string>
+  <string name="fingerprint_weak_only">No biometric that currently counts as strong (Class 3) is available on this device. Biometric unlock requires a strong biometric. Weak biometrics, such as camera-based face unlock, cannot be used.</string>
   <string name="fingerprint_no_enrolled">You have not configured biometric authentication on this device. Please go to system settings first.</string>
   <string name="disable_fingerprint_unlock">Disable Biometric Unlock</string>
   <string name="enable_fingerprint_unlock">Enable full Biometric Unlock</string>
@@ -113,6 +114,7 @@
   <string name="password_based_quick_unlock_not_available">Password-based QuickUnlock not available</string>
   <string name="password_based_quick_unlock_not_available_text">QuickUnlock using a part of your password is blocked because screen lock is not activated on your device. This behavior is to protect you in case somebody watched you entering your QuickUnlock key.</string>
   <string name="fingerprint_unlock_failed">Biometric Unlock failed. Decryption key was invalidated by Android OS. This usually happens if a biometric authentication or security settings were changed. </string>
+  <string name="fingerprint_key_unavailable">Biometric Unlock was disabled: the key stored for it is no longer available. This can happen after a device change or restore from a backup, or if a fingerprint was added or security settings were changed. </string>
   <string name="fingerprint_disabled_wrong_masterkey">Unlocking the database failed: Invalid composite key. Biometric Unlock was disabled because apparently the stored master password is no longer valid. </string>
   <string name="fingerprint_reenable">Please re-enable Biometric Unlock for the new master password.</string>
   <string name="fingerprint_reenable2">Please unlock with your password and then re-enable Biometric Unlock in the database settings.</string>
@@ -193,6 +195,8 @@
   <string name="maskpass_summary">Hide passwords by default</string>
   <string name="masktotp_title">Mask TOTP field</string>
   <string name="masktotp_summary">Hide TOTP field by default</string>
+  <string name="masknotes_title">Mask notes field</string>
+  <string name="masknotes_summary">Hide notes field by default</string>
   <string name="NoAutofillDisabling_title">No option to disable autofill</string>
   <string name="NoAutofillDisabling_summary">If activated, the app will not show the option to disable autofill for specific entries.</string>
   <string name="menu_about">About</string>
@@ -481,6 +485,17 @@
   <string name="AskOverwriteBinary_yes">Overwrite</string>
   <string name="AskOverwriteBinary_no">Rename</string>
   <string name="AttachFailed">Failed to add file attachment.</string>
+  <string name="shared_file_title">Shared file</string>
+  <string name="shared_file_message">What do you want to do with %1$s?</string>
+  <string name="shared_file_not_a_database">This file does not look like a KeePass database.</string>
+  <string name="shared_file_open_as_database">Open as database</string>
+  <string name="shared_file_attach_to_entry">Attach to entry</string>
+  <string name="attach_file_info">Open an existing entry or add a new entry to attach \"%1$s\".</string>
+  <string name="attach_file_dialog_title">Attach file</string>
+  <string name="attach_file_button">Attach</string>
+  <string name="attach_file_name_hint">Attachment name</string>
+  <string name="attach_file_name_exists">An attachment with this name already exists.</string>
+  <string name="attach_file_done">Attached %1$s to %2$s.</string>
   <string name="RecycleBin">Recycle Bin</string>
   <string name="AskDeletePermanentlyEntry">Do you want to delete this entry permanently? Press No to recycle.</string>
   <string name="AskDeletePermanentlyGroup">Do you want to delete this group permanently? Press No to recycle.</string>
