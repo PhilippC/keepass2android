@@ -327,7 +327,9 @@ namespace keepass2android
       {
         Kp2aLog.Log("Error initializing Fingerprint Unlock: " + e);
         btn.SetImageResource(Resource.Drawable.ic_fingerprint_error);
-        btn.Tag = "Error initializing Fingerprint Unlock: " + e;
+        btn.Tag = new BiometricModule(this).HasOnlyWeakBiometric
+            ? GetString(Resource.String.FingerprintInitFailed) + " " + GetString(Resource.String.fingerprint_weak_only)
+            : "Error initializing Fingerprint Unlock: " + e;
 
         _biometryIdentifier = null;
       }
@@ -340,7 +342,7 @@ namespace keepass2android
       var btn = FindViewById<ImageButton>(Resource.Id.fingerprintbtn);
       //key invalidated permanently
       btn.SetImageResource(Resource.Drawable.ic_fingerprint_error);
-      btn.Tag = GetString(Resource.String.fingerprint_key_unavailable) + " " + GetString(Resource.String.fingerprint_reenable2);
+      btn.Tag = GetString(Resource.String.fingerprint_key_unavailable) + " " + new BiometricModule(this).GetReenableHint();
       _biometryIdentifier = null;
 
       ClearFingerprintUnlockData();

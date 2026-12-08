@@ -142,6 +142,47 @@ namespace keepass2android
                || result == BiometricManager.BiometricErrorNoneEnrolled;
       }
     }
+
+    /// <summary>
+    /// True if a strong (Class 3) biometric is enrolled. Only then a Keystore key bound to biometric authentication
+    /// can be created, even if a weak biometric is enrolled (<see cref="IsAvailable"/>).
+    /// </summary>
+    public bool IsStrongAvailable
+    {
+      get
+      {
+        return BiometricManager.From(Activity).CanAuthenticate(BiometricManager.Authenticators.BiometricStrong) ==
+               BiometricManager.BiometricSuccess;
+      }
+    }
+
+    /// <summary>
+    /// True if biometric hardware is present, but none that currently counts as strong (Class 3). Keystore keys bound to
+    /// biometric authentication, as used for the biometric unlock, cannot be created with weak biometrics.
+    /// </summary>
+    public bool HasOnlyWeakBiometric
+    {
+      get
+      {
+        var strongResult = BiometricManager.From(Activity).CanAuthenticate(BiometricManager.Authenticators.BiometricStrong);
+        Kp2aLog.Log("CanAuthenticate(BiometricStrong) result code = " + strongResult);
+        // ErrorSecurityUpdateRequired: the sensor's strength was downgraded below Class 3 by the system.
+        return (strongResult == BiometricManager.BiometricErrorNoHardware
+                || strongResult == BiometricManager.BiometricErrorSecurityUpdateRequired)
+               && IsHardwareAvailable;
+      }
+    }
+
+    /// <summary>
+    /// Hint to show after biometric unlock failed or was disabled: asks the user to re-enable biometric unlock, unless the
+    /// device only has weak biometrics, where re-enabling is not possible and the hint explains this instead.
+    /// </summary>
+    public string GetReenableHint()
+    {
+      return Activity.GetString(HasOnlyWeakBiometric
+          ? Resource.String.fingerprint_weak_only
+          : Resource.String.fingerprint_reenable2);
+    }
   }
 
   public abstract class BiometricCrypt : IBiometricIdentifier

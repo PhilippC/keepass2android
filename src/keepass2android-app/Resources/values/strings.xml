@@ -106,6 +106,7 @@
   <string name="fingerprint_success">Biometric authentication succeeded</string>
   <string name="fingerprint_os_error">Biometric Unlock requires Android 6.0 or later.</string>
   <string name="fingerprint_hardware_error">No biometric hardware detected.</string>
+  <string name="fingerprint_weak_only">No biometric that currently counts as strong (Class 3) is available on this device. Biometric unlock requires a strong biometric. Weak biometrics, such as camera-based face unlock, cannot be used.</string>
   <string name="fingerprint_no_enrolled">You have not configured biometric authentication on this device. Please go to system settings first.</string>
   <string name="disable_fingerprint_unlock">Disable Biometric Unlock</string>
   <string name="enable_fingerprint_unlock">Enable full Biometric Unlock</string>
