@@ -2051,10 +2051,13 @@ namespace keepass2android
       var btn = FindViewById<ImageButton>(Resource.Id.fingerprintbtn);
       //key invalidated permanently
       btn.SetImageResource(Resource.Drawable.ic_fingerprint_error);
-      btn.Tag = GetString(Resource.String.fingerprint_unlock_failed) + " " + GetString(Resource.String.fingerprint_reenable2);
+      btn.Tag = GetString(Resource.String.fingerprint_key_unavailable) + " " + GetString(Resource.String.fingerprint_reenable2);
       _biometricDec = null;
 
       ClearFingerprintUnlockData();
+
+      //tell the user why biometric unlock is not available (once: the stored data was just cleared)
+      App.Kp2a.ShowMessage(this, (string)btn.Tag, MessageSeverity.Error);
     }
 
     private void InitializeOptionCheckboxes()

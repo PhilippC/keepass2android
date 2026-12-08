@@ -321,7 +321,12 @@ namespace keepass2android
         }
         var key = _keystore.GetKey(GetAlias(_keyId), null);
         if (key == null)
-          throw new Exception("Failed to init cipher for fingerprint Init: key is null");
+        {
+          //key is gone (e.g. app restored from backup / migrated to a new device together with preferences,
+          //or screen lock removed). Treat like an invalidated key so callers can clear the stale data.
+          Kp2aLog.Log("FP: key is null, treating as invalidated.");
+          return false;
+        }
         var ivParams = new IvParameterSpec(_iv);
         _cipher.Init(CipherMode.DecryptMode, key, ivParams);
 
