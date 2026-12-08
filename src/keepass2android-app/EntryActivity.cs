@@ -546,7 +546,7 @@ namespace keepass2android
 
       App.Kp2a.LastOpenedEntry = new PwEntryOutput(Entry, App.Kp2a.CurrentDb);
       if (_historyIndex < 0)
-        App.Kp2a.LastOpenedEntryFullIdForRestore = new ElementAndDatabaseId(App.Kp2a.CurrentDb, Entry).FullId;
+        App.Kp2a.LastViewedElementFullIdForRestore = new ElementAndDatabaseId(App.Kp2a.CurrentDb, Entry).FullId;
 
       _pluginActionReceiver = new PluginActionReceiver(this);
       ContextCompat.RegisterReceiver(this, _pluginActionReceiver, new IntentFilter(Strings.ActionAddEntryAction), (int)ReceiverFlags.Exported);
@@ -1012,13 +1012,13 @@ namespace keepass2android
 
     private void HandleLegacyBackPressed()
     {
-      App.Kp2a.LastOpenedEntryFullIdForRestore = null;
+      App.Kp2a.LastViewedElementFullIdForRestore = null;
       base.OnBackPressed();
     }
 
     private void HandlePredictiveBackPressed()
     {
-      App.Kp2a.LastOpenedEntryFullIdForRestore = null;
+      App.Kp2a.LastViewedElementFullIdForRestore = null;
       Finish();
     }
 
@@ -1581,7 +1581,7 @@ namespace keepass2android
           //Currently the action bar only displays the home button when we come from a previous activity.
           //So we can simply Finish. See this page for information on how to do this in more general (future?) cases:
           //http://developer.android.com/training/implementing-navigation/ancestral.html
-          App.Kp2a.LastOpenedEntryFullIdForRestore = null;
+          App.Kp2a.LastViewedElementFullIdForRestore = null;
           Finish();
           //OverridePendingTransition(Resource.Animation.anim_enter_back, Resource.Animation.anim_leave_back);
 
@@ -1726,7 +1726,7 @@ namespace keepass2android
 
     public void CloseAfterTaskComplete()
     {
-      App.Kp2a.LastOpenedEntryFullIdForRestore = null;
+      App.Kp2a.LastViewedElementFullIdForRestore = null;
       //before closing, wait a little to get plugin updates
       int numPlugins = new PluginDatabase(this).GetPluginsWithAcceptedScope(Strings.ScopeCurrentEntry).Count();
       var timeToWait = TimeSpan.FromMilliseconds(500 * numPlugins);

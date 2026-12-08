@@ -320,6 +320,23 @@ namespace keepass2android
       get { return new ElementAndDatabaseId(App.Kp2a.FindDatabaseForElement(Group), Group); }
     }
 
+    protected override void OnResume()
+    {
+      base.OnResume();
+      if (IsFinishing || Group == null)
+        return;
+      // Remember this group so it can be restored after a timeout-triggered lock.
+      // The root group is the default after unlock anyway, so nothing needs to be stored for it.
+      try
+      {
+        App.Kp2a.LastViewedElementFullIdForRestore = Group.ParentGroup == null ? null : FullGroupId.FullId;
+      }
+      catch (Exception e)
+      {
+        Kp2aLog.LogUnexpectedError(e);
+      }
+    }
+
     public override void OnBackPressed()
     {
       base.OnBackPressed();

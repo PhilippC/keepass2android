@@ -526,8 +526,8 @@ namespace keepass2android
 
     private AppTask GetEffectiveTask()
     {
-      if (AppTask is NullTask && !string.IsNullOrEmpty(App.Kp2a.LastOpenedEntryFullIdForRestore))
-        return new OpenLastEntryTask(App.Kp2a.LastOpenedEntryFullIdForRestore);
+      if (AppTask is NullTask && !string.IsNullOrEmpty(App.Kp2a.LastViewedElementFullIdForRestore))
+        return new OpenLastElementTask(App.Kp2a.LastViewedElementFullIdForRestore);
       return AppTask;
     }
 

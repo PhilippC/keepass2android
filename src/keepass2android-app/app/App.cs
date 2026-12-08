@@ -167,7 +167,7 @@ namespace keepass2android
             QuickLocked = true;
             LastOpenedEntry = null;
             if (!lockWasTriggeredByTimeout)
-              LastOpenedEntryFullIdForRestore = null;
+              LastViewedElementFullIdForRestore = null;
             BroadcastDatabaseAction(LocaleManager.LocalizedAppContext, Strings.ActionLockDatabase);
           }
           else
@@ -187,7 +187,7 @@ namespace keepass2android
 
           _currentDatabase = null;
           LastOpenedEntry = null;
-          LastOpenedEntryFullIdForRestore = null;
+          LastViewedElementFullIdForRestore = null;
           QuickLocked = false;
 
 
@@ -513,11 +513,13 @@ namespace keepass2android
     public PwEntryOutput LastOpenedEntry { get; set; }
 
     /// <summary>
-    /// FullId of the last entry opened in EntryActivity that should be restored after a
-    /// timeout-triggered QuickLock/unlock cycle. Cleared when the user explicitly navigates
-    /// away from the entry (back, Home, CloseAfterTaskComplete) or explicitly locks the database.
+    /// FullId of the last entry (shown in EntryActivity) or group (shown in GroupActivity) that
+    /// should be restored after a timeout-triggered QuickLock/unlock cycle. Set when the
+    /// EntryActivity is created or a non-root GroupActivity is resumed. Cleared when the user
+    /// explicitly navigates away from the entry (back, Home, CloseAfterTaskComplete), when the
+    /// root group is shown, or when the database is explicitly locked or closed.
     /// </summary>
-    public string? LastOpenedEntryFullIdForRestore { get; set; }
+    public string? LastViewedElementFullIdForRestore { get; set; }
 
     public Database CurrentDb
     {

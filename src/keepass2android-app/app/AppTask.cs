@@ -1267,30 +1267,31 @@ namespace keepass2android
   }
 
   /// <summary>
-  /// Restores the full activity back stack (parent groups + EntryActivity) for
-  /// the last entry that was on screen when the database was locked by timeout.
+  /// Restores the activity back stack for the last entry or group that was on screen when
+  /// the database was locked by timeout: one GroupActivity per group from the root down to
+  /// the element (or its parent group, for an entry), plus an EntryActivity for an entry.
   /// Falls back silently to the root group if anything goes wrong.
   /// </summary>
-  public class OpenLastEntryTask : AppTask
+  public class OpenLastElementTask : AppTask
   {
-    private readonly string _entryFullId;
+    private readonly string _elementFullId;
 
-    public OpenLastEntryTask(string entryFullId)
+    public OpenLastElementTask(string elementFullId)
     {
-      _entryFullId = entryFullId;
+      _elementFullId = elementFullId;
     }
 
     public override void LaunchFirstGroupActivity(Activity act)
     {
       try
       {
-        if (string.IsNullOrEmpty(_entryFullId))
+        if (string.IsNullOrEmpty(_elementFullId))
         {
           FallBack(act);
           return;
         }
 
-        var fullId = new ElementAndDatabaseId(_entryFullId);
+        var fullId = new ElementAndDatabaseId(_elementFullId);
         var db = App.Kp2a.GetDatabase(fullId.DatabaseId);
         if (db == null)
         {
@@ -1298,25 +1299,34 @@ namespace keepass2android
           return;
         }
 
-        var uuid = new PwUuid(MemUtil.HexStringToByteArray(fullId.ElementIdString));
-        if (!db.EntriesById.ContainsKey(uuid))
+        var uuid = fullId.ElementId;
+        PwEntry? entry = null;
+        PwGroup? lastGroup;
+        if (db.EntriesById.TryGetValue(uuid, out var foundEntry))
+        {
+          entry = foundEntry;
+          lastGroup = entry.ParentGroup;
+        }
+        else if (db.GroupsById.TryGetValue(uuid, out var foundGroup))
+        {
+          lastGroup = foundGroup;
+        }
+        else
         {
           FallBack(act);
           return;
         }
 
-        var entry = db.EntriesById[uuid];
-
-        // Build group chain from root down to the entry's immediate parent.
+        // Build group chain from root down to lastGroup.
         var groupChain = new System.Collections.Generic.List<PwGroup>();
-        var current = entry.ParentGroup;
+        var current = lastGroup;
         while (current != null)
         {
           groupChain.Insert(0, current);
           current = current.ParentGroup;
         }
 
-        // Verify every group still exists in the database (handles moved/deleted entries).
+        // Verify every group still exists in the database (handles moved/deleted elements).
         foreach (var g in groupChain)
         {
           if (!db.GroupsById.ContainsKey(g.Uuid))
@@ -1335,7 +1345,8 @@ namespace keepass2android
         foreach (var group in groupChain)
           stackBuilder.AddNextIntent(GroupActivity.GetLaunchIntent(act, group, nullTask));
 
-        stackBuilder.AddNextIntent(EntryActivity.GetLaunchIntent(act, db, entry, 0, nullTask));
+        if (entry != null)
+          stackBuilder.AddNextIntent(EntryActivity.GetLaunchIntent(act, db, entry, 0, nullTask));
 
         stackBuilder.StartActivities();
         act.Finish();
