@@ -1266,6 +1266,104 @@ namespace keepass2android
     }
   }
 
+  /// <summary>
+  /// Restores the activity back stack for the last entry or group that was on screen when
+  /// the database was locked by timeout: one GroupActivity per group from the root down to
+  /// the element (or its parent group, for an entry), plus an EntryActivity for an entry.
+  /// Falls back silently to the root group if anything goes wrong.
+  /// </summary>
+  public class OpenLastElementTask : AppTask
+  {
+    private readonly string _elementFullId;
+
+    public OpenLastElementTask(string elementFullId)
+    {
+      _elementFullId = elementFullId;
+    }
+
+    public override void LaunchFirstGroupActivity(Activity act)
+    {
+      try
+      {
+        if (string.IsNullOrEmpty(_elementFullId))
+        {
+          FallBack(act);
+          return;
+        }
+
+        var fullId = new ElementAndDatabaseId(_elementFullId);
+        var db = App.Kp2a.GetDatabase(fullId.DatabaseId);
+        if (db == null)
+        {
+          FallBack(act);
+          return;
+        }
+
+        var uuid = fullId.ElementId;
+        PwEntry? entry = null;
+        PwGroup? lastGroup;
+        if (db.EntriesById.TryGetValue(uuid, out var foundEntry))
+        {
+          entry = foundEntry;
+          lastGroup = entry.ParentGroup;
+        }
+        else if (db.GroupsById.TryGetValue(uuid, out var foundGroup))
+        {
+          lastGroup = foundGroup;
+        }
+        else
+        {
+          FallBack(act);
+          return;
+        }
+
+        // Build group chain from root down to lastGroup.
+        var groupChain = new System.Collections.Generic.List<PwGroup>();
+        var current = lastGroup;
+        while (current != null)
+        {
+          groupChain.Insert(0, current);
+          current = current.ParentGroup;
+        }
+
+        // Verify every group still exists in the database (handles moved/deleted elements).
+        foreach (var g in groupChain)
+        {
+          if (!db.GroupsById.ContainsKey(g.Uuid))
+          {
+            FallBack(act);
+            return;
+          }
+        }
+
+        if (App.Kp2a.CurrentDb != db)
+          App.Kp2a.CurrentDb = db;
+
+        var nullTask = new NullTask();
+        var stackBuilder = AndroidX.Core.App.TaskStackBuilder.Create(act);
+
+        foreach (var group in groupChain)
+          stackBuilder.AddNextIntent(GroupActivity.GetLaunchIntent(act, group, nullTask));
+
+        if (entry != null)
+          stackBuilder.AddNextIntent(EntryActivity.GetLaunchIntent(act, db, entry, 0, nullTask));
+
+        stackBuilder.StartActivities();
+        act.Finish();
+      }
+      catch (Exception e)
+      {
+        Kp2aLog.LogUnexpectedError(e);
+        FallBack(act);
+      }
+    }
+
+    private static void FallBack(Activity act)
+    {
+      GroupActivity.Launch(act, new NullTask(), new ActivityLaunchModeRequestCode(0));
+    }
+  }
+
   public class NavigateToFolder : NavigateAndLaunchTask
   {
 

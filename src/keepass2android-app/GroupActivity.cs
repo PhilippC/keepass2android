@@ -69,6 +69,19 @@ namespace keepass2android
       Launch(act, null, appTask, launchMode);
     }
 
+    public static Intent GetRootLaunchIntent(Context ctx, AppTask appTask)
+    {
+      return GetLaunchIntent(ctx, App.Kp2a.CurrentDb.Root, appTask);
+    }
+
+    public static Intent GetLaunchIntent(Context ctx, PwGroup g, AppTask appTask)
+    {
+      Intent i = new Intent(ctx, typeof(GroupActivity));
+      i.PutExtra(KeyEntry, g.Uuid.ToHexString());
+      appTask.ToIntent(i);
+      return i;
+    }
+
     public static void Launch(Activity act, PwGroup g, AppTask appTask, ActivityLaunchMode launchMode)
     {
       Intent i = new Intent(act, typeof(GroupActivity));
@@ -305,6 +318,23 @@ namespace keepass2android
     public override ElementAndDatabaseId FullGroupId
     {
       get { return new ElementAndDatabaseId(App.Kp2a.FindDatabaseForElement(Group), Group); }
+    }
+
+    protected override void OnResume()
+    {
+      base.OnResume();
+      if (IsFinishing || Group == null)
+        return;
+      // Remember this group so it can be restored after a timeout-triggered lock.
+      // The root group is the default after unlock anyway, so nothing needs to be stored for it.
+      try
+      {
+        App.Kp2a.LastViewedElementFullIdForRestore = Group.ParentGroup == null ? null : FullGroupId.FullId;
+      }
+      catch (Exception e)
+      {
+        Kp2aLog.LogUnexpectedError(e);
+      }
     }
 
     public override void OnBackPressed()
