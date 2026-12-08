@@ -142,6 +142,23 @@ namespace keepass2android
                || result == BiometricManager.BiometricErrorNoneEnrolled;
       }
     }
+
+    /// <summary>
+    /// True if biometric hardware is present, but none that currently counts as strong (Class 3). Keystore keys bound to
+    /// biometric authentication, as used for the biometric unlock, cannot be created with weak biometrics.
+    /// </summary>
+    public bool HasOnlyWeakBiometric
+    {
+      get
+      {
+        var strongResult = BiometricManager.From(Activity).CanAuthenticate(BiometricManager.Authenticators.BiometricStrong);
+        Kp2aLog.Log("CanAuthenticate(BiometricStrong) result code = " + strongResult);
+        // ErrorSecurityUpdateRequired: the sensor's strength was downgraded below Class 3 by the system.
+        return (strongResult == BiometricManager.BiometricErrorNoHardware
+                || strongResult == BiometricManager.BiometricErrorSecurityUpdateRequired)
+               && IsHardwareAvailable;
+      }
+    }
   }
 
   public abstract class BiometricCrypt : IBiometricIdentifier

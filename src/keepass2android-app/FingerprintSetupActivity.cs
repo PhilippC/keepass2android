@@ -250,6 +250,13 @@ namespace keepass2android
         return;
       }
 
+      if (new BiometricModule(this).HasOnlyWeakBiometric)
+      {
+        CheckCurrentRadioButton();
+        App.Kp2a.ShowMessage(this, GetString(Resource.String.fingerprint_weak_only), MessageSeverity.Error);
+        return;
+      }
+
       _desiredUnlockMode = newMode;
       FindViewById(Resource.Id.radio_buttons).Visibility = ViewStates.Gone;
       UpdateCloseDatabaseAfterFailedBiometricQuickUnlockVisibility();
@@ -337,6 +344,11 @@ namespace keepass2android
       {
         SetError(Resource.String.fingerprint_hardware_error);
         UpdateCloseDatabaseAfterFailedBiometricQuickUnlockVisibility();
+        return;
+      }
+      if (_unlockMode == FingerprintUnlockMode.Disabled && fpModule.HasOnlyWeakBiometric)
+      {
+        SetError(Resource.String.fingerprint_weak_only);
         return;
       }
       if (!fpModule.IsAvailable)

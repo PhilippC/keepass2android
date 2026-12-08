@@ -327,7 +327,9 @@ namespace keepass2android
       {
         Kp2aLog.Log("Error initializing Fingerprint Unlock: " + e);
         btn.SetImageResource(Resource.Drawable.ic_fingerprint_error);
-        btn.Tag = "Error initializing Fingerprint Unlock: " + e;
+        btn.Tag = new BiometricModule(this).HasOnlyWeakBiometric
+            ? GetString(Resource.String.FingerprintInitFailed) + " " + GetString(Resource.String.fingerprint_weak_only)
+            : "Error initializing Fingerprint Unlock: " + e;
 
         _biometryIdentifier = null;
       }

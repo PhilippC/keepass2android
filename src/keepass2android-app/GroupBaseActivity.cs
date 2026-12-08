@@ -948,7 +948,7 @@ namespace keepass2android
       {
 
         BiometricModule biometricModule = new BiometricModule(this);
-        if (biometricModule.IsAvailable)
+        if (biometricModule.IsAvailable && !biometricModule.HasOnlyWeakBiometric)
         {
           FingerprintUnlockMode um;
           Enum.TryParse(_prefs.GetString(Database.GetFingerprintModePrefKey(App.Kp2a.CurrentDb.Ioc), ""), out um);

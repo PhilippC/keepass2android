@@ -2031,12 +2031,13 @@ namespace keepass2android
         //exception can happen here if the app was restored from Google Backup (including preferences) but no fingerprint data is there.
         btn.SetImageResource(Resource.Drawable.ic_fingerprint_error);
         Kp2aLog.Log("failed to init fingerprint unlock:" + e);
-        string error = GetString(Resource.String.FingerprintInitFailed) + " " +
-                       GetString(Resource.String.fingerprint_reenable2);
+        string hint = GetString(new BiometricModule(this).HasOnlyWeakBiometric
+            ? Resource.String.fingerprint_weak_only
+            : Resource.String.fingerprint_reenable2);
 
-        btn.Tag = error;
+        btn.Tag = GetString(Resource.String.FingerprintInitFailed) + " " + hint;
 
-        App.Kp2a.ShowMessage(this, Resource.String.fingerprint_reenable2, MessageSeverity.Error);
+        App.Kp2a.ShowMessage(this, hint, MessageSeverity.Error);
 
         _biometricDec = null;
         return false;
