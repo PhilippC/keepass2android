@@ -138,6 +138,7 @@ namespace keepass2android.services.AutofillBase
       "org.bromite.bromite",
       "org.cromite.cromite",
       "org.ironfoxoss.ironfox",
+      "org.ironfoxoss.ironfox.nightly",
         
       // Regional/specialized browsers
       "jp.hazuki.yuzubrowser",
