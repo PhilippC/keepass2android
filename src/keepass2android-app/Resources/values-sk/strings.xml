@@ -37,7 +37,7 @@
   <string name="short_app_name_nonet">KP2A Offline</string>
   <string name="app_timeout">Časový limit aplikácie</string>
   <string name="app_timeout_summary">Čas pred uzamknutím databázy, keď je aplikácia neaktívna.</string>
-  <string name="show_kill_app">Tlačidlo Zatvoriť</string>
+  <string name="show_kill_app">Tlačidlo zatvorenia</string>
   <string name="kill_app_label">Ukončiť proces aplikácie</string>
   <string name="show_kill_app_summary">Na obrazovke pre heslo zobraziť tlačidlo na ukončenie procesu aplikácie (pre paranoidných používateľov)</string>
   <string name="application">Aplikácia</string>
@@ -105,6 +105,7 @@
   <string name="fingerprint_success">Biometrická autentifikácia bola úspešná</string>
   <string name="fingerprint_os_error">Biometrické odomykanie vyžaduje Android 6.0 alebo novší.</string>
   <string name="fingerprint_hardware_error">Nebol detegovaný žiadny biometrický hardvér.</string>
+  <string name="fingerprint_weak_only">Na tomto zariadení nie je dostupná žiadna silná biometria (triedy 3). Odomykanie biometriou vyžaduje silnú biometriu. Slabú biometriu (napr. odomykanie rozpoznaním tváre kamerou) nemožno použiť.</string>
   <string name="fingerprint_no_enrolled">Na tomto zariadení nie je nastavená biometrická autentifikácia. Prejdite najskôr na nastavenia systému.</string>
   <string name="disable_fingerprint_unlock">Vypnúť biometrické odomykanie</string>
   <string name="enable_fingerprint_unlock">Zapnúť úplné biometrické odomykanie</string>
@@ -112,6 +113,7 @@
   <string name="password_based_quick_unlock_not_available">Rýchle odomknutie na základe hesla nie je dostupné</string>
   <string name="password_based_quick_unlock_not_available_text">Rýchle odomknutie pomocou časti hesla je zablokované, pretože na zariadení nie je aktívne uzamknutie obrazovky. Je to kvôli vašej ochrane v prípade, že by vás niekto sledoval pri zadávaní kľúča na rýchle odomknutie.</string>
   <string name="fingerprint_unlock_failed">Biometrické odomykanie zlyhalo. Systém Android zneplatnil dešifrovací kľúč. Stáva sa to vtedy, keď sa zmenia bezpečnostné nastavenia/biometrická autentifikácia. </string>
+  <string name="fingerprint_key_unavailable">Biometrické odomykanie bolo deaktivované: uložený kľúč už nie je dostupný. Môže sa to stať po zmene zariadenia, obnove zo zálohy alebo po pridaní odtlačku prsta či zmene nastavení zabezpečenia.</string>
   <string name="fingerprint_disabled_wrong_masterkey">Odomknutie databázy bolo neúspešné: neplatný kompozitný kľúč. Biometrické odomykanie sa vyplo, pretože uložené primárne heslo už nie je zrejme platné. </string>
   <string name="fingerprint_reenable">Pre nové primárne heslo opäť zapnite biometrické odomykanie.</string>
   <string name="fingerprint_reenable2">Prosím odomknite pomocou hesla a opäť zapnite biometrické odomykanie v nastaveniach databázy.</string>
@@ -190,8 +192,10 @@
   <string name="MaskedPassword">*****</string>
   <string name="maskpass_title">Skryť heslo</string>
   <string name="maskpass_summary">Štandardne skrývať heslá</string>
-  <string name="masktotp_title">Maskovanie poľa pre jednorazové heslo</string>
+  <string name="masktotp_title">Maskovať jednoraz. heslo</string>
   <string name="masktotp_summary">Predvolene skrývať pole pre jednorazové heslo</string>
+  <string name="masknotes_title">Maskovať pole pre poznámku</string>
+  <string name="masknotes_summary">Predvolene skryť pole pre poznámky</string>
   <string name="NoAutofillDisabling_title">Žiadna možnosť vypnutia automatického dopĺňania</string>
   <string name="NoAutofillDisabling_summary">Ak je aktívne, aplikácia nebude zobrazovať možnosť vypnutia autom. dopĺňania pre určité záznamy.</string>
   <string name="menu_about">O aplikácii</string>
@@ -241,7 +245,7 @@
   <string name="edit">Upraviť</string>
   <string name="rijndael">Rijndael (AES)</string>
   <string name="root">Hlavný</string>
-  <string name="AutoReturnFromQuery_title">Automatický návrat z obrazovky s dopytom</string>
+  <string name="AutoReturnFromQuery_title">Automatický návrat pri dopyte</string>
   <string name="AutoReturnFromQuery_summary">Pri hľadaní záznamu pre aplikáciu alebo webovú stránku: automaticky sa vrátiť z obrazovky s dopytom, ak zodpovedá iba jeden záznam v databáze.</string>
   <string name="KeyDerivFunc">Funkcia odvodenia kľúča</string>
   <string name="rounds">Opakovania pri šifrovaní</string>
@@ -316,7 +320,7 @@
   <string name="AlwaysMergeOnConflict_summary">Ak Keepass2Android zistí, že vzdialený súbor bol upravený, vždy zlúčiť lokálne zmeny so zmenami vzdialeného súboru.</string>
   <string name="TanExpiresOnUse_title">Platnosť TAN skončí po jeho použití</string>
   <string name="TanExpiresOnUse_summary">Označiť záznamy TAN ako exspirované pri ich použití</string>
-  <string name="ShowUsernameInList_title">Zobraziť meno používateľa v zozname</string>
+  <string name="ShowUsernameInList_title">Zobraziť používateľov v zozname</string>
   <string name="ShowUsernameInList_summary">Zobraziť mená používateľov pod záznamami. Užitočné pri viacnásobných účtoch alebo TAN.</string>
   <string name="RememberRecentFiles_title">Zapamätať si databázy</string>
   <string name="RememberRecentFiles_summary">Zapamätať si naposledy otvorené databázy a zobraziť ich na obrazovke pre otvorenie databázy.</string>
@@ -408,7 +412,7 @@
   <string name="ClearPasswordOnLeave_summary">Pri opustení obrazovky bez odomknutia databázy vyčistiť zadané primárne heslo.</string>
   <string name="LockWhenNavigateBack_title">Uzamknúť pri opustení aplikácie</string>
   <string name="LockWhenNavigateBack_summary">Uzamknúť databázu pri opustení aplikácie stlačením tlačidla Späť.</string>
-  <string name="UseKp2aKeyboardInKp2a_title">Použiť klávesnicu Keepass2Android</string>
+  <string name="UseKp2aKeyboardInKp2a_title">Klávesnica Keepass2Android</string>
   <string name="UseKp2aKeyboardInKp2a_summary">Ak nedôverujete poskytovateľovi štandardnej klávesnice, výberom tejto možnosti si zvolíte použitie integrovanej klávesnice pri zadávaní primárneho hesla alebo úprave záznamov.</string>
   <string name="ActivateSearchViewOnStart_title">Aktivovať vyhľad. pri spustení</string>
   <string name="ActivateSearchViewOnStart_summary">Aktivuje pole pre vyhľadávanie v zobrazení skupiny, hneď po odomknutí alebo pri hľadaní záznamu</string>
@@ -417,7 +421,7 @@
   <string name="NoDonateOption_question">Bez príspevkov by táto aplikácia neexistovala a nevylepšovala by sa! Ak ste ešte neprispeli, prosím zvážte poskytnutie príspevku teraz</string>
   <string name="NoDonationReminder_title">Nikdy sa nepýtať na príspevok</string>
   <string name="NoDonationReminder_summary">Nechcem prispieť ničím alebo som už prispel. Nepýtať sa na príspevok, ani na autorove narodeniny.</string>
-  <string name="UseOfflineCache_title">Ukladať do vyr. pamäte</string>
+  <string name="UseOfflineCache_title">Ukladať do vyrov. pamäte</string>
   <string name="UseOfflineCache_summary">Uchovať kópiu databázových súborov v priečinku vyrov. pamäte aplikácie. To umožní používať databázy aj keď nie je databázový súbor prístupný.</string>
   <string name="SyncOfflineCacheInBackground_summary">Použiť internú vyrovnávaciu pamäť pri ukladaní alebo načítaní. Potom synchronizovať so vzdialeným úložiskom na pozadí.</string>
   <string name="SyncOfflineCacheInBackground_title">Synchronizovať na pozadí</string>
@@ -478,6 +482,17 @@
   <string name="AskOverwriteBinary_yes">Prepísať</string>
   <string name="AskOverwriteBinary_no">Premenovať</string>
   <string name="AttachFailed">Nepodarilo sa pridať súborovú prílohu.</string>
+  <string name="shared_file_title">Zdieľaný súbor</string>
+  <string name="shared_file_message">Čo chcete urobiť s %1$s?</string>
+  <string name="shared_file_not_a_database">Tento súbor nevyzerá ako databáza pre KeePass.</string>
+  <string name="shared_file_open_as_database">Otvoriť ako databázu</string>
+  <string name="shared_file_attach_to_entry">Pripojiť k záznamu</string>
+  <string name="attach_file_info">Otvorte existujúci záznam alebo pridajte nový záznam na pripojenie \"%1$s\".</string>
+  <string name="attach_file_dialog_title">Priložiť súbor</string>
+  <string name="attach_file_button">Priložiť</string>
+  <string name="attach_file_name_hint">Názov prílohy</string>
+  <string name="attach_file_name_exists">Príloha s takýmto názvom už existuje.</string>
+  <string name="attach_file_done">Priložené %1$s k %2$s.</string>
   <string name="RecycleBin">Kôš</string>
   <string name="AskDeletePermanentlyEntry">Chcete natrvalo odstrániť tento záznam? Stlačte Nie, ak sa má záznam vyhodiť do koša.</string>
   <string name="AskDeletePermanentlyGroup">Chcete natrvalo odstrániť túto skupinu? Ak stlačíte Nie, skupina sa vyhodí do koša.</string>
@@ -1348,8 +1363,7 @@
     Na prečítanie vášho aktuálneho Wi-Fi SSID je potrebné oprávnenie na zistenie polohy. Vyžaduje sa to vtedy, keď chcete obmedziť synchronizáciu na pozadí pre určité SSID.
   </string>
   <string name="BackgroundSyncWifiSsids_title">Synchronizácia na pozadí založená na Wi-Fi SSID</string>
-  <string name="BackgroundSyncWifiOnly_title">Synchronizácia na pozadí len v sieti Wi-Fi</string>
-  <string name="BackgroundSyncWifiOnly_summary">Ak je zvolená táto možnosť, synchronizácia na pozadí sa spustí len počas pripojenia k Wi-Fi.</string>
+  <string name="BackgroundSyncWifiOnly_title">Synchron. na pozadí len pri Wi-Fi</string>
   <string name="pref_enable_periodic_background_sync_title">Pravidelná synchronizácia na pozadí</string>
   <string name="pref_enable_periodic_background_sync_summary">Ak je zapnuté, aplikácia pravidelne synchronizuje odomknuté databázy, s použitím nastavení pripojenia uvedených hore.</string>
   <string name="pref_periodic_background_sync_interval_title">Časový interval pravidelnej synchronizácie na pozadí</string>

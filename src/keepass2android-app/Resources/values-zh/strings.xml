@@ -112,6 +112,7 @@
   <string name="password_based_quick_unlock_not_available">基于密码的快速解锁不可用</string>
   <string name="password_based_quick_unlock_not_available_text">使用一部分密码的快速解锁被拦截，因为设备未激活屏幕锁。此行为是以防别人偷看到你输入的快速解锁密码。</string>
   <string name="fingerprint_unlock_failed">指纹解锁失败。解密密钥已被 Android 操作系统标记为失效。这通常发生在注册了新的指纹或更改了安全设置后。 </string>
+  <string name="fingerprint_key_unavailable">生物识别解锁已被禁用：为其存储的密钥已不再可用。这可能发生在更换设备、从备份恢复、添加了新指纹或更改了安全设置之后。</string>
   <string name="fingerprint_disabled_wrong_masterkey">解锁数据库失败：复合密钥无效。由于存储的主密钥不再有效，指纹解锁已被禁用。 </string>
   <string name="fingerprint_reenable">请为这个新的主密码重新启用指纹解锁。</string>
   <string name="fingerprint_reenable2">请用密码解锁，然后在数据库设置中重新启用指纹解锁。</string>
@@ -192,6 +193,8 @@
   <string name="maskpass_summary">默认隐藏密码</string>
   <string name="masktotp_title">遮盖 TOTP 字段</string>
   <string name="masktotp_summary">默认隐藏 TOTP 字段</string>
+  <string name="masknotes_title">遮盖备注字段</string>
+  <string name="masknotes_summary">默认隐藏备注字段</string>
   <string name="NoAutofillDisabling_title">无禁用自动填充选项</string>
   <string name="NoAutofillDisabling_summary">如激活，应用将不会显示对特定条目禁用自动填充的选项。</string>
   <string name="menu_about">关于</string>
@@ -478,6 +481,17 @@
   <string name="AskOverwriteBinary_yes">覆盖</string>
   <string name="AskOverwriteBinary_no">重命名</string>
   <string name="AttachFailed">未能添加附件。</string>
+  <string name="shared_file_title">分享的文件</string>
+  <string name="shared_file_message">您想如何处理 %1$s？</string>
+  <string name="shared_file_not_a_database">此文件似乎不是 KeePass 数据库。</string>
+  <string name="shared_file_open_as_database">作为数据库打开</string>
+  <string name="shared_file_attach_to_entry">附加到条目</string>
+  <string name="attach_file_info">打开现有条目或添加新条目以附加“%1$s”。</string>
+  <string name="attach_file_dialog_title">附加文件</string>
+  <string name="attach_file_button">附加</string>
+  <string name="attach_file_name_hint">附件名称</string>
+  <string name="attach_file_name_exists">已存在同名的附件。</string>
+  <string name="attach_file_done">已将 %1$s 附加到 %2$s。</string>
   <string name="RecycleBin">回收站</string>
   <string name="AskDeletePermanentlyEntry">是否要永久删除此条目？选否放入回收站。</string>
   <string name="AskDeletePermanentlyGroup">是否要永久删除此群组？按否将其放入回收站。</string>

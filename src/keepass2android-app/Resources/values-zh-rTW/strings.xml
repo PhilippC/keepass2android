@@ -110,7 +110,9 @@
   <string name="enable_fingerprint_unlock">啟用完整生物識別解鎖</string>
   <string name="enable_fingerprint_quickunlock">啟用 QuickUnlock 生物識別解鎖</string>
   <string name="password_based_quick_unlock_not_available">無法使用基於密碼的快速解鎖</string>
+  <string name="password_based_quick_unlock_not_available_text">由於您的裝置未啟用螢幕鎖定，使用部分密碼的 QuickUnlock 已被封鎖。此機制是為了防止旁人偷看您輸入 QuickUnlock 金鑰。</string>
   <string name="fingerprint_unlock_failed">生物識別解鎖失敗。系統無法驗證解密金鑰，你可能更改了安全設定或生物識別設定。 </string>
+  <string name="fingerprint_key_unavailable">生物識別解鎖已停用：為其儲存的金鑰已無法使用。這可能發生在更換裝置、從備份還原、新增指紋或變更安全性設定之後。</string>
   <string name="fingerprint_disabled_wrong_masterkey">解鎖資料庫失敗：無效複合金鑰。由於已儲存的主密碼不再有效，生物識別解鎖亦無效。 </string>
   <string name="fingerprint_reenable">請重新為新的主密碼啟用生物識別解鎖</string>
   <string name="fingerprint_reenable2">請使用你的密碼解鎖並於資料庫設置中重新啟用生物識別解鎖。</string>
@@ -191,6 +193,8 @@
   <string name="maskpass_summary">預設情況下隱藏密碼</string>
   <string name="masktotp_title">遮罩 TOTP</string>
   <string name="masktotp_summary">預設情況下隱藏 TOTP</string>
+  <string name="masknotes_title">遮罩備註欄位</string>
+  <string name="masknotes_summary">預設情況下隱藏備註欄位</string>
   <string name="NoAutofillDisabling_title">無停用自動填入選項</string>
   <string name="NoAutofillDisabling_summary">啟用後，應用程式將不顯示停用特定項目的自動填入選項。</string>
   <string name="menu_about">關於</string>
@@ -257,6 +261,11 @@
   <string name="space">空格</string>
   <string name="search_label">搜尋</string>
   <string name="show_password">顯示密碼</string>
+  <string name="hide_password">隱藏密碼</string>
+  <string name="hidden_protected_field">已隱藏，共 %1$d 個字元</string>
+  <string name="browse">瀏覽</string>
+  <string name="select_icon">選擇圖示</string>
+  <string name="selected">已選取</string>
   <string name="sort_menu">排序條件...</string>
   <string name="sort_name">按名稱排序</string>
   <string name="sort_db">按建立日期排序</string>
@@ -336,14 +345,19 @@
   <string name="QuickUnlock_label_secure">輸入 QuickUnlock 密碼:</string>
   <string name="QuickUnlock_button">QuickUnlock!</string>
   <string name="QuickUnlock_lockButton">關閉資料庫</string>
+  <string name="enable_screen_lock">啟用螢幕鎖定</string>
   <string name="QuickUnlockDefaultEnabled_title">預設啟用 QuickUnlock</string>
   <string name="QuickUnlockDefaultEnabled_summary">決定是否在預設情況下啟用 QuickUnlock。</string>
   <string name="ViewDatabaseSecure_title">保護資料庫顯示</string>
+  <string name="DisableSecureDisplayCheck_title">略過安全顯示器檢查</string>
   <string name="ViewDatabaseSecure_summary">若啟用，應用程式內將禁止截圖，縮略圖亦不會顯示於最近的應用程式清單中。</string>
+  <string name="DisableSecureDisplayCheck_summary">即使目前的螢幕未被 Android 標記為「安全」，仍允許顯示敏感資訊。</string>
   <string name="QuickUnlockIconHidden_title">隱藏 QuickUnlock 圖示</string>
   <string name="QuickUnlockIconHidden_summary">不幸的是 QuickUnlock 需依靠通知圖示運作。啟用此選項會使用透明圖示替代。</string>
   <string name="QuickUnlockIconHidden16_title">隱藏 QuickUnlock 圖示</string>
   <string name="QuickUnlockIconHidden16_summary">QuickUnlock 需要常駐通知才能運作。啟用此選項將使用沒有圖示的通知。</string>
+  <string name="QuickUnlockBlockedWhenDeviceNotSecure_summary">如果裝置未受到螢幕鎖定保護，則封鎖輸入 QuickUnlock 金鑰，以防止窺視攻擊。請僅在您了解相關風險時停用此選項。請注意，您仍可搭配生物識別使用 QuickUnlock。</string>
+  <string name="QuickUnlockBlockedWhenDeviceNotSecure_title">裝置不安全時封鎖 QuickUnlock</string>
   <string name="QuickUnlockLength_title">QuickUnlock 金鑰的長度</string>
   <string name="QuickUnlockLength_summary">用作 QuickUnlock 密碼的最大字數。</string>
   <string name="QuickUnlockHideLength_title">隱藏 QuickUnlock 代碼長度</string>
@@ -367,8 +381,15 @@
   <string name="field_value">欄位值</string>
   <string name="protection">受保護的欄位</string>
   <string name="add_binary">新增附件檔案</string>
+  <string name="attach_browse_file">瀏覽檔案…</string>
+  <string name="attach_take_photo">拍照…</string>
+  <string name="capture_photo_title">拍照</string>
+  <string name="capture_flip_camera">切換鏡頭</string>
+  <string name="camera_permission_required">拍照需要相機權限。</string>
+  <string name="capture_attachment_size_warning">選擇相片大小</string>
   <string name="capture_size_small">小</string>
   <string name="capture_size_medium">中</string>
+  <string name="capture_size_original">原始大小</string>
   <string name="add_extra_string">新增額外字串</string>
   <string name="configure_totp">設定 TOTP</string>
   <string name="totp_secret_key">祕密金鑰</string>
@@ -401,6 +422,8 @@
   <string name="NoDonationReminder_summary">我不會給你一毛錢的，或者我之前就捐贈過了。就算是你生日也一樣，別問我捐贈的問題了。</string>
   <string name="UseOfflineCache_title">資料庫快取</string>
   <string name="UseOfflineCache_summary">在應用程式快取中保存資料庫檔案副本，即使資料庫檔案不可存取時亦可使用資料庫。</string>
+  <string name="SyncOfflineCacheInBackground_summary">儲存或載入時使用內部快取，隨後在背景處理程序中與遠端儲存空間同步。</string>
+  <string name="SyncOfflineCacheInBackground_title">背景同步</string>
   <string name="CreateBackups_title">本機備份</string>
   <string name="CreateBackups_summary">在成功載入資料庫後建立一個本機備份副本</string>
   <string name="UpdatingBackup">更新本機備份...</string>
@@ -408,6 +431,8 @@
   <string name="show_local_backups">顯示本機備份</string>
   <string name="AcceptAllServerCertificates_title">SSL 憑證</string>
   <string name="AcceptAllServerCertificates_summary">決定驗證憑證失敗時的行為。注意: 如果驗證失敗，您可以在裝置上安裝憑證！</string>
+  <string name="OneDriveBrokerMode_title">OneDrive 裝置登入（代理人）</string>
+  <string name="OneDriveBrokerMode_summary">控制 OneDrive 登入是否使用裝置上的 Microsoft 帳戶管理員（代理人），部分由 Intune/Entra 管理的工作裝置需要此方式。「自動」會優先嘗試代理人登入，失敗時改用一般登入。如果 OneDrive 在此裝置上反覆登入失敗，請選擇「永不」。</string>
   <string name="ClearOfflineCache_title">清除快取？</string>
   <string name="ClearOfflineCache_question">這會刪除所有資料庫快取副本。在無法存取原始資料庫檔案或離線尚未同步時，將會遺失所有變更！要繼續嗎？</string>
   <string name="CheckForFileChangesOnSave_title">檢查修改</string>
@@ -420,7 +445,13 @@
   <string name="ShowSeparateNotifications_summary">顯示分開的通知以便用於將使用者名和密碼複製到剪貼簿並啟動鍵盤。</string>
   <string name="AccServiceAutoFill_prefs">自動填入（無障礙服務）</string>
   <string name="AutoFill_prefs">自動填入服務</string>
+  <string name="AutoFillTotp_prefs_ShowNotification_summary">自動填入包含 TOTP 的項目時，顯示附有「複製 TOTP」按鈕的項目通知</string>
+  <string name="AutoFillTotp_prefs_ShowNotification_title">顯示項目通知</string>
+  <string name="AutoFillTotp_prefs_title">自動填入 TOTP 項目</string>
   <string name="AutoFillTotp_prefs_CopyTotpToClipboard_title">複製 TOTP 到剪貼簿</string>
+  <string name="AutoFillTotp_prefs_CopyTotpToClipboard_summary">自動填入包含 TOTP 的項目時，將 TOTP 複製到剪貼簿</string>
+  <string name="AutoFillTotp_prefs_ActivateKeyboard_summary">自動填入包含 TOTP 的項目時，啟用內建鍵盤。該鍵盤上提供 TOTP 按鈕。</string>
+  <string name="AutoFillTotp_prefs_ActivateKeyboard_title">啟用內建鍵盤</string>
   <string name="TotpCopiedToClipboard">TOTP 已複製到剪貼簿</string>
   <string name="ShowKp2aKeyboardNotification_title">KP2A 鍵盤通知</string>
   <string name="ShowKp2aKeyboardNotification_summary">透過 KP2A 鍵盤取得項目全部資訊 (建議使用)。</string>
@@ -438,6 +469,7 @@
   <string name="ShowUnlockedNotification_summary">資料庫處未鎖定時顯示通知圖示。</string>
   <string name="IconVisibilityInfo_Android8_text">Android 8 為通知引入了全新的機制。如果需要隱藏 Keepass2Android 的通知，請透過系統設定調整，把通知類別的重要性設置為低。</string>
   <string name="IconVisibilityInfo_Android8_btnSettings">開啟設定</string>
+  <string name="PostNotificationsPermissionInfo_text">當您的資料庫處於未鎖定狀態時，Keepass2Android 可以顯示系統通知。若要使用此功能，請授予權限。</string>
   <string name="DontCare">我明白了</string>
   <string name="DocumentAccessRevoked">Keepass2Android 無法存取這檔案。檔案或其存取權可能被移除了，請重新開啟它，如「變更資料庫」。</string>
   <string name="PreloadDatabaseEnabled_title">預載入資料庫檔案</string>
@@ -449,6 +481,17 @@
   <string name="AskOverwriteBinary_yes">覆寫</string>
   <string name="AskOverwriteBinary_no">重新命名</string>
   <string name="AttachFailed">無法新增附件檔案。</string>
+  <string name="shared_file_title">分享的檔案</string>
+  <string name="shared_file_message">您想如何處理 %1$s？</string>
+  <string name="shared_file_not_a_database">此檔案似乎不是 KeePass 資料庫。</string>
+  <string name="shared_file_open_as_database">以資料庫開啟</string>
+  <string name="shared_file_attach_to_entry">附加到項目</string>
+  <string name="attach_file_info">開啟現有項目或新增項目以附加「%1$s」。</string>
+  <string name="attach_file_dialog_title">附加檔案</string>
+  <string name="attach_file_button">附加</string>
+  <string name="attach_file_name_hint">附件名稱</string>
+  <string name="attach_file_name_exists">已存在相同名稱的附件。</string>
+  <string name="attach_file_done">已將 %1$s 附加到 %2$s。</string>
   <string name="RecycleBin">資源回收筒</string>
   <string name="AskDeletePermanentlyEntry">你想要永久刪除此項目嗎？按否以丟到回收桶。</string>
   <string name="AskDeletePermanentlyGroup">你想要永久刪除此群組嗎？按否以丟到回收桶。</string>
@@ -484,6 +527,7 @@
   <string name="UseOnlineMode">同步原始檔案與快取副本</string>
   <string name="UseOfflineMode_Info">現從內部快取載入資料庫。變更只會存於內部快取中，且僅在選擇「同步原始檔案與快取副本」時同步。</string>
   <string name="InOfflineMode">僅以內部快取運作。</string>
+  <string name="ServerNotReachable">無法連線到伺服器。請檢查您的網路連線和伺服器位址。</string>
   <string name="SynchronizingCachedDatabase">同步資料庫快取...</string>
   <string name="DownloadingRemoteFile">加載原始檔案…</string>
   <string name="UploadingFile">儲存檔案…</string>
@@ -513,9 +557,32 @@
   <string name="donate_missedbday_question">哦，你錯過了我的 5 月 10 日生日！如果你喜歡這款應用程式，為什麼不給我一些生日問候和一個小小的生日禮物？現在仍然不會太晚使我高興！:-)</string>
   <string name="ok_donate">告訴我更多!</string>
   <string name="no_thanks">不，我並沒有那麼喜歡</string>
+  <string name="donate_title">捐贈支持 Keepass2Android</string>
+  <string name="donate_author_description">德國卡爾斯魯厄\n業餘開發者</string>
+  <string name="donate_open_source_info">Keepass2Android 是免費的開放原始碼軟體（GPLv3），沒有廣告也沒有付費功能。我在業餘時間開發它——如果您覺得它有幫助，您的捐贈能幫助我持續維護開發。非常感謝！</string>
+  <string name="donate_intro">如果您在街上遇見我，願意請我喝杯啤酒嗎？何不改在線上請客呢？</string>
+  <string name="donate_intro2">您覺得寫程式時不該喝啤酒？那來份可樂和薯條如何？</string>
+  <string name="donate_oktoberfest_beer">慕尼黑啤酒節啤酒</string>
+  <string name="donate_small_beer">小杯啤酒</string>
+  <string name="donate_coke">可樂和薯條</string>
+  <string name="donate_product_with_price">%1$s（%2$s）</string>
+  <string name="donate_other_amount">或選擇其他金額（單次捐贈）：</string>
   <!-- %1$s (label) is not shown, only the price -->
+  <string name="donate_amount_price">%2$s</string>
+  <string name="donate_yearly">每年</string>
+  <string name="donate_one_time">單次</string>
+  <string name="donate_product_yearly_with_price">每年 %1$s（每年 %2$s）</string>
+  <string name="donate_subscription_active">每年 %1$s：已生效，感謝您的支持！輕觸即可管理。</string>
+  <string name="donate_thank_you">非常感謝 :-) 您知道嗎？您可以在顯示設定中隱藏捐贈選項。如果該選項呈灰色無法選取，請繼續使用 Keepass2Android 一段時間直到啟用。</string>
+  <string name="donate_pending">非常感謝！付款處理完成後，您的捐贈就會完成。</string>
+  <string name="donate_billing_unavailable">目前無法透過 Google Play 進行捐贈：%1$s</string>
+  <string name="donate_failed">無法完成捐贈：%1$s</string>
   <string name="enter_http_login_title">輸入 WebDav 登入資訊：</string>
+  <string name="enter_smb_login_title">輸入 Samba 登入資料：</string>
   <string name="hint_http_url">資料夾或檔案的連結（例：mycloud.me.com/webdav/）</string>
+  <string name="hint_smb_url">資料夾或檔案網址（例：192.168.1.10/share/folder/）</string>
+  <string name="hint_smb_domain">Samba 使用者網域</string>
+  <string name="hint_smb_username">Samba 使用者名稱</string>
   <string name="enter_owncloud_login_title">輸入 OwnCloud 登入資訊︰</string>
   <string name="hint_owncloud_url">OwnCloud 連結（例：owncloud.me.com）</string>
   <string name="enter_nextcloud_login_title">輸入 Nextcloud 登入資訊:</string>
@@ -523,9 +590,27 @@
   <string name="hint_sftp_host">主機 (ex: 192.168.0.1)</string>
   <string name="hint_sftp_port">連接埠</string>
   <string name="initial_directory">初始目錄 (可選):</string>
+  <string name="connect_timeout">連線逾時秒數（選填）</string>
   <string name="enter_sftp_login_title">輸入 SFTP 登錄資料:</string>
   <string name="sftp_auth_mode">身份驗證模式</string>
   <string name="send_public_key">發送公鑰...</string>
+  <string name="select_private_keyfile">選擇私鑰...</string>
+  <string name="hint_sftp_key_name">新金鑰名稱</string>
+  <string name="hint_sftp_key_content">新金鑰內容</string>
+  <string name="private_key_saved">已儲存私鑰</string>
+  <string name="private_key_save_failed">儲存私鑰失敗：%1$s</string>
+  <string name="private_key_info">輸入要儲存的金鑰名稱與內容</string>
+  <string name="private_key_delete">已刪除私鑰：%1$s</string>
+  <string name="private_key_delete_failed">刪除私鑰失敗：%1$s</string>
+  <string name="save_key">儲存私鑰</string>
+  <string name="delete_key">刪除私鑰</string>
+  <string name="private_key_select">選擇私鑰</string>
+  <string name="private_key_create_new">[新增...]</string>
+  <string name="hint_sftp_key_passphrase">金鑰密碼片語（選填）</string>
+  <string name="sftp_kex_title">金鑰交換（KEX）演算法（選填）</string>
+  <string name="hint_sftp_kex">以逗號分隔的名稱／規格</string>
+  <string name="sftp_shk_title">伺服器主機金鑰演算法（選填）</string>
+  <string name="hint_sftp_shk">以逗號分隔的名稱／規格</string>
   <string name="enter_ftp_login_title">輸入 FTP 登入資訊：</string>
   <string name="enter_mega_login_title">輸入 MEGA 帳戶登入資料：</string>
   <string name="select_storage_type">選擇存儲類型:</string>
@@ -535,15 +620,19 @@
   <string name="filestoragename_ftp">FTP</string>
   <string name="filestoragename_http">HTTP (WebDav)</string>
   <string name="filestoragename_https">HTTP (WebDav)</string>
+  <string name="filestoragename_smb">Samba（Windows 共用）</string>
   <string name="filestoragename_owncloud">OwnCloud</string>
   <string name="filestoragename_nextcloud">Nextcloud</string>
   <string name="filestoragename_dropbox">Dropbox</string>
   <string name="filestoragename_dropboxKP2A">Dropbox (KP2A 資料夾)</string>
   <string name="filestoragehelp_dropboxKP2A">使用此選項只請求「應用程式/Keepass2Android」 路徑的存取權，而非授予 KP2A 存取 Dropbox 全部空間的權限。這選項更適合新建資料庫。如果要存取現有資料庫，按一下此選項建立該資料夾，然後 (從您的個人電腦) 將資料庫檔案放在資料夾內，再點擊此選項打開檔案。</string>
   <string name="filestoragename_gdrive">Google 雲端硬碟</string>
+  <string name="filestoragehelp_gdrive">請注意：Google 正對越來越多使用者限制應用程式存取 Google 雲端硬碟。如果內建的 Google 雲端硬碟功能無法運作，請改用系統檔案選擇器，並從中選取 Google 雲端硬碟！</string>
   <string name="filestoragename_gdriveKP2A">Google 雲端硬碟 (KP2A 檔案)</string>
   <string name="filestoragehelp_gdriveKP2A">如不想讓 KP2A 存取整個 Google 雲端硬碟，請選此項。請注意此選項會使程式無法存取現有檔案，需要先建立資料庫檔案。請在建立資料庫或匯出已開啟的資料庫時，選擇此選項。</string>
+  <string name="filestoragename_pcloud">pCloud（KP2A 資料夾）</string>
   <string name="filestoragehelp_pcloud">這個儲存類型只會請求存取 pCloud「Applications/Keepass2Android」資料夾。要使用你 pCloud 賬戶裏現有的資料庫，請確保其檔案置於該 pCloud 資料夾。</string>
+  <string name="filestoragename_pcloudall">pCloud（完整存取）</string>
   <string name="filestoragename_onedrive">OneDrive</string>
   <string name="filestoragename_onedrive2">OneDrive</string>
   <string name="filestoragename_onedrive2_full">所有檔案與已共用檔案</string>
@@ -589,12 +678,15 @@
   <string name="CouldntLoadChalAuxFile_Hint">為了使用挑戰 - 回應，請使用 KeePass 2.x (電腦版) 的 KeeChallenge 外掛程式來設定您的資料庫！</string>
   <string name="ErrorUpdatingChalAuxFile">更新一次性密碼輔助檔案錯誤！</string>
   <string name="TrayTotp_SeedField_title">一次性密碼種子欄位名稱</string>
+  <string name="TOTP">TOTP</string>
   <string name="TrayTotp_SeedField_summary">如果你使用 Keepass 2 外掛程式\"TrayTotp\"的非預設設置，依電腦設置輸入的欄位名稱，在此輸入種子欄位名稱。</string>
   <string name="TrayTotp_SettingsField_title">TOTP 欄位名稱設定</string>
   <string name="TrayTotp_SettingsField_summary">在此輸入 TrayTotp 的設定欄位名稱。</string>
   <string name="TrayTotp_prefs">TrayTotp</string>
+  <string name="Passkey_prefs">密碼金鑰設定</string>
   <string name="DebugLog_prefs_prefs">偵錯用運行日誌</string>
   <string name="DebugLog_title">啟用運行日誌</string>
+  <string name="FtpDebug_title">FTP/SFTP 除錯記錄</string>
   <string name="DebugLog_summary">記錄應用程式輸出至本機日誌檔案</string>
   <string name="DebugLog_send">發送偵錯日誌…</string>
   <string name="loading">載入中…</string>
@@ -663,6 +755,21 @@
   <string name="Continue">繼續</string>
   <string name="NoFilenameWarning">您輸入的 URI 不像是檔案名稱。你確定這是有效的檔案？</string>
   <string name="FirstInvalidCompositeKeyError">複合金鑰無效！請重試。</string>
+  <string name="RepeatedInvalidCompositeKeyHelp">複合金鑰無效！請嘗試以下步驟以解鎖您的資料庫：\n
+
+    • 確認您已輸入正確的密碼。可使用眼睛圖示顯示已輸入的密碼。\n
+    • 確認您已選擇正確的密碼類型，並與建立資料庫時使用的類型相符。\n
+    • 確認您已選取正確的資料庫檔案。</string>
+  <string name="HintLocalBackupInvalidCompositeKey">\n
+    • 提示：如果您認為資料庫檔案可能已損毀，或在修改主金鑰後忘記新金鑰，可以輕觸「%1$s」並選擇本機備份，嘗試開啟上次成功開啟的檔案版本。</string>
+  <string name="HintLocalBackupOtherError">\n
+    • 提示：Keepass2Android 已將上次成功開啟的檔案版本儲存在內部儲存空間。您可以輕觸「%1$s」並選擇本機備份來開啟它。</string>
+  <string name="CorruptDatabaseHelp">檔案已損毀。\n
+    以下提示或許能協助您診斷問題：\n
+
+    • 如果您是透過 USB（MTP 模式）複製檔案，請改用 MyPhoneExplorer 等工具重試。MTP 在某些情況下會截斷檔案。\n
+    • 如果您在電腦上也無法從相同位置開啟該檔案，則檔案很可能確實已損毀，請改用資料庫備份。如果您懷疑是 Keepass2Android 導致檔案損毀，請聯絡支援團隊。\n
+    • 如果您仍能在電腦上開啟該檔案，請聯絡支援團隊。您也可以嘗試在電腦上使用不同設定（例如未壓縮）重新儲存後，再於 Keepass2Android 中重新開啟。</string>
   <string name="open_other_db">打開其他資料庫…</string>
   <string name="select_database">選擇資料庫</string>
   <string name="configure_child_dbs">配置子資料庫…</string>
@@ -688,8 +795,82 @@
   <string name="DbQuicklockedChannel_desc">QuickUnlock 啟用，且已鎖定資料庫的通知</string>
   <string name="EntryChannel_name">項目通知</string>
   <string name="EntryChannel_desc">簡化所選項目存取流程的通知</string>
+  <string name="BackgroundSyncChannel_name">同步作業</string>
+  <string name="BackgroundSyncChannel_desc">用於指示正在背景執行同步的通知。</string>
   <string name="CloseDbAfterFailedAttempts">三次生物識別解鎖失敗後關閉資料庫</string>
+  <string name="hint_smb_credentials">若要存取個人 Windows 電腦上的檔案，請將電腦名稱或區域網路 IP 位址設為主機網址；將電腦名稱填入網域，並以 Windows 登入資訊（通常與您的 Microsoft 帳戶相同）作為使用者名稱與密碼。</string>
   <string name="WarnFingerprintInvalidated">警告！Android 可使生物識別驗證失效（例如在裝置設定中新增新指紋後）。請確保您一律記得解鎖用的主密碼！ </string>
+  <string name="webdav_chunked_upload_size_title">WebDav 上傳區塊大小</string>
+  <string name="webdav_chunked_upload_enabled_title">為 WebDav 啟用分塊上傳</string>
+  <string name="webdav_chunked_upload_enabled_summary">適用於不支援以單一要求上傳大型檔案的 WebDav 伺服器。啟用後，Keepass2Android 會使用標準 WebDav 分塊方式，而非 Nextcloud 分塊方式。</string>
+  <string name="webdav_chunked_upload_size_summary">上傳至 WebDav 伺服器時的分塊大小（單位為位元組）。</string>
+  <string name="cleartextTrafficPermitted_title">允許 WebDav 中的明文網路流量</string>
+  <string name="cleartextTrafficPermitted_summary">HTTP 連線不安全。請僅在已部署其他安全防護措施時啟用此選項。</string>
+  <string-array name="ChangeLog_1_16">
+    <item>新增密碼金鑰支援（Android 14 及以上版本）🎉。若要開始使用，請開啟「設定 - 應用程式 - 密碼金鑰設定」。</item>
+    <item>依 Google 要求，捐贈功能已切換為 Google Play 帳款結算（適用於在 Google Play 發布的版本）</item>
+    <item>新增內建拍照功能</item>
+    <item>改善與 TalkBack 的相容性</item>
+  </string-array>
+  <string-array name="ChangeLog_1_15_net">
+    <item>更新至 Target SDK 版本 36</item>
+    <item>改善含非 ASCII 字元的 WebDav 網址處理</item>
+    <item>改善 OneDrive 驗證</item>
+    <item>修正小型錯誤</item>
+  </string-array>
+  <string-array name="ChangeLog_1_15">
+    <item>新增背景同步功能：Keepass2Android 現在會使用資料庫的內部快取複本進行載入與儲存，以加快操作速度，隨後再啟動與遠端資料庫的同步。</item>
+    <item>新增使用者偏好設定以控制背景同步行為。您可以啟用定期背景同步，並設定要一律執行同步或僅在 Wi-Fi 網路下同步。</item>
+  </string-array>
+  <string-array name="ChangeLog_1_14">
+    <item>更新至 .NET 9 與 Target SDK 版本 35。由於 Android 15 現已預設採用無邊框顯示，狀態列將會呈現透明。</item>
+    <item>細部使用者介面改善</item>
+    <item>為符合 Google Play 政策，移除捐贈與尋找外掛程式按鈕</item>
+  </string-array>
+  <string-array name="ChangeLog_1_14_net">
+    <item>WebDav 改善：修正列出資料夾的錯誤；新增分塊上傳與交易支援</item>
+    <item>新增 Samba／Windows 網路共用支援</item>
+    <item>更新 JSch 以在 SFTP 中支援更多現代演算法</item>
+  </string-array>
+  <string-array name="ChangeLog_1_13">
+    <item>納入最常見密碼的考量，改善密碼強度評估。</item>
+    <item>若裝置未啟用螢幕鎖定，基於安全性考量將封鎖基於密碼的 QuickUnlock。</item>
+    <item>更新網路安全性設定以停用明文傳輸。</item>
+  </string-array>
+  <string-array name="ChangeLog_1_12">
+    <item>從 Xamarin Android 升級至 .NET 8</item>
+    <item>升級至 Target SDK 34</item>
+    <item>升級至 Material 3 使用者介面</item>
+    <item>改善自動填入功能以支援 Compose 應用程式</item>
+    <item>修正自動填入與搜尋中的主機名稱比對問題</item>
+    <item>修正密碼產生器的問題</item>
+  </string-array>
+  <string-array name="ChangeLog_1_12_net">
+    <item>將 OneDrive SDK 升級至版本 5.68</item>
+    <item>將 Dropbox SDK 升級至版本 7.0.0</item>
+    <item>升級 Gradle、NewtonsoftJson、FluentFTP、MegaApiClient 與 OkHttp</item>
+    <item>修正 WebDav 檔案選取的錯誤</item>
+  </string-array>
+  <string-array name="ChangeLog_1_11">
+    <item>新增搜尋與 TOTP 總覽的懸浮動作按鈕（當存在 TOTP 項目時顯示）。</item>
+    <item>新增倒數計時指示器並以更顯眼的方式呈現，改善 TOTP 欄位的顯示效果。</item>
+    <item>現在可在群組檢視中直接查看 TOTP。</item>
+    <item>在項目檢視中長按文字即可將值複製到剪貼簿。</item>
+    <item>讓內建鍵盤上的 TOTP 更容易存取。</item>
+    <item>自動填入 TOTP 項目時顯示項目通知，方便將 TOTP 複製到剪貼簿。可在偏好設定中調整此行為。</item>
+    <item>更新 TOTP 實作以解決與 KeePass2 及 TrayTOTP 的相容性問題</item>
+    <item>細部改善</item>
+  </string-array>
+  <string-array name="ChangeLog_1_11_net">
+    <item>更新 pCloud SDK 以支援存取共用資料夾</item>
+  </string-array>
+  <string-array name="ChangeLog_1_10">
+    <item>新增對 Android 13 以上版本通知權限的支援</item>
+    <item>改善 FTP 與 SFTP 的實作</item>
+    <item>新增完整 pCloud 存取權限</item>
+    <item>允許在語言對話方塊中選擇系統語言</item>
+    <item>修正記住「金鑰檔案 + 挑戰」密碼類型的問題</item>
+  </string-array>
   <string-array name="ChangeLog_1_09e">
     <item>修正當機和意外登出的錯誤</item>
     <item>切換成新 SFTP 實作，支援現代公鑰演算法，如 rsa-sha2-256</item>
@@ -755,7 +936,258 @@
     <item>修正錯誤</item>
     <item>錯誤修正</item>
   </string-array>
+  <string name="ChangeLog_1_07b">版本 1.07b\n
+    * 改用原生實作提升 Argon2 效能（感謝 Chih-Hsuan Yen！）\n
+    * 允許點擊指紋圖示以停用指紋（避免螢幕下指紋辨識器的問題，感謝 marcoDallas！）\n
+    * 切換密碼顯示狀態時還原游標位置（感謝 DDoSolitary！）\n
+    * 改善 pCloud 實作（再次感謝 gilbsgilbs！）\n
+    * 為更多瀏覽器新增自動填入支援\n
+    * 全新 OneDrive 實作：支援 OneDrive 商務版、共用檔案、可選存取範圍、多帳戶，並修正離線存取問題\n
+    * 錯誤修正</string>
+  <string name="ChangeLog_1_07">版本 1.07\n
+    * 修正三星 Android 9 裝置上的當機問題\n
+    * 允許同時開啟多個資料庫，相容於 KeeAutoExec\n
+    * SFTP：支援公鑰驗證，並檢查主機金鑰是否變更\n
+    * 新增 pCloud 支援——感謝 gilbsgilbs！\n
+    * 明確提供 Nextcloud 支援選項\n
+    * 改善項目附件的儲存與更新\n
+    * 新增更多個人化設定選項\n
+    * SSL：信任使用者憑證\n
+    * 改善自動填入功能（現已支援 Firefox，並允許減少彈出視窗）\n
+    * 錯誤修正\n</string>
+  <string name="ChangeLog_1_06">版本 1.06\n
+    * 改用 ykDroid 取代 YubiChallenge 作為 YubiKey 挑戰-回應應用程式。\n
+    * 實作對 KeePassXC 風格挑戰-回應的支援。注意：資料庫格式必須為 KDBX4！\n
+    * 拒絕載入 Google 雲端硬碟垃圾桶中的檔案\n
+    * 切換 FTPS 的 TLS 實作，並針對支援 gssapi-with-mic 的伺服器加入 JSch 錯誤的因應方案\n
+    * 錯誤修正\n</string>
+  <string name="ChangeLog_1_05">版本 1.05\n
+    * 在 Android 8 上使用通知頻道，可透過系統設定進行管理\n
+    * 在通知中顯示項目圖示\n
+    * 在 Android 8 上使用自適應圖示，並在 Android 7 上使用圓形啟動器圖示\n
+    * 允許在解鎖後自動啟動搜尋（請見設定）\n
+    * 變更透過 Storage Access Framework 寫入檔案的方式，修正透過系統檔案選擇器開啟 Google 雲端硬碟檔案時的更新問題\n
+    * 新增說明文字以避免常見誤解\n
+    * 為成功開啟的資料庫建立本機備份以降低資料遺失風險\n
+    * 更新 JSch 以支援較新的 SSH 加密演算法\n
+    * 允許編輯連線設定（例如變更 WebDav 密碼時）\n
+    * 新增對 YubiKey NEO 靜態密碼模式的支援\n
+    * 允許停用自動填入建議\n
+    * 修正資料洩漏至 logcat 的問題\n
+    * 錯誤修正\n</string>
+  <string name="ChangeLog_1_04b">版本 1.04b\n
+    * 避免使用者在華為裝置上嘗試啟用自動填入時發生當機。\n</string>
+  <string name="ChangeLog_1_04">版本 1.04\n
+    * 為 Android 8.0 及以上版本新增自動填入服務。\n
+    * 升級程式庫、建置工具與 Target SDK 版本。\n</string>
+  <string name="ChangeLog_1_03">版本 1.03\n
+    * 依 Google 要求移除用於自動填入的無障礙服務。請參閱項目密碼存取設定以尋找可重現先前功能的外掛程式。\n
+    * 重新加入第三方應用程式作為儲存選項\n
+    * 內建圖片檢視器，無需將附加圖片傳送至其他應用程式即可檢視\n
+    * 升級 OkHttp 以修正部分連線問題\n
+    * 支援 KeeTrayTOTP 項目，現已支援 Steam 項目\n</string>
+  <string name="ChangeLog_1_02">版本 1.02\n
+    * 多項安全性改善。非常感謝 jean-baptiste.cayrou@thalesgroup.com 與 vincent.fargues@thalesgroup.com 提供的安全性回報與協助！\n
+    * 支援 KeyboardSwapPlugin（請見項目密碼存取選項）：允許在未 Root 裝置上自動切換輸入法。感謝來自 XDA-Developers 的 Mishaal Rahman 讓此功能得以實現。\n
+    * 修正無障礙服務在近期 Chrome 版本上的問題\n
+    * 修正不必要清除指紋資料的問題\n
+    * 修正小型當機問題\n
+    * 更新 Dropbox SDK 以確保未來相容性\n
+    * 移除透過 Xamarin Insights 傳送的錯誤回報\n
+    * 更新建置工具\n</string>
+  <string name="ChangeLog_1_01g">版本 1.01-g\n
+    * 修正嘗試離線運作時的當機問題\n
+    * 修正 FTP(S) 憑證編碼錯誤的問題\n
+    * 修正使用 OneDrive 及在較舊 Android 版本上的當機問題\n
+    * 在項目畫面中以當地時間顯示時間\n</string>
+  <string name="ChangeLog_1_01d">版本 1.01-d\n
+    * 修正 OneDrive 檔案清單問題\n
+    * 允許在主機名稱驗證失敗時忽略憑證錯誤（不建議在正式環境中使用）\n
+    * 修正輸入正確解鎖代碼時 QuickUnlock 偶爾失敗的問題\n</string>
+  <string name="ChangeLog_0_9_8c">版本 0.9.8c\n
+    * 修正 Microsoft Live SDK（透過 OneDrive 存取檔案時使用）中的 SSL 漏洞\n
+    * 錯誤修正：前一版本包含兩個輸入法（其中一個會當機）\n</string>
+  <string name="ChangeLog_1_01">版本 1.01\n
+    * 新增對新版 KDBX-4 格式（相容於 KeePass 2.35）的支援，包含 Argon2 金鑰衍生與 ChaCha20 加密。\n
+    * 重新實作 WebDav 檔案儲存功能，現已支援檔案瀏覽與現代加密。\n
+    * 重新實作 FTP 檔案儲存功能，現已支援檔案瀏覽與加密（FTPS）。\n
+    * 更新至 OneDrive SDK（先前使用的 Live SDK 已停止更新）\n
+    * 更新至 Dropbox SDK 第 2 版（先前使用的第 1 版 SDK 已棄用）。\n
+    * 新增 OwnCloud 支援。\n
+    * 開啟本機檔案前提示請求儲存空間權限</string>
+  <string name="ChangeLog_1_0_0e">版本 1.0.0e\n
+    * 修正搭載 Android 6 的較舊三星裝置上的指紋解鎖問題\n
+    * 新增對 x86 裝置的原生支援\n
+    * 允許在指紋掃描期間隱藏螢幕鍵盤\n
+    * 建置系統更新</string>
+  <string name="ChangeLog_1_0_0">版本 1.0.0\n
+    * 指紋解鎖（需要 Android 6.0 以上版本或三星裝置）\n
+    * 新增自動填入服務（需要 Android 5.0 以上版本）\n
+    * 新增項目範本支援\n
+    * 新增「離線工作」模式\n
+    * 允許複製項目\n
+    * 欄位名稱自動完成模式\n
+    * 允許從最近檔案清單中移除項目\n
+    * 在 Android 6.0 上於執行階段請求權限\n
+    * 錯誤修正（內建鍵盤、選擇圖示時的問題）\n
+    * 加入傳送錯誤回報的選項\n
+    * 在多處新增說明訊息\n</string>
+  <string name="ChangeLog_0_9_9">版本 0.9.9\n
+    * 全面重新設計使用者介面。非常感謝 Stefano Pignataro（http://www.spstudio.at）的支持！\n
+    * 允許新增自訂圖示\n
+    * 支援三星裝置上的多重視窗模式\n
+    * 提高新資料庫的預設加密回合數\n
+    * 檢查附加欄位是否有重複名稱以避免遺失資料\n</string>
+  <string name="ChangeLog_0_9_9c">版本 0.9.9c\n
+    * 深色佈景主題回歸\n
+    * 可安裝其他圖示套件（Play 商店提供經典 Windows 風格圖示）\n
+    * 在未使用資源回收筒的情況下刪除元素時新增確認提示\n
+    * 錯誤修正（OTP 密鑰編碼顯示錯誤、部分位置的應用程式圖示錯誤）\n</string>
+  <string name="ChangeLog_0_9_8b">版本 0.9.8b\n
+    * 錯誤修正（部分資料庫儲存失敗、無法匯出至本機裝置、選取部分偏好設定選項導致應用程式當機）\n</string>
+  <string name="ChangeLog_0_9_8">版本 0.9.8\n
+    * 支援 Storage Access Framework（允許 KP2A 離線版寫入 SD 卡與 Google 雲端硬碟）\n
+    * 輸入 WebDAV 網址時嘗試偵測錯誤輸入（例如輸入目錄而非檔案）\n
+    * 變更密碼字型\n
+    * 允許變更 Dropbox 帳戶\n
+    * 修正錯誤：現在可記住 OTP 密碼</string>
+  <string name="ChangeLog_0_9_7b">版本 0.9.7b\n
+    * 更新翻譯\n
+    * 錯誤修正：0.9.7 遺失密碼字型、依名稱排序時未排序群組\n</string>
+  <string name="ChangeLog_0_9_7">版本 0.9.7\n
+    * 支援寫入 KeePass 1（kdb）資料庫（測試版！）\n
+    * 改善切換回先前鍵盤的機制（亦適用於未 Root 裝置）\n
+    * 支援可變長度挑戰的 KeeChallenge\n
+    * 禁止在 QuickUnlock 與密碼畫面進行螢幕截圖\n
+    * 反轉「依修改日期排序」的順序（現為遞減排序）\n
+    * 錯誤修正：修改後備註檢視現在能正確更新、密碼檢視在（希望是）所有裝置上皆能正確隱藏密碼、修正允許重複新增同一項目的問題、修正修復資料庫後仍顯示重複 UUID 警告的問題\n</string>
+  <string name="ChangeLog_0_9_6">版本 0.9.6\n
+    * 允許將金鑰檔案及／或本機資料庫檔案匯入應用程式內部目錄（請見設定）\n
+    * 支援多種排序選項\n
+    * 改善自動切換鍵盤的偏好設定\n
+    * 更新應用程式標誌與通知設計，由 Stefano Pignataro（http://www.spstudio.at）設計\n
+    * 密碼產生器會記住上次的設定\n
+    * 可設定 Android 5 鎖定畫面的通知可見性\n
+    * 未點擊「確定」即離開應用程式時會清除主密碼欄位\n
+    * 修正部分裝置在鍵盤設定中遺失輸入語言的問題\n
+    * 修正已 Root 裝置上自動切換鍵盤的問題\n
+    * 新增損毀資料庫檢查（重複的 UUID）\n
+    * 偵測到變更時自動重新載入資料庫，解決主密碼外洩的安全性疑慮\n
+    * 改善波蘭語精簡鍵盤配置，並修正鍵盤設定佈景主題（感謝 Wiktor Ławski）\n</string>
+  <string name="ChangeLog_0_9_5"><b>版本 0.9.5</b>\n
+    * 修正檔案瀏覽問題（特別是在 Android 4.4 上）\n
+    * 修正搭載 Android Lollipop 的 Nexus 5 無法載入 .kdb 檔案（KeePass 1）的問題\n
+    * 新增防止螢幕截圖／在最近使用的應用程式清單中隱藏本應用的選項\n
+    * 修正 Google 雲端硬碟檔案儲存空間的問題（標準版）\n
+    * 允許在任意儲存類型上使用金鑰檔案（標準版）\n
+    * 更新 Dropbox SDK 以納入官方安全性修補程式（標準版）\n
+    * 更新建置工具 --> APK 檔案大小增加 :-(\n
+    原本承諾的其他變更將於下個版本推出，敬請見諒。我希望能盡快發布這些緊急修正。</string>
+  <string name="ChangeLog_0_9_4"><b>版本 0.9.4</b>\n
+    * 新增外掛程式支援：請參閱設定以了解如何取得外掛程式！\n
+    * 推出 QR 外掛程式（掃描密碼、以 QR 碼顯示密碼、將項目傳送至其他 KP2A 裝置）\n
+    * 推出 InputStick 外掛程式（透過藍牙將憑證傳送至電腦——需要 InputStick USB 裝置）\n
+    * 第三方應用程式現可輕鬆實作向 KP2A 查詢憑證。您是開發者嗎？如果合適，歡迎將此功能加入您的應用程式！\n
+    * 新增 TOTP 支援（相容於 KeeOTP 與 TrayTotp）\n
+    * 資料庫開啟時，應用程式不應再被 Android 系統終止\n
+    * 按返回鍵離開應用程式時不再自動鎖定資料庫（請見設定）\n
+    * 在搜尋結果檢視中顯示群組名稱 (*)\n
+    * 在搜尋結果檢視中新增操作選單，包含「移動到上層群組」選項 (*)\n
+    * 新增在項目檢視中顯示群組名稱的選項 (*)\n
+    * (*) 感謝 Matthieu 實作這些功能！\n
+    * 支援 KeeChallenge（搭配 YubiKey NEO）。感謝 Ben Rush 實作連接器！\n
+    * 改善使用者介面\n
+    * 修正 Google 雲端硬碟介面的錯誤\n
+    * 新增停用「捐贈」選項的設定\n
+    * 在 Android 4.2 以上裝置上預設隱藏 QuickUnlock 圖示\n</string>
+  <string name="ChangeLog_0_9_3_r5"><b>版本 0.9.3 r5</b>\n
+    * 整合來自 Xamarin 的修正：Keepass2Android 終於相容於 Android 4.4.2 上的 ART！\n
+    * 錯誤修正：同步錯誤（重新整理顯示、正確檢查 HTTP 上的變更）、Android 2.x 裝置錯誤、Google 雲端硬碟與 OneDrive 儲存實作錯誤、關閉資料庫時清除剪貼簿、開啟附件錯誤、鍵盤顯示問題\n</string>
+  <string name="ChangeLog_0_9_3"><b>版本 0.9.3</b>\n
+    * 全新鍵盤與多項改善。請參閱設定進行自訂。\n
+    * 新增 kdb（KeePass 1 檔案）的唯讀支援（實驗性功能！）。\n
+    * 新增 SFTP 支援\n
+    * 新增針對 ART（Android 4.4.2）錯誤的因應方案\n
+    * 錯誤修正\n</string>
+  <string name="ChangeLog_0_9_2"><b>版本 0.9.2</b>\n
+    * 新增 OTP 支援（相容於 OtpKeyProv 外掛程式）\n
+    * 整合透過 NFC 讀取 YubiKey NEO 的 OTP 支援\n
+    * 多項使用者介面改善\n
+    * 整合 KeePass 2.24 程式庫\n
+    * 新增結束應用程式處理程序的選項（請見設定）\n
+    * 改善 SSL 憑證驗證\n
+    * 錯誤修正\n</string>
+  <string name="ChangeLog_0_9_1"><b>版本 0.9.1</b>\n
+    * 整合 SkyDrive 支援（僅限 Keepass2Android 標準版）\n
+    * 修正 Google 雲端硬碟整合問題\n
+    * 新增 NTLM 支援</string>
+  <string name="ChangeLog_0_9"><b>版本 0.9</b>\n
+    * 整合 Dropbox 與 Google 雲端硬碟支援（讀寫資料庫；僅限 Keepass2Android 標準版）\n
+    * 整合自訂檔案瀏覽器（基於 HBA 的 android-filechooser）\n
+    * 改善建立新資料庫的使用者介面\n
+    * 內建 DejaVu Sans Mono 自訂字型用於顯示密碼\n
+    * 錯誤修正</string>
+  <string name="ChangeLog_0_8_6"><b>版本 0.8.6</b>\n
+    * 支援 Twofish 加密演算法\n
+    * 允許編輯群組\n
+    * 允許移動項目與群組\n
+    * 可將 QuickUnlock 圖示設為透明（請見設定）\n
+    * 錯誤修正</string>
+  <string name="ChangeLog_0_8_5"><b>版本 0.8.5</b>\n
+    * 遠端檔案會儲存在本機應用程式快取中以供離線使用（包含編輯及稍後同步）。請見設定。\n
+    * 透過通知圖示呈現資料庫的鎖定狀態（請見設定）\n
+    * 改善部分情況下的鎖定狀態判斷\n
+    * 在您輸入密碼時同步將資料庫檔案載入記憶體，提升載入速度（請見設定）\n
+    * 可將項目新增至根群組\n
+    * 錯誤修正（解析參照欄位、義大利文與中文裝置上的鍵盤問題）</string>
+  <string name="ChangeLog_0_8_4"><b>版本 0.8.4</b>\n
+    * 儲存時會偵測並合併外部資料庫變更\n
+    * 改善載入效能\n
+    * 改善具備搜尋建議的搜尋工具列\n
+    * 全新應用程式標誌！\n
+    * 新增對 .kdbp 格式的支援以加快載入與儲存速度\n
+    * 改善額外字串欄位的編輯功能，以及受保護時的隱藏顯示\n
+    感謝 Alex Vallat 貢獻程式碼！\n
+    感謝 Niki Hüttner（www.close-cut.de）設計新標誌！\n</string>
+  <string name="ChangeLog_0_8_3"><b>版本 0.8.3</b>\n
+    * 在項目清單中顯示使用者名稱／TAN 索引（請見設定）\n
+    * 從瀏覽器搜尋無結果時可直接建立項目\n
+    * KP2A 鍵盤提供搜尋目前應用程式憑證的功能\n
+    * 選取供鍵盤使用的項目後自動關閉應用程式\n
+    * 搜尋網址後自動開啟鍵盤選擇對話方塊（請見設定）\n
+    * 複製前會替換項目欄位中的預留位置（支援多數預留位置）\n
+    * 修正小型錯誤</string>
+  <string name="ChangeLog_0_8_2"><b>版本 0.8.2</b>\n
+    * 支援 WebDAV 中的摘要驗證（Digest Authentication）\n
+    * 錯誤修正（OI File Manager、開啟網址）</string>
+  <string name="ChangeLog_0_8_1"><b>版本 0.8.1</b>\n
+    * 再次允許同時安裝 KP2A 離線版與「線上」版\n
+    * 新增多國語言翻譯（感謝所有貢獻者！）</string>
+  <string name="ChangeLog_0_8"><b>版本 0.8</b>\n
+    * 改善使用者介面，特別針對 Android 4.x 裝置最佳化\n
+    * 允許使用任意檔案管理員選取現有檔案\n
+    * 新增更安全的附件開啟方式（透過快取目錄）\n
+    * 修正編輯畫面中的錯誤\n
+    * 可能引入了新的錯誤 :-)</string>
   <string name="ChangeLog_keptDonate">為了 KP2A 的未來起見，捐贈任何東西都有助其擴展無限可能</string>
+  <string name="ChangeLog_tryInAppDonation">體驗全新的應用程式內捐贈選項！</string>
+  <string name="ChangeLog_0_7"><b>版本 0.7</b>\n
+    * 提升載入速度：金鑰轉換速度快 10 倍！\n
+    * 新增 Keepass2Android 螢幕鍵盤：切換至此鍵盤以輸入憑證，可防範監控剪貼簿的密碼竊取程式（請在選項中停用舊版剪貼簿通知）\n
+    * 新增請喝杯啤酒或其他捐贈選項（請見選單）</string>
+  <string name="ChangeLog"><b>版本 0.6.2</b>\n
+    * 整合 Google 雲端硬碟／Dropbox 等服務：使用官方 Google 雲端硬碟或 Dropbox 應用程式開啟任意 .kdbx 檔案，現在會直接呼叫 KP2A。\n
+    * 改善搜尋對話方塊\n
+    * 改善包含子網域的分享網址搜尋結果\n
+    * 在選單中新增提供意見回饋、評分與協助翻譯本應用的選項\n
+    \n
+    <b>版本 0.6.1</b>\n
+    * 偵測資料庫是否在背景遭到變更（例如由其他同步應用程式造成）\n
+    * 改善從瀏覽器搜尋網址的功能\n
+    * 捨棄變更時顯示確認對話方塊\n
+    \n
+    <b>版本 0.6</b>\n
+    首次公開發布</string>
   <string-array name="clipboard_timeout_options">
     <item>30 秒</item>
     <item>1 分鐘</item>
@@ -804,13 +1236,18 @@
   </string-array>
   <string-array name="sftp_auth_modes">
     <item>密碼</item>
-    <item>KP2A Private/Public key</item>
-    <item>Custom Private key</item>
+    <item>KP2A 私鑰／公鑰</item>
+    <item>自訂私鑰</item>
   </string-array>
   <string-array name="AcceptAllServerCertificates_options">
     <item>忽略憑證驗證失敗</item>
     <item>當驗證失敗時發出警告</item>
     <item>不接受無效憑證</item>
+  </string-array>
+  <string-array name="OneDriveBrokerMode_options">
+    <item>自動（建議）</item>
+    <item>一律使用裝置登入</item>
+    <item>永不使用裝置登入</item>
   </string-array>
   <string name="ClearClipboardWarning">請確保它適用於您的系統，否則請考慮使用內建鍵盤。</string>
   <string name="PluginDescription">外掛程式提供的說明檔：</string>
@@ -823,6 +1260,11 @@
   <string name="autofill_enable_for">啟用 %1$s 的自動填入</string>
   <string name="invalid_link_association">無法關聯網域 %1$s 與應用程式 %2$s</string>
   <string name="enable_fingerprint_hint">Keepass2Android 偵測到生物識別硬件。要為這資料庫啟用生物識別解鎖嗎？</string>
+  <string name="post_notifications_dialog_title">允許通知</string>
+  <string name="post_notifications_dialog_message">Keepass2Android 可以顯示附有按鈕的通知，方便您將密碼與 TOTP 等值複製到剪貼簿，或呼叫內建鍵盤。這有助於將資料填入其他應用程式，而無需反覆切換至 Keepass2Android。要啟用這類通知嗎？</string>
+  <string name="post_notifications_dialog_allow">允許通知</string>
+  <string name="post_notifications_dialog_disable">停用此功能</string>
+  <string name="post_notifications_dialog_notnow">暫時不要</string>
   <string name="understand">我明白了</string>
   <string name="dont_show_again">不再顯示</string>
   <string name="masterkey_infotext_head">你還記得主密鑰嗎？</string>
@@ -841,11 +1283,88 @@
   <string name="AutofillWarning_Intro">你正將「%1$s」網域的憑證輸入到「%2$s」應用程式。</string>
   <string name="AutofillWarning_FillDomainInUntrustedApp">如你相信「%2$s」屬於「%1$s」，或「%2$s」應用程式不會誤用憑證（例如這是可信的瀏覽器）時，請繼續。反之請取消。</string>
   <string name="AutofillWarning_trustAsBrowser">一律接受「%1$s」</string>
+  <string name="kp2a_switch_on_sendgodone">完成後切換回原鍵盤</string>
+  <string name="kp2a_switch_on_sendgodone_summary">按下傳送／前往／完成時切換回原鍵盤</string>
+  <string name="qr_scanning_error_no_google_play_services">掃描 QR 碼需要 Google Play 服務。請在您的裝置上安裝或更新 Google Play 服務。</string>
   <string name="english_ime_settings">Keepass2Android 鍵盤設定</string>
+  <string name="autoswitch_enabled_but_not_setup">注意：您已啟用「應用程式 - 設定 - 項目密碼存取 - 切換鍵盤 - 自動切換鍵盤」，但設定似乎不正確。</string>
+  <string name="switch_keyboard_for_totp_enabled">注意：您已啟用「應用程式 - 項目密碼存取 - 自動填入服務 - 自動填入 TOTP 項目」。當您開啟包含 TOTP 的項目時，可能會顯示此視窗。</string>
+  <string name="switch_keyboard_inside_kp2a_enabled">注意：您已啟用「應用程式 - 安全性 - 在 Keepass2Android 內使用內建鍵盤」。當您開啟應用程式或編輯項目時，可能會顯示此視窗。</string>
+  <string name="switch_keyboard_on_search_enabled">注意：您已啟用「應用程式 - 安全性 - 項目密碼存取 - 切換鍵盤 - 切換鍵盤」。當您從瀏覽器搜尋項目時，可能會顯示此視窗。</string>
+  <string name="user_interaction_required">需要使用者操作，請開啟應用程式。</string>
+  <string name="failed_to_access_database">資料庫目前正在使用中，無法存取。</string>
+  <string name="configure_ssids">設定 SSID</string>
+  <string name="add_current_ssid">新增目前的 SSID</string>
+  <string name="enter_ssid_hint">輸入 SSID</string>
+  <string name="add_ssid">新增其他 SSID</string>
+  <string name="no_ssids">尚未新增任何 SSID。系統將在任何 Wi-Fi 網路下執行自動背景同步。</string>
+  <string name="ssid_empty_or_exists">SSID 為空或已存在於清單中</string>
+  <string name="location_permission_required">需要位置權限才能讀取目前的 SSID</string>
+  <string name="permission_granted">已授予位置權限</string>
+  <string name="permission_denied">權限遭拒，無法讀取目前的 SSID。請透過 Android 設定啟用此權限。</string>
+  <string name="remove_ssid_title">移除 SSID</string>
+  <string name="ssid_explanation">定義一組 SSID 清單。當您連線至其中任一網路時，將會執行自動背景同步。</string>
+  <string name="remove_ssid_message">確定要移除此 SSID 嗎？</string>
+  <string name="permission_needed">需要權限</string>
+  <string name="permission_location_rationale">需要位置權限才能讀取您目前的 Wi-Fi SSID。若您希望將背景同步限制在特定 SSID 下進行，此權限為必要項目。</string>
+  <string name="BackgroundSyncWifiSsids_title">依 Wi-Fi SSID 執行背景同步</string>
+  <string name="BackgroundSyncWifiOnly_title">僅在 Wi-Fi 下背景同步</string>
+  <string name="BackgroundSyncWifiOnly_summary">若選取此項，僅在連線至 Wi-Fi 時才會啟動背景同步。</string>
+  <string name="pref_enable_periodic_background_sync_title">定期背景同步</string>
+  <string name="pref_enable_periodic_background_sync_summary">若啟用，應用程式會定期同步已解鎖的資料庫，並遵守上方的網路連線設定。</string>
+  <string name="pref_periodic_background_sync_interval_title">定期背景同步時間間隔</string>
+  <string name="pref_periodic_background_sync_interval_summary">設定背景同步的間隔時間（單位為分鐘）。</string>
+  <string name="credential_provider_service_subtitle">密碼和密碼金鑰</string>
+  <string name="credential_provider_password_creation_description">將密碼儲存至新項目</string>
+  <string name="credential_provider_locked_database_description">資料庫已鎖定，輕觸即可解鎖。</string>
+  <string name="credential_provider_passkey_creation_description">儲存密碼金鑰</string>
+  <string name="passkey_entry_title">%1$s 的密碼金鑰</string>
+  <string name="passkey_unknown_username">未知</string>
+  <string name="open_app_name">開啟 %1$s</string>
+  <string name="manage_credentials">管理憑證</string>
   <!-- Passkey Settings Screen -->
+  <string name="pref_passkeys_screen_summary">同步、使用者驗證與受信任的瀏覽器</string>
+  <string name="pref_passkeys_backup_category_title">同步與備份</string>
+  <string name="pref_passkeys_uv_category_title">使用者驗證</string>
+  <string name="passkeys_uv_setting_change_subtitle">請驗證您的身分以變更此設定。</string>
   <!-- Passkey Backup Settings -->
+  <string name="passkeys_backup_eligibility_title">允許同步密碼金鑰</string>
+  <string name="passkeys_backup_eligibility_summary">告知網站密碼金鑰可能會複製到其他裝置（例如透過同步資料庫）。部分網站會以不同方式處理這類密碼金鑰。</string>
+  <string name="passkeys_backup_state_title">將密碼金鑰回報為已同步</string>
+  <string name="passkeys_backup_state_summary">告知網站密碼金鑰已備份或同步到其他裝置。如果您會同步或備份資料庫，請啟用此選項。</string>
   <!-- Passkey User Verification -->
+  <string name="passkeys_force_user_verification_when_preferred_title">請求「偏好」時強制使用者驗證</string>
+  <string name="passkeys_force_user_verification_when_preferred_summary">當網站請求「偏好」使用者驗證時，在使用密碼金鑰前仍要求透過生物識別或裝置鎖定驗證。</string>
+  <string name="passkeys_force_uv_not_available">此選項需要此裝置已設定螢幕鎖定（PIN 碼、圖形或密碼）或高強度生物識別。否則將無法再使用密碼金鑰。請先設定螢幕鎖定。</string>
+  <string name="passkey_user_verification_required_title">需要使用者驗證</string>
+  <string name="passkey_user_verification_required_description">請驗證您的身分以使用此密碼金鑰。</string>
   <!-- Passkey trusted (privileged) browsers -->
+  <string name="pref_passkeys_browsers_category_title">瀏覽器</string>
+  <string name="passkeys_enable_provider_title">設為密碼金鑰提供者</string>
+  <string name="passkeys_enable_provider_summary">開啟 Android 的密碼與密碼金鑰設定，您可以在其中啟用 Keepass2Android。</string>
+  <string name="passkeys_provider_enabled_summary">已為密碼和密碼金鑰啟用 Keepass2Android。輕觸即可開啟 Android 設定。</string>
+  <string name="passkeys_provider_not_enabled_summary">尚未啟用。輕觸即可開啟 Android 的密碼與密碼金鑰設定，並將 Keepass2Android 設為偏好的服務。如果已經選取，請先選擇「無」，再重新選擇 Keepass2Android。</string>
+  <string name="passkey_provider_hint">Keepass2Android 現已支援密碼金鑰，但尚未啟用為密碼金鑰提供者。請開啟 Android 設定並將 Keepass2Android 設為偏好的服務。如果已經選取，請先選擇「無」，再重新選擇 Keepass2Android。</string>
   <string name="passkey_provider_enable">開啟設定</string>
+  <string name="chrome_autofill_hint_title">在 Chrome 中使用 Keepass2Android</string>
+  <string name="chrome_autofill_hint">Chrome 目前設定為使用 Google 密碼管理工具填入密碼。若要在 Chrome 中使用 Keepass2Android，請開啟 Chrome 設定並選擇「使用其他服務自動填入」。</string>
+  <string name="chrome_autofill_open_settings">開啟 Chrome 設定</string>
+  <string name="passkeys_privileged_apps_title">受信任的瀏覽器</string>
+  <string name="passkeys_privileged_apps_summary">除了內建的已知瀏覽器清單外，允許為網站使用密碼金鑰的瀏覽器。請僅選取您信任的瀏覽器：受信任的瀏覽器可以為任何網站使用您的密碼金鑰。</string>
+  <string name="passkeys_privileged_apps_none">沒有已安裝且未包含在內建清單中的其他瀏覽器。</string>
+  <string name="passkeys_privileged_apps_not_installed">%1$s（未安裝）</string>
+  <string name="passkey_unknown_browser_title">未知瀏覽器</string>
+  <string name="passkey_unknown_browser_message">%1$s（%2$s）想要為網站使用密碼金鑰，但它不在已知瀏覽器清單中。\n\n請僅在確認此瀏覽器合法時才信任它：受信任的瀏覽器可以為任何網站使用您的密碼金鑰。\n\n簽署憑證（SHA-256）：\n%3$s</string>
+  <string name="passkey_unknown_browser_add">信任瀏覽器</string>
+  <string name="passkey_request_interrupted">要求已中斷，請再試一次。</string>
+  <string name="passkey_create_failed">無法註冊密碼金鑰。該項目已儲存到資料庫中，但無法正常運作，您可以將其刪除。</string>
+  <string name="passkey_user_verification_unavailable">此網站需要使用者驗證。請設定螢幕鎖定以使用您的密碼金鑰。</string>
+  <string name="credential_provider_no_match_open_database">找不到相符的密碼金鑰。開啟其他資料庫</string>
+  <string name="passkey_group_not_searchable">密碼金鑰已儲存在群組「%1$s」中，但該群組已關閉搜尋功能。在您將其移動到其他群組之前，%2$s 不會在登入時提供此密碼金鑰。</string>
+  <string name="passkey_already_registered">此帳戶的密碼金鑰已儲存在 %1$s 中。</string>
+  <string name="credential_provider_entry_not_found">找不到該項目。請解鎖包含此項目的資料庫後再試一次。</string>
+  <string name="passkey_app_not_linked">%1$s 不允許使用 %2$s 的密碼金鑰：該網站未將此應用程式列為關聯應用程式。</string>
+  <string name="passkey_app_unverified_title">無法驗證應用程式</string>
+  <string name="passkey_app_unverified_message">Keepass2Android 無法檢查 %1$s（%2$s）是否允許使用 %3$s 的密碼金鑰，因為無法載入該網站的關聯應用程式清單。\n\n請僅在您信任此應用程式時繼續。下次將會重新檢查。</string>
   <string name="passkey_app_unverified_continue">繼續</string>
 </resources>
