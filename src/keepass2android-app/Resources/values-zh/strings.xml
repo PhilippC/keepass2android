@@ -105,6 +105,7 @@
   <string name="fingerprint_success">已启用生物识别认证</string>
   <string name="fingerprint_os_error">生物解锁需要 Android 6.0 或更高版本。</string>
   <string name="fingerprint_hardware_error">未检测到指纹识别硬件。</string>
+  <string name="fingerprint_weak_only">此设备上目前没有可用的强生物识别（Class 3）。生物识别解锁需要使用强生物识别；基于摄像头的面部解锁等弱生物识别无法使用。</string>
   <string name="fingerprint_no_enrolled">你还未在这个设备上录入过指纹。请先前往系统设置。</string>
   <string name="disable_fingerprint_unlock">禁用指纹解锁</string>
   <string name="enable_fingerprint_unlock">启用完整的指纹解锁</string>
