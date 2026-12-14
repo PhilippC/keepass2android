@@ -351,7 +351,7 @@
   <string name="field_value">بيانات الحقل</string>
   <string name="protection">حقل محمي</string>
   <string name="add_binary">إضافة مرفق</string>
-  <string name="attach_browse_file">استعراض الملف…</string>
+  <string name="attach_browse_file">…</string>
   <string name="capture_size_small">صغيرة</string>
   <string name="capture_size_medium">متوسطة</string>
   <string name="add_extra_string">إضافة نص إضافي</string>
@@ -398,7 +398,7 @@
   <string name="ShowSeparateNotifications_summary">عرض إشعارات منفصلة عند \"نسخ اسم المستخدم وكلمة المرور إلى حافظة لوحة المفاتيح\" و \"تفعيل لوحة المفاتيح\".</string>
   <string name="AccServiceAutoFill_prefs">خدمة التعبئة التلقائية</string>
   <string name="AutoFill_prefs">استخدام خدمة التعبئة التلقائية</string>
-  <string name="AutoFillTotp_prefs_ShowNotification_summary">عند الملء التلقائي لإدخال يحتوي على TOTP، اعرض إشعار الإدخال مع زر نسخ TOTP</string>
+  <string name="AutoFillTotp_prefs_ShowNotification_summary"></string>
   <string name="ShowKp2aKeyboardNotification_title">إشعار لوحة المفاتيح KP2A</string>
   <string name="ShowKp2aKeyboardNotification_summary">جعل الإدخال الكامل متاحاً من خلال لوحة مفاتيح KP2A (موصى به).</string>
   <string name="OpenKp2aKeyboardAutomatically_title">تبديل لوحة المفاتيح</string>
