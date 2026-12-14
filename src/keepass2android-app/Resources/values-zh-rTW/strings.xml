@@ -186,7 +186,7 @@
   <string name="keyfile_is_empty">金鑰檔案是空的。</string>
   <string name="length">長度</string>
   <string name="list_size_title">群組清單大小</string>
-  <string name="list_size_summary">設定清單中的文字大小</string>
+  <string name="list_size_summary">群組清單中的文字大小</string>
   <string name="loading_database">載入資料庫…</string>
   <string name="lowercase">小寫</string>
   <string name="MaskedPassword">*****</string>
@@ -310,7 +310,7 @@
   <string name="further_authors">其他程式碼貢獻者：%1$s</string>
   <string name="designers">標誌與版面配置設計：%1$s。</string>
   <string name="supporters">感謝 %1$s 的贊助支持。</string>
-  <string name="credit_plugin1">部分外掛程式使用 Cipher 外掛程式介面。</string>
+  <string name="credit_plugin1">Keepass 的 Twofish 加密外掛程式由 Scott Greenberg 開發，並已內含於 KP2A 中。</string>
   <string name="credit_android_filechooser">檔案選擇器是由 Hai Bison 開發</string>
   <string name="credit_keyboard">KP2A 鍵盤基於 Android 開放原始碼專案的 Gingerbread 鍵盤，並使用 Klaus Weidner 的 Hacker\'s Keyboard 外掛程式管理員程式碼。</string>
   <string name="please_note">請注意</string>
@@ -443,7 +443,7 @@
   <string name="ShowCopyToClipboardNotification_title">剪貼簿通知</string>
   <string name="ShowCopyToClipboardNotification_summary">藉由通知列和剪貼簿取得使用者名稱和密碼。謹防應用程式從剪貼簿竊取您的密碼！</string>
   <string name="ShowSeparateNotifications_title">分開的通知</string>
-  <string name="ShowSeparateNotifications_summary">分別顯示使用者名稱與密碼通知，以便在單一操作中快速複製。</string>
+  <string name="ShowSeparateNotifications_summary">分別顯示複製使用者名稱和密碼到剪貼簿以及啟用鍵盤的通知。</string>
   <string name="AccServiceAutoFill_prefs">自動填入（無障礙服務）</string>
   <string name="AutoFill_prefs">自動填入服務</string>
   <string name="AutoFillTotp_prefs_ShowNotification_summary">自動填入包含 TOTP 的項目時，顯示附有「複製 TOTP」按鈕的項目通知</string>
@@ -580,14 +580,14 @@
   <string name="donate_failed">無法完成捐贈：%1$s</string>
   <string name="enter_http_login_title">輸入 WebDav 登入資訊：</string>
   <string name="enter_smb_login_title">輸入 Samba 登入資料：</string>
-  <string name="hint_http_url">網址（例：https://example.com/file.kdbx）</string>
+  <string name="hint_http_url">資料夾或檔案的網址（例：mycloud.me.com/webdav/）</string>
   <string name="hint_smb_url">資料夾或檔案網址（例：192.168.1.10/share/folder/）</string>
   <string name="hint_smb_domain">Samba 使用者網域</string>
   <string name="hint_smb_username">Samba 使用者名稱</string>
   <string name="enter_owncloud_login_title">輸入 OwnCloud 登入資訊：</string>
   <string name="hint_owncloud_url">網址（例：https://my.owncloud.org）</string>
   <string name="enter_nextcloud_login_title">輸入 Nextcloud 登入資訊：</string>
-  <string name="hint_nextcloud_url">網址（例：https://my.nextcloud.org）</string>
+  <string name="hint_nextcloud_url">Nextcloud 網址（例：nextcloud.me.com）</string>
   <string name="hint_sftp_host">主機（例：192.168.0.1）</string>
   <string name="hint_sftp_port">連接埠</string>
   <string name="initial_directory">初始目錄（選填）</string>
@@ -661,7 +661,7 @@
   <string name="otp_explanation">請輸入下一個一次性密碼（OTP）。您可以將 YubiKey NEO 靠在裝置背面透過 NFC 輸入（需要 Yubiclip 應用程式）。</string>
   <string name="otp_hint">一次性密碼 %1$d</string>
   <string name="CouldntLoadOtpAuxFile">無法載入輔助一次性密碼檔！</string>
-  <string name="CouldntLoadOtpAuxFile_Hint">提示：如果無法存取該檔案，請使用復原模式並輸入您的秘密金鑰（而非一次性密碼）。</string>
+  <string name="CouldntLoadOtpAuxFile_Hint">請在 KeePass 2.x（PC 版）中使用 OtpKeyProv 外掛程式，設定您的資料庫以便搭配 OTP 使用！</string>
   <string name="otp_discarded_because_no_db">請先選擇資料庫。出於安全原因，一次性密碼將被丟棄。</string>
   <string name="otp_discarded_no_space">一次性密碼已捨棄：所有一次性密碼均已輸入！</string>
   <string name="otp_discarded_because_db_open">請先關閉資料庫。一次性密碼已捨棄。</string>

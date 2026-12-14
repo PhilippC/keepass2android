@@ -320,7 +320,7 @@
   <string name="AlwaysMergeOnConflict_summary">Ak Keepass2Android zistí, že vzdialený súbor bol upravený, vždy zlúčiť lokálne zmeny so zmenami vzdialeného súboru.</string>
   <string name="TanExpiresOnUse_title">Platnosť TAN skončí po jeho použití</string>
   <string name="TanExpiresOnUse_summary">Označiť záznamy TAN ako exspirované pri ich použití</string>
-  <string name="ShowUsernameInList_title">Zobraziť používateľov v zozname</string>
+  <string name="ShowUsernameInList_title">Zobraziť meno používateľa v zozname</string>
   <string name="ShowUsernameInList_summary">Zobraziť mená používateľov pod záznamami. Užitočné pri viacnásobných účtoch alebo TAN.</string>
   <string name="RememberRecentFiles_title">Zapamätať si databázy</string>
   <string name="RememberRecentFiles_summary">Zapamätať si naposledy otvorené databázy a zobraziť ich na obrazovke pre otvorenie databázy.</string>
