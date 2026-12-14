@@ -847,7 +847,7 @@
   <string-array name="ChangeLog_1_17_net">
     <item>Sftp: attempt to connect to each resolved address of a domain</item>
     <item>Implemented hashcash to make the Mega integration work again</item>
-
+    <item>Added support for S3 storage</item>
     </string-array>
   <string-array name="ChangeLog_1_17">
     
