@@ -128,45 +128,48 @@ namespace keepass2android
         return;
 
       Kp2aLog.Log("OnOperationFinishedHandler message: " + message);
+
+      // Showing a dialog or toast must happen on the UI thread, but finish handlers
+      // can run on a background (save/load) worker thread. Touching Toast/Dialog there
+      // throws ("Can't toast on a thread that has not called Looper.prepare()"), so
+      // marshal the actual display to the main looper.
+      void ShowUi()
+      {
+
+        Looper mainLooper = Looper.MainLooper;
+        if (mainLooper == null)
+        {
+          //can't show anything without the main looper, the message is in the log above
+          return;
+        }
+
+        new Handler(mainLooper).Post(() =>
+        {
+          if (makeDialog && ctx != null)
+          {
+            try
+            {
+              new MaterialAlertDialogBuilder(ctx)
+                  .SetMessage(message)
+                  .SetPositiveButton(Android.Resource.String.Ok, (sender, args) => ((Dialog)sender).Dismiss())
+                  .Show();
+            }
+            catch (Exception)
+            {
+              Toast.MakeText(ctx, message, ToastLength.Long).Show();
+            }
+          }
+          else
+            Toast.MakeText(ctx ?? Application.Context, message, ToastLength.Long).Show();
+        });
+      }
+
       if (Looper.MyLooper() == Looper.MainLooper)
         ShowUi();
       else
         new Handler(Looper.MainLooper).Post(ShowUi);
     }
-    // Showing a dialog or toast must happen on the UI thread, but finish handlers
-    // can run on a background (save/load) worker thread. Touching Toast/Dialog there
-    // throws ("Can't toast on a thread that has not called Looper.prepare()"), so
-    // marshal the actual display to the main looper.
-    void ShowUi()
-    {
 
-      Looper mainLooper = Looper.MainLooper;
-      if (mainLooper == null)
-      {
-        //can't show anything without the main looper, the message is in the log above
-        return;
-      }
-
-      new Handler(mainLooper).Post(() =>
-      {
-        if (makeDialog && ctx != null)
-        {
-          try
-          {
-            new MaterialAlertDialogBuilder(ctx)
-                .SetMessage(message)
-                .SetPositiveButton(Android.Resource.String.Ok, (sender, args) => ((Dialog)sender).Dismiss())
-                .Show();
-          }
-          catch (Exception)
-          {
-            Toast.MakeText(ctx, message, ToastLength.Long).Show();
-          }
-        }
-        else
-          Toast.MakeText(ctx ?? Application.Context, message, ToastLength.Long).Show();
-      });
-    }
 
 
   }
