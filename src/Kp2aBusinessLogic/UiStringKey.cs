@@ -79,6 +79,7 @@ namespace keepass2android
     AskDeletePermanentlyItemsNoRecycle,
     InOfflineMode,
     DocumentAccessRevoked,
+    ReadOnlyDocumentProvider,
     ServerNotReachable,
     DuplicateTitle,
     TemplateTitle_IdCard,

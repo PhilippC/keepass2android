@@ -1249,6 +1249,8 @@ namespace keepass2android
         errorMessage = GetResourceString(UiStringKey.InOfflineMode);
       if (e is DocumentAccessRevokedException)
         errorMessage = GetResourceString(UiStringKey.DocumentAccessRevoked);
+      if (e is ReadOnlyDocumentProviderException)
+        errorMessage = GetResourceString(UiStringKey.ReadOnlyDocumentProvider);
 
       return errorMessage;
     }
