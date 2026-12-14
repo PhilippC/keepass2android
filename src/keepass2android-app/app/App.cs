@@ -919,8 +919,11 @@ namespace keepass2android
         _pd.SetMessage(message);
       }
 
+      private bool _dismissed;
+
       public void Dismiss()
       {
+        _dismissed = true;
         try
         {
           _pd.Dismiss();
@@ -934,6 +937,10 @@ namespace keepass2android
 
       public void Show()
       {
+        //Show() is posted to the UI thread. If the operation finished very quickly, Dismiss() may already
+        //have run before. Showing the dialog now would leave it open forever.
+        if (_dismissed)
+          return;
         _app._activeProgressDialogs.Add(this);
         // Only show if asking dialog not also showing
         if (!_app._isShowingUserInputDialog)
