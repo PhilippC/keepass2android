@@ -4,5 +4,5 @@
     android:shape="rectangle">
     <size android:height="2px" />
     <solid 
-        android:color="@color/md_theme_secondary"/>
+        android:color="?attr/colorSecondary"/>
 </shape>

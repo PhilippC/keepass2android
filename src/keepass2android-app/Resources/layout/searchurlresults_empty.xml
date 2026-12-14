@@ -36,7 +36,7 @@
       android:layout_width="fill_parent"
       android:layout_height="1dp"
       android:layout_above="@id/bottom_bar"
-      android:background="#b8b8b8" />
+      android:background="?attr/colorOutlineVariant" />
 
   <TextView
     android:id="@+id/no_results"

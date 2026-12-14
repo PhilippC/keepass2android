@@ -131,7 +131,7 @@ android:paddingRight="16dp"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:orientation="vertical"
-          android:background="@color/md_theme_secondaryContainer"
+          android:background="?attr/colorPrimaryContainer"
           android:id="@+id/QuickUnlockBlocked"
           android:padding="16dp"
           android:layout_gravity="center">
@@ -162,8 +162,8 @@ android:paddingRight="16dp"
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
               android:layout_gravity="center"
-              android:backgroundTint="@color/md_theme_secondary"
-              android:textColor="@android:color/white"
+              android:backgroundTint="?attr/colorPrimary"
+              android:textColor="?attr/colorOnPrimary"
               android:text="@string/enable_screen_lock"
               android:fontFamily="sans-serif-medium"   />
 
@@ -172,8 +172,8 @@ android:paddingRight="16dp"
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
               android:layout_gravity="center"
-              android:backgroundTint="@color/md_theme_secondary"
-              android:textColor="@android:color/white"
+              android:backgroundTint="?attr/colorPrimary"
+              android:textColor="?attr/colorOnPrimary"
               android:fontFamily="sans-serif-medium"  
               android:text="@string/QuickUnlock_lockButton" />
             
@@ -197,7 +197,7 @@ android:paddingRight="16dp"
     android:layout_width="fill_parent"
     android:layout_height="1dp"
     android:layout_weight="0"
-    android:background="#b8b8b8" />
+    android:background="?attr/colorOutlineVariant" />
 
   <RelativeLayout
               android:id="@+id/bottom_bar"
