@@ -105,6 +105,7 @@
   <string name="fingerprint_success">Биометрическая аутентификация выполнена</string>
   <string name="fingerprint_os_error">Для разблокирования при помощи биометрии требуется версия Android 6.0 или более старшая.</string>
   <string name="fingerprint_hardware_error">Оборудование для биометрической аутентификации не обнаружено.</string>
+  <string name="fingerprint_weak_only">На этом устройстве отсутствуют биометрические средства, которые классифицируются как надежные (класс 3). Для разблокировки с помощью биометрии требуется надежный биометрический метод. Слабые биометрические методы, например распознавание лица с помощью камеры, использовать нельзя.</string>
   <string name="fingerprint_no_enrolled">Чтобы использовать биометрическую аутентификацию, требуется сначала включить её в параметрах устройства.</string>
   <string name="disable_fingerprint_unlock">Отключить разблокирование при помощи биометрии</string>
   <string name="enable_fingerprint_unlock">Включить полное разблокирование при помощи биометрии</string>
@@ -112,6 +113,7 @@
   <string name="password_based_quick_unlock_not_available">БыстраяРазблокировка паролем недоступна</string>
   <string name="password_based_quick_unlock_not_available_text">Быстрая разблокировка упрощённым паролем недоступна: на Вашем устройстве отключена блокировка экрана. Эта мера безопасности нужна на тот случай, если кто-то увидит вводимую Вами упрощённую комбинацию.</string>
   <string name="fingerprint_unlock_failed">Ошибка биометрического разблокирования. Ключ расшифрования был отклонён операционной системой. Обычно, это происходит, если были изменены параметры биометрической аутентификации или безопасности. </string>
+  <string name="fingerprint_key_unavailable">Функция биометрической разблокировки была отключена: ключ, использовавшийся для неё, больше недоступен. Это может произойти после смены устройства, восстановления из резервной копии, добавления отпечатка пальца или изменения настроек безопасности.</string>
   <string name="fingerprint_disabled_wrong_masterkey">Ошибка при разблокировании базы данных: неверный составной ключ. Разблокирование с помощью биометрии было отключено, так как сохранённый основной пароль более недействителен. </string>
   <string name="fingerprint_reenable">Для задания нового основного пароля повторно активируйте биометрическую аутентификацию.</string>
   <string name="fingerprint_reenable2">Разблокируйте паролем и затем заново включите биометрическое разблокирование в параметрах базы данных.</string>
@@ -192,6 +194,8 @@
   <string name="maskpass_summary">По умолчанию не отображать пароли в открытом виде</string>
   <string name="masktotp_title">Маскировка поля TOTP</string>
   <string name="masktotp_summary">По умолчанию скрывать поле TOTP</string>
+  <string name="masknotes_title">Поле для заметок к маске</string>
+  <string name="masknotes_summary">Скрывать поле для заметок по умолчанию</string>
   <string name="NoAutofillDisabling_title">Нет возможности отключить автозаполнение</string>
   <string name="NoAutofillDisabling_summary">Если включено, приложение не будет показывать опцию отключения автозаполнения для определенных записей.</string>
   <string name="menu_about">О программе</string>
@@ -478,6 +482,17 @@
   <string name="AskOverwriteBinary_yes">Перезаписать</string>
   <string name="AskOverwriteBinary_no">Переименовать</string>
   <string name="AttachFailed">Не удается добавить вложенный файл.</string>
+  <string name="shared_file_title">Общий файл</string>
+  <string name="shared_file_message">Что вы хотите сделать с %1$s?</string>
+  <string name="shared_file_not_a_database">Этот файл не похож на базу данных KeePass.</string>
+  <string name="shared_file_open_as_database">Открыть как базу данных</string>
+  <string name="shared_file_attach_to_entry">Прикрепить к записи</string>
+  <string name="attach_file_info">Откройте существующую запись или добавьте новую, чтобы прикрепить \"%1$s\".</string>
+  <string name="attach_file_dialog_title">Прикрепить файл</string>
+  <string name="attach_file_button">Прикрепить</string>
+  <string name="attach_file_name_hint">Название вложения</string>
+  <string name="attach_file_name_exists">Вложение с таким именем уже существует.</string>
+  <string name="attach_file_done">Прикрепил %1$s к %2$s.</string>
   <string name="RecycleBin">Корзина</string>
   <string name="AskDeletePermanentlyEntry">Вы хотите окончательно удалить эту запись? Нажмите Нет, чтобы переместить в корзину.</string>
   <string name="AskDeletePermanentlyGroup">Вы хотите окончательно удалить эту группу? Нажмите Нет, чтобы переместить в корзину.</string>
