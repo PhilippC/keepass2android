@@ -46,6 +46,12 @@ namespace keepass2android
       MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(ctx);
       builder.SetTitle(ctx.GetString(Resource.String.ChangeLog_title));
       List<string> changeLog = new List<string>{
+                
+                BuildChangelogString(ctx, new List<int>{Resource.Array.ChangeLog_1_17,
+#if !NoNet
+                    Resource.Array.ChangeLog_1_17_net
+#endif
+                }, "1.17"),
         BuildChangelogString(ctx, new List<int>{Resource.Array.ChangeLog_1_16}, "1.16"),
                 BuildChangelogString(ctx, new List<int>{Resource.Array.ChangeLog_1_15,
 #if !NoNet

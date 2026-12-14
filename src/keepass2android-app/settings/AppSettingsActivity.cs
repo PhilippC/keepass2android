@@ -43,6 +43,7 @@ using Preference = AndroidX.Preference.Preference;
 using PreferenceFragment = AndroidX.Preference.PreferenceFragment;
 using Toolbar = AndroidX.AppCompat.Widget.Toolbar;
 using Android.Views.Autofill;
+using Google.Android.Material.Color;
 using Google.Android.Material.Dialog;
 using AlertDialog = AndroidX.AppCompat.App.AlertDialog;
 using String = System.String;
@@ -560,6 +561,16 @@ namespace keepass2android
           //So better finish here.
           Activity.Finish();
         };
+
+        var dynamicColorsPref = FindPreference(GetString(Resource.String.use_dynamic_colors_key));
+        if (!DynamicColors.IsDynamicColorAvailable)
+        {
+          displayPrefScreen.RemovePreference(dynamicColorsPref);
+        }
+        else
+        {
+          dynamicColorsPref.PreferenceChange += (sender, args) => Activity.Finish(); //see comment above
+        }
 
 
         displayPrefScreen.RemovePreference(unlockedNotificationPref);

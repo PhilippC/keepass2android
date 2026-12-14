@@ -225,7 +225,7 @@ namespace keepass2android
     {
       App.Kp2a.CurrentDb = selectedDatabase;
       LaunchingOther = true;
-      AppTask.LaunchFirstGroupActivity(this);
+      GetEffectiveTask().LaunchFirstGroupActivity(this);
     }
 
     public override bool OnCreateOptionsMenu(IMenu menu)
@@ -303,7 +303,7 @@ namespace keepass2android
           {
             LaunchingOther = true;
             AppTask.CanActivateSearchViewOnStart = true;
-            AppTask.LaunchFirstGroupActivity(this);
+            GetEffectiveTask().LaunchFirstGroupActivity(this);
           }
         }
         else
@@ -510,7 +510,7 @@ namespace keepass2android
         if (OpenAutoExecEntries(App.Kp2a.CurrentDb)) return false;
         LaunchingOther = true;
         AppTask.CanActivateSearchViewOnStart = true;
-        AppTask.LaunchFirstGroupActivity(this);
+        GetEffectiveTask().LaunchFirstGroupActivity(this);
       }
       else
       {
@@ -522,6 +522,13 @@ namespace keepass2android
 
 
       return true;
+    }
+
+    private AppTask GetEffectiveTask()
+    {
+      if (AppTask is NullTask && !string.IsNullOrEmpty(App.Kp2a.LastViewedElementFullIdForRestore))
+        return new OpenLastElementTask(App.Kp2a.LastViewedElementFullIdForRestore);
+      return AppTask;
     }
 
     protected override void OnSaveInstanceState(Bundle outState)
@@ -573,7 +580,7 @@ namespace keepass2android
         if (((App.Kp2a.OpenDatabases.Count() == 1) || (AppTask is SearchUrlTask)) && (AppTask?.ExplicitlySelectDatabase != true))
         {
           LaunchingOther = true;
-          AppTask.LaunchFirstGroupActivity(this);
+          GetEffectiveTask().LaunchFirstGroupActivity(this);
           return;
         }
 
@@ -745,7 +752,7 @@ namespace keepass2android
 
               _pendingBackgroundSyncs.Clear();
 
-              AppTask.LaunchFirstGroupActivity(this);
+              GetEffectiveTask().LaunchFirstGroupActivity(this);
             }
 
 

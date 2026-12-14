@@ -999,13 +999,17 @@ namespace keepass2android
         {
           var task = new CreateNewFilename(App.Kp2a, new ActionOnOperationFinished(App.Kp2a, (success, messageOrFilename, newActivity) =>
               {
-                if (!success)
+                //this runs on the operation's background thread, but the OnOpen handlers update the UI:
+                App.Kp2a.UiThreadHandler.Post(() =>
                 {
-                  App.Kp2a.ShowMessage(newActivity, messageOrFilename, MessageSeverity.Error);
-                  return;
-                }
-                var ioc = new IOConnectionInfo { Path = ConvertFilenameToIocPath(messageOrFilename) };
-                IocSelected(newActivity, ioc);
+                  if (!success)
+                  {
+                    App.Kp2a.ShowMessage(newActivity, messageOrFilename, MessageSeverity.Error);
+                    return;
+                  }
+                  var ioc = new IOConnectionInfo { Path = ConvertFilenameToIocPath(messageOrFilename) };
+                  IocSelected(newActivity, ioc);
+                });
 
               }), filename);
 

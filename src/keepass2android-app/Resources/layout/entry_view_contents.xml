@@ -40,7 +40,7 @@
           android:layout_width="wrap_content"
           android:layout_height="20dp"
           android:paddingRight="12dp"
-          android:tint="@color/md_theme_primary"
+          android:tint="?attr/colorPrimary"
           android:src="@drawable/baseline_more_vert_24"
           android:gravity="right|bottom"
           android:layout_alignParentRight="true" android:importantForAccessibility="no"/>
@@ -85,7 +85,7 @@
             android:layout_width="wrap_content"
             android:layout_height="20dp"
             android:paddingRight="12dp"
-            android:tint="@color/md_theme_primary"
+            android:tint="?attr/colorPrimary"
             android:src="@drawable/baseline_more_vert_24"
             android:gravity="right|bottom"
             android:layout_alignParentRight="true" android:importantForAccessibility="no"/>
@@ -129,7 +129,7 @@
             android:layout_width="wrap_content"
             android:layout_height="20dp"
             android:paddingRight="12dp"
-            android:tint="@color/md_theme_primary"
+            android:tint="?attr/colorPrimary"
             android:src="@drawable/baseline_more_vert_24"
             android:gravity="right|bottom"
             android:layout_alignParentRight="true" android:importantForAccessibility="no"/>
@@ -174,7 +174,7 @@
             android:layout_width="wrap_content"
             android:layout_height="20dp"
             android:paddingRight="12dp"
-            android:tint="@color/md_theme_primary"
+            android:tint="?attr/colorPrimary"
             android:src="@drawable/baseline_more_vert_24"
             android:gravity="right|bottom"
             android:layout_alignParentRight="true" android:importantForAccessibility="no"/>
@@ -226,7 +226,7 @@
           android:layout_width="wrap_content"
           android:layout_height="20dp"
           android:paddingRight="12dp"
-          android:tint="@color/md_theme_primary"
+          android:tint="?attr/colorPrimary"
           android:src="@drawable/baseline_more_vert_24"
           android:gravity="right|bottom"
           android:layout_alignParentRight="true" android:importantForAccessibility="no"/>
@@ -290,7 +290,7 @@
                   android:layout_width="wrap_content"
                   android:layout_height="20dp"
                   android:paddingRight="12dp"
-                  android:tint="@color/md_theme_primary"
+                  android:tint="?attr/colorPrimary"
                   android:src="@drawable/baseline_more_vert_24"
                   android:gravity="right|bottom"
                   android:layout_alignParentRight="true" android:importantForAccessibility="no"/>

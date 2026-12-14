@@ -106,6 +106,7 @@
   <string name="fingerprint_success">Biometric authentication succeeded</string>
   <string name="fingerprint_os_error">Biometric Unlock requires Android 6.0 or later.</string>
   <string name="fingerprint_hardware_error">No biometric hardware detected.</string>
+  <string name="fingerprint_weak_only">No biometric that currently counts as strong (Class 3) is available on this device. Biometric unlock requires a strong biometric. Weak biometrics, such as camera-based face unlock, cannot be used.</string>
   <string name="fingerprint_no_enrolled">You have not configured biometric authentication on this device. Please go to system settings first.</string>
   <string name="disable_fingerprint_unlock">Disable Biometric Unlock</string>
   <string name="enable_fingerprint_unlock">Enable full Biometric Unlock</string>
@@ -113,6 +114,7 @@
   <string name="password_based_quick_unlock_not_available">Password-based QuickUnlock not available</string>
   <string name="password_based_quick_unlock_not_available_text">QuickUnlock using a part of your password is blocked because screen lock is not activated on your device. This behavior is to protect you in case somebody watched you entering your QuickUnlock key.</string>
   <string name="fingerprint_unlock_failed">Biometric Unlock failed. Decryption key was invalidated by Android OS. This usually happens if a biometric authentication or security settings were changed. </string>
+  <string name="fingerprint_key_unavailable">Biometric Unlock was disabled: the key stored for it is no longer available. This can happen after a device change or restore from a backup, or if a fingerprint was added or security settings were changed. </string>
   <string name="fingerprint_disabled_wrong_masterkey">Unlocking the database failed: Invalid composite key. Biometric Unlock was disabled because apparently the stored master password is no longer valid. </string>
   <string name="fingerprint_reenable">Please re-enable Biometric Unlock for the new master password.</string>
   <string name="fingerprint_reenable2">Please unlock with your password and then re-enable Biometric Unlock in the database settings.</string>
@@ -842,6 +844,23 @@
   <string name="webdav_chunked_upload_size_summary">Size of chunks when uploading to WebDav servers in bytes.</string>
   <string name="cleartextTrafficPermitted_title">Allow clear-text network traffic in WebDav</string>
   <string name="cleartextTrafficPermitted_summary">HTTP connections are not secure. Only enable this if you have other security measures in place.</string>
+  <string-array name="ChangeLog_1_17_net">
+    <item>Sftp: attempt to connect to each resolved address of a domain</item>
+    <item>Implemented hashcash to make the Mega integration work again</item>
+
+    </string-array>
+  <string-array name="ChangeLog_1_17">
+    
+    <item>Improved progress indicators during background synchronization.</item>
+    <item>Bugfix for keyboard layout on some devices</item>
+    <item>Add https prefix to URLs in passkey entries</item>
+    <item>Allow to mask the notes field (see settings)</item>
+    <item>Enabled fast scrolling in the group view</item>
+    <item>Improved error messages for biometric unlock errors</item>
+    <item>Added support for stronger encryption methods with passkeys</item>
+    <item>Added support for MaterialYou colors</item>
+  </string-array>
+
   <string-array name="ChangeLog_1_16">
     <item>Added support for passkeys (Android 14 and later) 🎉. To get started, open Settings - Application - Passkey Settings.</item>
     <item>Switched to Google-Play billing for donations (for variants published on Google Play), as requested by Google</item>
@@ -1334,6 +1353,8 @@
     <item>System settings</item>
   </string-array>
   <string name="design_title">Design</string>
+  <string name="use_dynamic_colors_title">Use Material You colors</string>
+  <string name="use_dynamic_colors_summary">Use the colors of your wallpaper</string>
   <string-array name="ftp_encryption_modes">
     <item>No encryption (FTP)</item>
     <item>Implicit encryption (FTP over TLS, FTPS)</item>

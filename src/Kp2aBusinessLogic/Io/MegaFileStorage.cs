@@ -430,7 +430,7 @@ namespace keepass2android.Io
       AccountData newAccountData = new AccountData()
       {
         Account = account,
-        Client = new MegaApiClient()
+        Client = new MegaApiClient(new MegaHashcashWebClient())
       };
 
       var settings = GetAccountSettings(_appContext);
@@ -449,7 +449,8 @@ namespace keepass2android.Io
         {
           throw new Exception("Failed to login to MEGA account. Please check username and password!");
         }
-
+        //don't cache a client which is not logged in (this led to "Not logged in" errors later)
+        throw;
       }
 
 
@@ -517,5 +518,183 @@ namespace keepass2android.Io
     }
 
 
+  }
+
+  /// <summary>
+  /// Web client for MegaApiClient which answers MEGA's "hashcash" proof-of-work challenge.
+  /// The MEGA API answers API requests with HTTP 402 and an X-Hashcash header
+  /// ("1:easiness:timestamp:token"); the request has to be repeated with the header
+  /// "X-Hashcash: 1:token:nonce" (see meganz/sdk src/posix/net.cpp and src/hashcash.cpp).
+  /// MegaApiClient 1.10.4 does not know this and fails with "402 Payment Required".
+  /// Everything except the JSON API calls is delegated to the default web client of MegaApiClient.
+  /// </summary>
+  internal class MegaHashcashWebClient : IWebClient
+  {
+    private const string HashcashHeader = "X-Hashcash";
+    private const int HashcashRepeat = 262144;
+    private const int HashcashTokenLength = 48;
+    private const int HashcashPrefixLength = 4;
+    private const int MaxHashcashAttempts = 3;
+
+    private readonly IWebClient _inner = new CG.Web.MegaApiClient.WebClient();
+    private readonly System.Net.Http.HttpClient _httpClient;
+
+    public MegaHashcashWebClient()
+    {
+      _httpClient = new System.Net.Http.HttpClient(new System.Net.Http.HttpClientHandler
+      {
+        AutomaticDecompression = System.Net.DecompressionMethods.GZip | System.Net.DecompressionMethods.Deflate
+      });
+      _httpClient.Timeout = TimeSpan.FromMinutes(5);
+      _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("MegaApiClient/1.10.4");
+    }
+
+    public int BufferSize
+    {
+      get { return _inner.BufferSize; }
+      set { _inner.BufferSize = value; }
+    }
+
+    public string PostRequestJson(Uri url, string jsonData)
+    {
+      string solution = null;
+      int hashcashAttempts = 0;
+      while (true)
+      {
+        using (var content = new System.Net.Http.ByteArrayContent(System.Text.Encoding.UTF8.GetBytes(jsonData)))
+        using (var request = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, url) { Content = content })
+        {
+          content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+          if (solution != null)
+            request.Headers.TryAddWithoutValidation(HashcashHeader, solution);
+
+          using (var response = _httpClient.SendAsync(request).GetAwaiter().GetResult())
+          {
+            if ((int)response.StatusCode == 402
+                && response.Headers.TryGetValues(HashcashHeader, out var challenges)
+                && ++hashcashAttempts <= MaxHashcashAttempts)
+            {
+              string challenge = challenges.First();
+              solution = SolveHashcash(challenge);
+              continue;
+            }
+            if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError
+                && response.ReasonPhrase == "Server Too Busy")
+            {
+              //same as MegaApiClient: ask the client to retry (ApiResultCode.RequestFailedRetry = -3)
+              return "-3";
+            }
+            response.EnsureSuccessStatusCode();
+            return response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+          }
+        }
+      }
+    }
+
+    public string PostRequestRaw(Uri url, Stream dataStream)
+    {
+      return _inner.PostRequestRaw(url, dataStream);
+    }
+
+    public Stream PostRequestRawAsStream(Uri url, Stream dataStream)
+    {
+      return _inner.PostRequestRawAsStream(url, dataStream);
+    }
+
+    public Stream GetRequestRaw(Uri url)
+    {
+      return _inner.GetRequestRaw(url);
+    }
+
+    //MEGA uses URL-safe base64 without padding
+    private static byte[] Base64UrlDecode(string s)
+    {
+      s = s.Replace('-', '+').Replace('_', '/');
+      switch (s.Length % 4)
+      {
+        case 2: s += "=="; break;
+        case 3: s += "="; break;
+      }
+      return Convert.FromBase64String(s);
+    }
+
+    private static string Base64UrlEncode(byte[] data)
+    {
+      return Convert.ToBase64String(data).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+    }
+
+    /// <summary>
+    /// Challenge: "1:easiness:timestamp:token". Solution: "1:token:nonce" where nonce is 4 bytes
+    /// (base64) such that SHA-256(nonce + token repeated 262144 times) starts with a big-endian
+    /// uint32 not larger than the threshold derived from easiness (meganz/sdk src/hashcash.cpp).
+    /// </summary>
+    internal static string SolveHashcash(string challenge)
+    {
+      string[] parts = challenge.Trim().Split(':');
+      if (parts.Length < 4 || parts[0] != "1")
+        throw new Exception("Unsupported MEGA hashcash challenge: " + challenge);
+
+      int easiness = int.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture);
+      string token = parts[3];
+      byte[] tokenBytes = Base64UrlDecode(token);
+      if (tokenBytes.Length != HashcashTokenLength)
+        throw new Exception("Unexpected MEGA hashcash token length: " + tokenBytes.Length);
+
+      uint threshold = (uint)((((easiness & 63) << 1) + 1) << ((easiness >> 6) * 7 + 3));
+
+      //The hashed message is nonce(4 bytes) + token repeated 262144 times. The repeated token (12 MiB)
+      //is shared read-only by all threads; each thread only has its own first 64-byte block.
+      byte[] area = new byte[HashcashRepeat * HashcashTokenLength];
+      for (int i = 0; i < HashcashRepeat; i++)
+        Buffer.BlockCopy(tokenBytes, 0, area, i * HashcashTokenLength, HashcashTokenLength);
+      const int firstBlockLength = 64;
+      const int areaInFirstBlock = firstBlockLength - HashcashPrefixLength;
+
+      byte[] nonce = null;
+      long next = -1;
+      int threadCount = Math.Max(1, Math.Min(System.Environment.ProcessorCount, 8));
+      var threads = new List<System.Threading.Thread>();
+      for (int t = 0; t < threadCount; t++)
+      {
+        var thread = new System.Threading.Thread(() =>
+        {
+          byte[] block = new byte[firstBlockLength];
+          Buffer.BlockCopy(area, 0, block, HashcashPrefixLength, areaInFirstBlock);
+          using (var sha = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256))
+          {
+            while (System.Threading.Volatile.Read(ref nonce) == null)
+            {
+              long value = System.Threading.Interlocked.Increment(ref next);
+              if (value > uint.MaxValue)
+                return;
+              block[0] = (byte)(value >> 24);
+              block[1] = (byte)(value >> 16);
+              block[2] = (byte)(value >> 8);
+              block[3] = (byte)value;
+              sha.AppendData(block);
+              sha.AppendData(area, areaInFirstBlock, area.Length - areaInFirstBlock);
+              byte[] hash = sha.GetHashAndReset();
+              uint first = ((uint)hash[0] << 24) | ((uint)hash[1] << 16) | ((uint)hash[2] << 8) | hash[3];
+              if (first <= threshold)
+              {
+                System.Threading.Interlocked.CompareExchange(ref nonce,
+                    new byte[] { block[0], block[1], block[2], block[3] }, null);
+                return;
+              }
+            }
+          }
+        });
+        thread.IsBackground = true;
+        thread.Start();
+        threads.Add(thread);
+      }
+      foreach (var thread in threads)
+        thread.Join();
+
+      if (nonce == null)
+        throw new Exception("Could not solve MEGA hashcash challenge");
+
+      return "1:" + token + ":" + Base64UrlEncode(nonce);
+    }
   }
 }

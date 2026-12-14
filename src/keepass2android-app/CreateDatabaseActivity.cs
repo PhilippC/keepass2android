@@ -342,8 +342,10 @@ namespace keepass2android
       };
       fileSelectHelper.OnOpen += (sender, info) =>
       {
-        _ioc = info;
-        (sender as CreateDatabaseActivity ?? this).UpdateIocView();
+        //the activity may have been re-created while the file name was prepared:
+        var activity = sender as CreateDatabaseActivity ?? this;
+        activity._ioc = info;
+        activity.UpdateIocView();
       };
 
       if (fileSelectHelper.HandleActivityResult(this, requestCode, resultCode, data))

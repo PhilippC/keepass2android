@@ -16,8 +16,8 @@
    along with Keepass2Android.  If not, see <http://www.gnu.org/licenses/>.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-      android:versionCode="257"
-      android:versionName="1.16-r2"
+      android:versionCode="258"
+      android:versionName="1.17-pre0"
       package="keepass2android.keepass2android_nonet"
       xmlns:tools="http://schemas.android.com/tools"
       android:installLocation="auto">
@@ -49,6 +49,11 @@
 
     <intent>
       <action android:name="com.dropbox.android.AUTHENTICATE_V2" />
+    </intent>
+
+    <!-- Plugins: see PluginHost.GetAllPlugins -->
+    <intent>
+      <action android:name="keepass2android.ACTION_TRIGGER_REQUEST_ACCESS" />
     </intent>
 
     <intent>

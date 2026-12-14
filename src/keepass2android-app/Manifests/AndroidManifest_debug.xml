@@ -55,6 +55,11 @@
       <action android:name="com.dropbox.android.AUTHENTICATE_V2" />
     </intent>
 
+    <!-- Plugins: see PluginHost.GetAllPlugins -->
+    <intent>
+      <action android:name="keepass2android.ACTION_TRIGGER_REQUEST_ACCESS" />
+    </intent>
+
     <intent>
       <action android:name="com.yubichallenge.NFCActivity.CHALLENGE" />
     </intent>

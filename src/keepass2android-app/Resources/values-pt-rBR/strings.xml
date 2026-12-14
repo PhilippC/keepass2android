@@ -105,6 +105,7 @@
   <string name="fingerprint_success">Digital reconhecida</string>
   <string name="fingerprint_os_error">Desbloqueio por Digital requer Android 6.0 ou posterior.</string>
   <string name="fingerprint_hardware_error">Nenhum leitor de digital detectado.</string>
+  <string name="fingerprint_weak_only">Nenhuma biometria que seja atualmente considerada forte (Classe 3) está disponível neste dispositivo. O desbloqueio biométrico requer uma biometria forte. Biometria fraca, como desbloqueio facial baseado em câmera, não pode ser usada.</string>
   <string name="fingerprint_no_enrolled">Você não tem digitais registradas neste dispositivo. Por favor vá para configurações do sistema primeiro.</string>
   <string name="disable_fingerprint_unlock">Desabilitar o Desbloqueio Biométrico </string>
   <string name="enable_fingerprint_unlock">Habilitar o Desbloqueio de Biométrico completo</string>
@@ -112,6 +113,7 @@
   <string name="password_based_quick_unlock_not_available">Desbloqueio rápido baseado em senha não disponível</string>
   <string name="password_based_quick_unlock_not_available_text">O desbloqueio rápido usando uma parte da sua senha está bloqueado porque o bloqueio da tela não está ativado no seu dispositivo. Esse comportamento é para protegê -lo caso alguém o veja entrando na sua chave de desbloqueio rápido.</string>
   <string name="fingerprint_unlock_failed">Desbloqueio por impressão digital falhou: Chave para desencriptação foi invalidada pelo sistema Android. Isto costuma acontecer se for adicionada uma nova impressão digital ao sistema ou se os parâmetros de segurança forem alterados. </string>
+  <string name="fingerprint_key_unavailable">O desbloqueio biométrico foi desativado: a chave armazenada não está mais disponível. Isso pode acontecer após uma alteração do dispositivo ou restauração de um backup, ou se uma impressão digital tiver sido adicionada ou as configurações de segurança forem alteradas. </string>
   <string name="fingerprint_disabled_wrong_masterkey">Desbloqueio da base de dados falhado: Chave composta inválida. O desbloqueio por impressão digital foi desativado porque aparentemente a chave mestra arquivada não é válida. </string>
   <string name="fingerprint_reenable">Por favor, reative o Desbloquear com Impressão Digital para a nova senha mestre.</string>
   <string name="fingerprint_reenable2">Por favor desbloqueie com sua senha e reative o desbloqueio por impressão digital nas configurações da base de dados.</string>
@@ -194,6 +196,8 @@
   <string name="maskpass_summary">Esconder senha por padrão</string>
   <string name="masktotp_title">Mascarar campo TOTP</string>
   <string name="masktotp_summary">Ocultar campo TOTP por padrão</string>
+  <string name="masknotes_title">Mascarar campo de notas</string>
+  <string name="masknotes_summary">Ocultar campo de notas por padrão</string>
   <string name="NoAutofillDisabling_title">Sem opção de desabilitar preenchimento automático</string>
   <string name="NoAutofillDisabling_summary">Se ativado, o app não irá mostrar a opção de desabilitar o preenchimento automático para entradas específicas.</string>
   <string name="menu_about">Sobre</string>
@@ -480,6 +484,17 @@
   <string name="AskOverwriteBinary_yes">Sobrescrever</string>
   <string name="AskOverwriteBinary_no">Renomear</string>
   <string name="AttachFailed">Falha ao adicionar arquivo anexo.</string>
+  <string name="shared_file_title">Arquivo compartilhado</string>
+  <string name="shared_file_message">O que você quer fazer com %1$s?</string>
+  <string name="shared_file_not_a_database">Este arquivo não se parece com um banco de dados KeePass.</string>
+  <string name="shared_file_open_as_database">Abrir como banco de dados</string>
+  <string name="shared_file_attach_to_entry">Anexar à entrada</string>
+  <string name="attach_file_info">Abra uma entrada existente ou adicione uma nova entrada para anexar \"%1$s\".</string>
+  <string name="attach_file_dialog_title">Anexar arquivo</string>
+  <string name="attach_file_button">Anexar</string>
+  <string name="attach_file_name_hint">Nome do anexo</string>
+  <string name="attach_file_name_exists">Já existe um anexo com este nome.</string>
+  <string name="attach_file_done">Anexado %1$s a %2$s.</string>
   <string name="RecycleBin">Lixeira</string>
   <string name="AskDeletePermanentlyEntry">Você deseja apagar esta entrada permanentemente? Pressione Não para enviar à Lixeira.</string>
   <string name="AskDeletePermanentlyGroup">Você deseja apagar este grupo permanentemente? Pressione Não para enviar à lixeira.</string>

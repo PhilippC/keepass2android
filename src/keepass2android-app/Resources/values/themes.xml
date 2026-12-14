@@ -1,6 +1,18 @@
 <resources>
     <style name="AppTheme.Primary.NoActionBar" parent="Theme.Material3.DayNight.NoActionBar">
       <item name="kp2aToolbarWithCloseButtonStyle">@style/Widget.Kp2a.Toolbar.WithCloseButton</item>
+    <item name="kp2aBackdropBase">#29B6F6</item>
+    <item name="kp2aBackdropLight">#40BEF7</item>
+    <item name="kp2aBackdropStripStart">#FF0289D2</item>
+    <item name="kp2aBackdropStripEnd">#FF039AE4</item>
+    <item name="kp2aBackdropShieldBorder">#990275BB</item>
+    <item name="kp2aBackdropShieldBlueStart">#FF0288D1</item>
+    <item name="kp2aBackdropShieldBlueEnd">#FF01579B</item>
+    <item name="kp2aBackdropShieldPetrolStart">#FF00646A</item>
+    <item name="kp2aBackdropShieldPetrolEnd">#FF00838F</item>
+    <item name="kp2aBackdropShieldGreenStart">#FF8BC34A</item>
+    <item name="kp2aBackdropShieldGreenEnd">#FF689F38</item>
+    <item name="kp2aBackdropShieldOn">#FFFFFFFF</item>
 
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
@@ -52,6 +64,18 @@
   
   <style name="AppTheme.Secondary.NoActionBar" parent="Theme.Material3.DayNight.NoActionBar">
     <item name="kp2aToolbarWithCloseButtonStyle">@style/Widget.Kp2a.Toolbar.WithCloseButton</item>
+    <item name="kp2aBackdropBase">#29B6F6</item>
+    <item name="kp2aBackdropLight">#40BEF7</item>
+    <item name="kp2aBackdropStripStart">#FF0289D2</item>
+    <item name="kp2aBackdropStripEnd">#FF039AE4</item>
+    <item name="kp2aBackdropShieldBorder">#990275BB</item>
+    <item name="kp2aBackdropShieldBlueStart">#FF0288D1</item>
+    <item name="kp2aBackdropShieldBlueEnd">#FF01579B</item>
+    <item name="kp2aBackdropShieldPetrolStart">#FF00646A</item>
+    <item name="kp2aBackdropShieldPetrolEnd">#FF00838F</item>
+    <item name="kp2aBackdropShieldGreenStart">#FF8BC34A</item>
+    <item name="kp2aBackdropShieldGreenEnd">#FF689F38</item>
+    <item name="kp2aBackdropShieldOn">#FFFFFFFF</item>
     <item name="colorSecondary">@color/md_theme_primary</item>
     <item name="colorOnSecondary">@color/md_theme_onPrimary</item>
     <item name="colorSecondaryContainer">@color/md_theme_primaryContainer</item>
@@ -101,6 +125,18 @@
   </style>
   <style name="AppTheme.Primary" parent="Theme.Material3.DayNight">
     <item name="kp2aToolbarWithCloseButtonStyle">@style/Widget.Kp2a.Toolbar.WithCloseButton</item>
+    <item name="kp2aBackdropBase">#29B6F6</item>
+    <item name="kp2aBackdropLight">#40BEF7</item>
+    <item name="kp2aBackdropStripStart">#FF0289D2</item>
+    <item name="kp2aBackdropStripEnd">#FF039AE4</item>
+    <item name="kp2aBackdropShieldBorder">#990275BB</item>
+    <item name="kp2aBackdropShieldBlueStart">#FF0288D1</item>
+    <item name="kp2aBackdropShieldBlueEnd">#FF01579B</item>
+    <item name="kp2aBackdropShieldPetrolStart">#FF00646A</item>
+    <item name="kp2aBackdropShieldPetrolEnd">#FF00838F</item>
+    <item name="kp2aBackdropShieldGreenStart">#FF8BC34A</item>
+    <item name="kp2aBackdropShieldGreenEnd">#FF689F38</item>
+    <item name="kp2aBackdropShieldOn">#FFFFFFFF</item>
     <item name="colorPrimary">@color/md_theme_primary</item>
     <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
     <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
@@ -150,6 +186,18 @@
   </style>
   <style name="AppTheme.Secondary" parent="Theme.Material3.DayNight">
     <item name="kp2aToolbarWithCloseButtonStyle">@style/Widget.Kp2a.Toolbar.WithCloseButton</item>
+    <item name="kp2aBackdropBase">#29B6F6</item>
+    <item name="kp2aBackdropLight">#40BEF7</item>
+    <item name="kp2aBackdropStripStart">#FF0289D2</item>
+    <item name="kp2aBackdropStripEnd">#FF039AE4</item>
+    <item name="kp2aBackdropShieldBorder">#990275BB</item>
+    <item name="kp2aBackdropShieldBlueStart">#FF0288D1</item>
+    <item name="kp2aBackdropShieldBlueEnd">#FF01579B</item>
+    <item name="kp2aBackdropShieldPetrolStart">#FF00646A</item>
+    <item name="kp2aBackdropShieldPetrolEnd">#FF00838F</item>
+    <item name="kp2aBackdropShieldGreenStart">#FF8BC34A</item>
+    <item name="kp2aBackdropShieldGreenEnd">#FF689F38</item>
+    <item name="kp2aBackdropShieldOn">#FFFFFFFF</item>
     <item name="colorSecondary">@color/md_theme_primary</item>
     <item name="colorOnSecondary">@color/md_theme_onPrimary</item>
     <item name="colorSecondaryContainer">@color/md_theme_primaryContainer</item>
@@ -200,6 +248,18 @@
   
   <style name="Kp2aTheme_Dialog" parent="Theme.Material3.DayNight.Dialog">
     <item name="kp2aToolbarWithCloseButtonStyle">@style/Widget.Kp2a.Toolbar.WithCloseButton</item>
+    <item name="kp2aBackdropBase">#29B6F6</item>
+    <item name="kp2aBackdropLight">#40BEF7</item>
+    <item name="kp2aBackdropStripStart">#FF0289D2</item>
+    <item name="kp2aBackdropStripEnd">#FF039AE4</item>
+    <item name="kp2aBackdropShieldBorder">#990275BB</item>
+    <item name="kp2aBackdropShieldBlueStart">#FF0288D1</item>
+    <item name="kp2aBackdropShieldBlueEnd">#FF01579B</item>
+    <item name="kp2aBackdropShieldPetrolStart">#FF00646A</item>
+    <item name="kp2aBackdropShieldPetrolEnd">#FF00838F</item>
+    <item name="kp2aBackdropShieldGreenStart">#FF8BC34A</item>
+    <item name="kp2aBackdropShieldGreenEnd">#FF689F38</item>
+    <item name="kp2aBackdropShieldOn">#FFFFFFFF</item>
     <item name="colorSecondary">@color/md_theme_primary</item>
     <item name="colorOnSecondary">@color/md_theme_onPrimary</item>
     <item name="colorSecondaryContainer">@color/md_theme_primaryContainer</item>
@@ -260,12 +320,48 @@
 
 </style>
 
+  <!-- Applied on top of dynamic colors to "blue" activities (those not showing protected data), so they stay distinguishable from the primary-colored ones. -->
+  <style name="ThemeOverlay.Kp2a.Unprotected" parent="">
+    <item name="colorPrimary">?attr/colorTertiary</item>
+    <item name="colorOnPrimary">?attr/colorOnTertiary</item>
+    <item name="colorPrimaryContainer">?attr/colorTertiaryContainer</item>
+    <item name="colorOnPrimaryContainer">?attr/colorOnTertiaryContainer</item>
+  </style>
+
+
+  <!-- Maps the toolbar backdrop drawable colors to the dynamic color scheme; applied after DynamicColors and ThemeOverlay.Kp2a.Unprotected. -->
+  <style name="ThemeOverlay.Kp2a.DynamicBackdrop" parent="">
+    <item name="kp2aBackdropBase">?attr/colorPrimary</item>
+    <item name="kp2aBackdropLight">#1FFFFFFF</item>
+    <item name="kp2aBackdropStripStart">#40000000</item>
+    <item name="kp2aBackdropStripEnd">#14000000</item>
+    <item name="kp2aBackdropShieldBorder">?attr/colorSecondary</item>
+    <item name="kp2aBackdropShieldBlueStart">?attr/colorTertiary</item>
+    <item name="kp2aBackdropShieldBlueEnd">?attr/colorSecondary</item>
+    <item name="kp2aBackdropShieldPetrolStart">?attr/colorSecondaryContainer</item>
+    <item name="kp2aBackdropShieldPetrolEnd">?attr/colorSecondary</item>
+    <item name="kp2aBackdropShieldGreenStart">?attr/colorPrimaryContainer</item>
+    <item name="kp2aBackdropShieldGreenEnd">?attr/colorPrimary</item>
+    <item name="kp2aBackdropShieldOn">?attr/colorOnPrimaryContainer</item>
+  </style>
 
   <style name="Widget.Kp2a.Toolbar" parent="Widget.Material3.Toolbar.OnSurface" />
 
   <style name="Widget.Kp2a.Toolbar.WithCloseButton">
     
   </style>
+  <attr name="kp2aBackdropBase" format="color"/>
+  <attr name="kp2aBackdropLight" format="color"/>
+  <attr name="kp2aBackdropStripStart" format="color"/>
+  <attr name="kp2aBackdropStripEnd" format="color"/>
+  <attr name="kp2aBackdropShieldBorder" format="color"/>
+  <attr name="kp2aBackdropShieldBlueStart" format="color"/>
+  <attr name="kp2aBackdropShieldBlueEnd" format="color"/>
+  <attr name="kp2aBackdropShieldPetrolStart" format="color"/>
+  <attr name="kp2aBackdropShieldPetrolEnd" format="color"/>
+  <attr name="kp2aBackdropShieldGreenStart" format="color"/>
+  <attr name="kp2aBackdropShieldGreenEnd" format="color"/>
+  <attr name="kp2aBackdropShieldOn" format="color"/>
   <attr name="kp2aToolbarStyle" format="reference"/>
   <attr name="kp2aToolbarWithCloseButtonStyle" format="reference"/>
   <attr name="textInputSignInStyle" format="reference"/>

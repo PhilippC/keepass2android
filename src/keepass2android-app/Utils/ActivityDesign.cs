@@ -16,10 +16,12 @@
 using System;
 using System.Linq;
 using Android.App;
+using Android.Content;
 using Android.Content.Res;
 using Android.OS;
 using Android.Preferences;
 using AndroidX.AppCompat.App;
+using Google.Android.Material.Color;
 using keepass2android;
 
 namespace keepass2android
@@ -35,6 +37,8 @@ namespace keepass2android
     private readonly string _attributeTheme;
 
     private bool _secureWindow;
+
+    private bool _dynamicColors;
 
     public ActivityDesign(Activity activity)
     {
@@ -60,11 +64,41 @@ namespace keepass2android
           _activity.GetString(Resource.String.ViewDatabaseSecure_key), true));
     }
 
+    private bool DynamicColorsPref()
+    {
+      return DynamicColors.IsDynamicColorAvailable
+             && PreferenceManager.GetDefaultSharedPreferences(_activity).GetBoolean(
+                 _activity.GetString(Resource.String.use_dynamic_colors_key), false);
+    }
+
+    public static int GetThemeColor(Context context, int attr)
+    {
+      var value = new Android.Util.TypedValue();
+      context.Theme.ResolveAttribute(attr, value, true);
+      return value.Data;
+    }
+
     public void ApplyTheme()
     {
       _currentThemeId = NightModePreference;
       AppCompatDelegate.DefaultNightMode = _currentThemeId.Value;
       _secureWindow = SecureWindowPref();
+      _dynamicColors = DynamicColorsPref();
+      if (_dynamicColors)
+      {
+        DynamicColors.ApplyToActivityIfAvailable(_activity);
+        _activity.Theme.ApplyStyle(Resource.Style.ThemeOverlay_Kp2a_DynamicBackdrop, true);
+        if (_attributeTheme != null && _attributeTheme.Contains("Blue"))
+        {
+          _activity.Theme.ApplyStyle(Resource.Style.ThemeOverlay_Kp2a_Unprotected, true);
+        }
+        else if (Build.VERSION.SdkInt < (BuildVersionCodes)35 && _attributeTheme != null
+                 && (_attributeTheme.EndsWith("Kp2aTheme_ActionBar") || _attributeTheme.EndsWith("Kp2aTheme_NoActionBar")))
+        {
+          //these themes use a fixed green status bar; from API 35 on the status bar is transparent anyway
+          _activity.Window.SetStatusBarColor(new Android.Graphics.Color(GetThemeColor(_activity, Resource.Attribute.colorPrimaryContainer)));
+        }
+      }
 
       _currentIconSet = PreferenceManager.GetDefaultSharedPreferences(_activity)
           .GetString("IconSetKey", _activity.PackageName);
@@ -75,7 +109,7 @@ namespace keepass2android
     {
 
       int newTheme = NightModePreference;
-      if (newTheme != _currentThemeId)
+      if (newTheme != _currentThemeId || DynamicColorsPref() != _dynamicColors)
       {
         Kp2aLog.Log("recreating due to theme change.");
         _activity.Recreate();

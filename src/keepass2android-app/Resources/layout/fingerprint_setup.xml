@@ -116,7 +116,7 @@
             android:layout_toEndOf="@+id/fingerprint_icon"
             android:gravity="center_vertical"
             android:text=""
-            android:textColor="@color/md_theme_primary" />
+            android:textColor="?attr/colorPrimary" />
         <Button
             android:id="@+id/cancel_button"
             android:text="@string/cancel"

@@ -327,7 +327,9 @@ namespace keepass2android
       {
         Kp2aLog.Log("Error initializing Fingerprint Unlock: " + e);
         btn.SetImageResource(Resource.Drawable.ic_fingerprint_error);
-        btn.Tag = "Error initializing Fingerprint Unlock: " + e;
+        btn.Tag = new BiometricModule(this).HasOnlyWeakBiometric
+            ? GetString(Resource.String.FingerprintInitFailed) + " " + GetString(Resource.String.fingerprint_weak_only)
+            : "Error initializing Fingerprint Unlock: " + e;
 
         _biometryIdentifier = null;
       }
@@ -340,8 +342,23 @@ namespace keepass2android
       var btn = FindViewById<ImageButton>(Resource.Id.fingerprintbtn);
       //key invalidated permanently
       btn.SetImageResource(Resource.Drawable.ic_fingerprint_error);
-      btn.Tag = GetString(Resource.String.fingerprint_unlock_failed) + " " + GetString(Resource.String.fingerprint_reenable2);
+      btn.Tag = GetString(Resource.String.fingerprint_key_unavailable) + " " + new BiometricModule(this).GetReenableHint();
       _biometryIdentifier = null;
+
+      ClearFingerprintUnlockData();
+
+      //tell the user why biometric unlock is not available (once: the stored data was just cleared)
+      App.Kp2a.ShowMessage(this, (string)btn.Tag, MessageSeverity.Error);
+    }
+
+    private void ClearFingerprintUnlockData()
+    {
+      //the key is gone or invalid: stale preferences (e.g. restored from a backup) must not be kept
+      var db = App.Kp2a.GetDbForQuickUnlock();
+      ISharedPreferencesEditor edit = PreferenceManager.GetDefaultSharedPreferences(this).Edit();
+      edit.PutString(db.CurrentFingerprintPrefKey, "");
+      edit.PutString(db.CurrentFingerprintModePrefKey, FingerprintUnlockMode.Disabled.ToString());
+      edit.Commit();
     }
 
     private void OnUnlock(EditText pwd)
