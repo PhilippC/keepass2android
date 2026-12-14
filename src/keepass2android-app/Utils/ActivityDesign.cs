@@ -87,6 +87,7 @@ namespace keepass2android
       if (_dynamicColors)
       {
         DynamicColors.ApplyToActivityIfAvailable(_activity);
+        _activity.Theme.ApplyStyle(Resource.Style.ThemeOverlay_Kp2a_DynamicBackdrop, true);
         if (_attributeTheme != null && _attributeTheme.Contains("Blue"))
         {
           _activity.Theme.ApplyStyle(Resource.Style.ThemeOverlay_Kp2a_Unprotected, true);
