@@ -105,10 +105,14 @@ public class OperationRunner
 
             if (_currentlyRunningTask.Value.RunBlocking)
             {
+              var blockingOperation = _currentlyRunningTask.Value.Operation;
               app.UiThreadHandler.Post(
                           () =>
                           {
-                            TrySetupProgressDialog();
+                            //the operation may already be finished (e.g. a very quick one). Then its
+                            //dismiss has been posted before, so a dialog created now would never be closed.
+                            if (IsRunningBlocking(blockingOperation))
+                              TrySetupProgressDialog();
                           });
             }
             else
@@ -137,7 +141,15 @@ public class OperationRunner
             _currentlyRunningTask.Value.Operation.operationFinishedHandler = new ActionOnOperationFinished(app, (
                         (success, message, context) =>
                         {
-                          if (_currentlyRunningTask?.RunBlocking == true)
+                          bool wasBlocking;
+                          //mark the task as finished before posting the dismiss: a progress dialog setup
+                          //which runs later on the UI thread sees this and does not create a new dialog.
+                          lock (_taskQueueLock)
+                          {
+                            wasBlocking = _currentlyRunningTask?.RunBlocking == true;
+                            _currentlyRunningTask = null;
+                          }
+                          if (wasBlocking)
                           {
                             _app.UiThreadHandler.Post(() =>
                                     {
@@ -145,7 +157,6 @@ public class OperationRunner
                                     }
                                         );
                           }
-                          _currentlyRunningTask = null;
 
                         }), originalFinishedHandler);
             _currentlyRunningTask.Value.Operation.Run();
@@ -188,6 +199,14 @@ public class OperationRunner
     else
     {
       _statusLogger.SetNewProgressUi(progressUi);
+    }
+  }
+
+  private bool IsRunningBlocking(OperationWithFinishHandler operation)
+  {
+    lock (_taskQueueLock)
+    {
+      return _currentlyRunningTask is { RunBlocking: true } task && ReferenceEquals(task.Operation, operation);
     }
   }
 
@@ -244,9 +263,11 @@ public class OperationRunner
 
       if (_currentlyRunningTask?.RunBlocking == true && (context is Activity { IsFinishing: false, IsDestroyed: false }))
       {
+        var blockingOperation = _currentlyRunningTask.Value.Operation;
         app.UiThreadHandler.Post(() =>
         {
-          TrySetupProgressDialog();
+          if (IsRunningBlocking(blockingOperation))
+            TrySetupProgressDialog();
         });
       }
       else
