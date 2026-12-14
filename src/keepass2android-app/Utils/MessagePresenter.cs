@@ -155,20 +155,22 @@ namespace keepass2android.Utils
       snackbar.SetTextMaxLines(10);
       if ((int)Build.VERSION.SdkInt >= 23)
       {
+        //resolve from the anchor view's context (the activity), so the dynamic color overlay applies
+        var context = AnchorView.Context;
         if (message.Severity == MessageSeverity.Error)
         {
-          snackbar.SetBackgroundTint(App.Context.GetColor(Resource.Color.md_theme_errorContainer));
-          snackbar.SetTextColor(App.Context.GetColor(Resource.Color.md_theme_onErrorContainer));
+          snackbar.SetBackgroundTint(ActivityDesign.GetThemeColor(context, Resource.Attribute.colorErrorContainer));
+          snackbar.SetTextColor(ActivityDesign.GetThemeColor(context, Resource.Attribute.colorOnErrorContainer));
         }
         else if (message.Severity == MessageSeverity.Warning)
         {
-          snackbar.SetBackgroundTint(App.Context.GetColor(Resource.Color.md_theme_inverseSurface));
-          snackbar.SetTextColor(App.Context.GetColor(Resource.Color.md_theme_inverseOnSurface));
+          snackbar.SetBackgroundTint(ActivityDesign.GetThemeColor(context, Resource.Attribute.colorSurfaceInverse));
+          snackbar.SetTextColor(ActivityDesign.GetThemeColor(context, Resource.Attribute.colorOnSurfaceInverse));
         }
         else
         {
-          snackbar.SetBackgroundTint(App.Context.GetColor(Resource.Color.md_theme_secondaryContainer));
-          snackbar.SetTextColor(App.Context.GetColor(Resource.Color.md_theme_onSecondaryContainer));
+          snackbar.SetBackgroundTint(ActivityDesign.GetThemeColor(context, Resource.Attribute.colorSecondaryContainer));
+          snackbar.SetTextColor(ActivityDesign.GetThemeColor(context, Resource.Attribute.colorOnSecondaryContainer));
         }
       }
 

@@ -293,7 +293,7 @@ namespace keepass2android
 
       _fpTextView.RemoveCallbacks(ResetErrorTextRunnable);
       _fpIcon.SetImageResource(Resource.Drawable.ic_fingerprint_success);
-      _fpTextView.SetTextColor(_fpTextView.Resources.GetColor(Resource.Color.md_theme_secondary, null));
+      _fpTextView.SetTextColor(new Android.Graphics.Color(ActivityDesign.GetThemeColor(this, Resource.Attribute.colorSecondary)));
       _fpTextView.Text = _fpTextView.Resources.GetString(Resource.String.fingerprint_success);
       _fpIcon.PostDelayed(() =>
       {
@@ -316,7 +316,7 @@ namespace keepass2android
       _fpIcon.SetImageResource(Resource.Drawable.ic_fingerprint_error);
       _fpTextView.Text = error;
       _fpTextView.SetTextColor(
-          _fpTextView.Resources.GetColor(Resource.Color.md_theme_error, null));
+          new Android.Graphics.Color(ActivityDesign.GetThemeColor(this, Resource.Attribute.colorError)));
       _fpTextView.RemoveCallbacks(ResetErrorTextRunnable);
       _fpTextView.PostDelayed(ResetErrorTextRunnable, ERROR_TIMEOUT_MILLIS);
     }
@@ -329,7 +329,7 @@ namespace keepass2android
     void ResetErrorTextRunnable()
     {
       _fpTextView.SetTextColor(
-          _fpTextView.Resources.GetColor(Resource.Color.md_theme_secondary, null));
+          new Android.Graphics.Color(ActivityDesign.GetThemeColor(this, Resource.Attribute.colorSecondary)));
       _fpTextView.Text = "";
       _fpIcon.SetImageResource(Resource.Drawable.baseline_fingerprint_24);
     }

@@ -260,6 +260,14 @@
 
 </style>
 
+  <!-- Applied on top of dynamic colors to "blue" activities (those not showing protected data), so they stay distinguishable from the primary-colored ones. -->
+  <style name="ThemeOverlay.Kp2a.Unprotected" parent="">
+    <item name="colorPrimary">?attr/colorTertiary</item>
+    <item name="colorOnPrimary">?attr/colorOnTertiary</item>
+    <item name="colorPrimaryContainer">?attr/colorTertiaryContainer</item>
+    <item name="colorOnPrimaryContainer">?attr/colorOnTertiaryContainer</item>
+  </style>
+
 
   <style name="Widget.Kp2a.Toolbar" parent="Widget.Material3.Toolbar.OnSurface" />
 

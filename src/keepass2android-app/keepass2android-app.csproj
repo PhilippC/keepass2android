@@ -285,8 +285,6 @@
     <None Remove="Resources\drawable-mdpi\rightarrow.png" />
     <None Remove="Resources\drawable-mdpi\splashlogo.png" />
     <None Remove="Resources\drawable-mdpi\splashlogo_offline.png" />
-    <None Remove="Resources\drawable-mdpi\toolbar_bg.png" />
-    <None Remove="Resources\drawable-mdpi\toolbar_bg_quickunlock.png" />
     <None Remove="Resources\drawable-mdpi\vdots.png" />
     <None Remove="Resources\drawable-mdpi\vdots_bright.png" />
     <None Remove="Resources\drawable-xhdpi-v4\ic_launcher.png" />
@@ -533,8 +531,6 @@
     <None Remove="Resources\drawable-xhdpi\rightarrow.png" />
     <None Remove="Resources\drawable-xhdpi\splashlogo.png" />
     <None Remove="Resources\drawable-xhdpi\splashlogo_offline.png" />
-    <None Remove="Resources\drawable-xhdpi\toolbar_bg.png" />
-    <None Remove="Resources\drawable-xhdpi\toolbar_bg_quickunlock.png" />
     <None Remove="Resources\drawable-xhdpi\vdots.png" />
     <None Remove="Resources\drawable-xhdpi\vdots_bright.png" />
     <None Remove="Resources\drawable\baseline_schedule_24.xml" />
