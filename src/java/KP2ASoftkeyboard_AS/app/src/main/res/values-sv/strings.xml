@@ -25,7 +25,7 @@
     <!-- Title for Latin keyboard input options dialog -->
     <string name="english_ime_input_options">Inmatningsalternativ</string>
     <!-- Option to provide vibrate/haptic feedback on keypress -->
-    <string name="vibrate_on_keypress">Vibrera vid tangenttryck</string>
+    <string name="vibrate_on_keypress">Vibrera vid knapptyck</string>
     <!-- Option to play back sound on keypress in soft keyboard -->
     <string name="sound_on_keypress">Knappljud</string>
     <!-- Option to pop up the character with a larger font above soft keyboard -->
@@ -112,7 +112,7 @@
     <!-- Tip to long press on typed word to add to dictionary -->
     <string name="tip_add_to_dictionary">Tryck och håll ned ordet längst till vänster om du vill lägga till det i ordlistan</string>
     <!-- Instruction to touch the bubble to continue -->
-    <string name="touch_to_continue">Tryck på tipset för att fortsätta »</string>
+    <string name="touch_to_continue">Tryck på det här tipset för att fortsätta »</string>
     <!-- Instruction to touch the bubble to start typing -->
     <string name="touch_to_finish">Tryck här om du vill stänga tipset och börja skriva!</string>
     <!-- Tutorial tip 1 - The keyboard opens any time you touch a text field -->
@@ -166,7 +166,7 @@
     <string name="voice_working">Fungerar</string>
     <!-- Short message shown before the user should speak. -->
     <!-- Short message shown when a generic error occurs. -->
-    <string name="voice_error">Fel. Försök igen.</string>
+    <string name="voice_error">Fel. Vänligen försök igen.</string>
     <!-- Short message shown for a network error. -->
     <string name="voice_network_error">Det gick inte att ansluta</string>
     <!-- Short message shown for a network error where the utterance was really long,
@@ -186,7 +186,7 @@
     <!-- Short hint shown in candidate view to explain voice input. -->
     <string name="voice_swipe_hint"><b>\"Tips!\"</b>\" Dra över tangentbordet om du vill tala\"</string>
     <!-- Short hint shown in candidate view to explain that user can speak punctuation. -->
-    <string name="voice_punctuation_hint"><b>\"Tips!\"</b>\" Nästa gång testar du att säga skiljetecknen, som \"punkt\", \"komma\" eller \"frågetecken\".\"</string>
+    <string name="voice_punctuation_hint"><b>Tips:</b> Nästa gång, prova att säga skiljetecknen såsom \"punkt\", \"komma\" eller \"frågetecken\".</string>
     <!-- Label on button to stop recognition. Must be short to fit on button. -->
     <string name="cancel">Avbryt</string>
     <!-- Label on button when an error occurs -->
@@ -214,13 +214,13 @@
     <string name="auto_submit_summary">Tryck automatiskt på retur vid sökning eller när du fortsätter till nästa fält.</string>
     <!-- IME Tutorial screen (ROMAN) -->
     <!-- appears above image showing the user to click on a TextView to show the IME -->
-    <string name="open_the_keyboard"><font size="17"><b>\"Öppna tangentbordet\"\n</b></font><font size="3">\n</font>\"Tryck på ett textfält.\"</string>
+    <string name="open_the_keyboard"><font size="17"><b>Öppna tangentbordet\n</b></font><font size="3">\n</font>Tryck på ett textfält.</string>
     <!-- appears above the image showing the back button used to close the keyboard -->
-    <string name="close_the_keyboard"><font size="17"><b>\"Stäng tangentbordet\"\n</b></font><font size="3">\n</font>\"Tryck på Tillbaka.\"</string>
+    <string name="close_the_keyboard"><font size="17"><b>Stäng tangentbordet\n</b></font><font size="3">\n</font>Tryck på tillbakatangenten.</string>
     <!-- appears above image showing how to use touch and hold -->
-    <string name="touch_and_hold"><font size="17"><b>\"Tryck länge på en tangent om du vill se alternativ\"\n</b></font><font size="3">\n</font>\"Använda skiljetecken och accenter.\"</string>
+    <string name="touch_and_hold"><font size="17"><b>Tryck \u0026 håll ned en tangent för att se alternativ\n</b></font><font size="3">\n</font>Få tillgång till skiljetecken och accenter.</string>
     <!-- appears above image showing how to access keyboard settings -->
-    <string name="keyboard_settings"><font size="17"><b>\"Tangentbordsinställningar\"\n</b></font><font size="3">\n</font>\"Tryck länge på tangenten\"<b>\"?123\"</b>\".\"</string>
+    <string name="keyboard_settings"><font size="17"><b>Tangentbordsinställningar\n</b></font><font size="3">\n</font>Tryck \u0026 och håll ned på <b>\?123\</b>tangenten.</string>
     <!-- popular web domains for the locale - most popular, displayed on the keyboard -->
     <string name="popular_domain_0">".com"</string>
     <!-- popular web domains for the locale - item 1, displayed in the popup -->
@@ -246,7 +246,7 @@
     <!-- Description for enabling to send user statistics to Google -->
     <string name="prefs_description_log">Du kan hjälpa till att förbättra inmatningsmetoden genom att automatiskt skicka användningsstatistik och felrapporter till Google.</string>
     <!-- Preferences item for enabling to correct suggestions by touching words you have typed -->
-    <string name="prefs_enable_recorrection">Tryck om du vill korrigera ord</string>
+    <string name="prefs_enable_recorrection">Tryck för att korrigera ord</string>
     <!-- The summary for the preferences item for enabling to correct suggestions by touching words you have typed -->
     <string name="prefs_enable_recorrection_summary">Tryck på skrivna ord om du vill korrigera dem</string>
     <!-- Description for keyboard theme switcher -->

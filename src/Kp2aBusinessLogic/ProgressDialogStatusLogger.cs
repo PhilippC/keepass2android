@@ -37,6 +37,17 @@ namespace keepass2android
     void UpdateSubMessage(String submessage);
   }
 
+  /// <summary>
+  /// Optional extension of IProgressUi for UIs which adapt their appearance to how long the
+  /// operation has been running (e.g. to show nothing for short operations).
+  /// Called before Show(), also when the operation is handed over to a new UI (e.g. after switching
+  /// activities), so the new UI can continue where the previous one was.
+  /// </summary>
+  public interface IProgressUiWithStartTime
+  {
+    void SetOperationStartTime(DateTime startTimeUtc);
+  }
+
   public interface IProgressUiProvider
   {
     IProgressUi? ProgressUi { get; }

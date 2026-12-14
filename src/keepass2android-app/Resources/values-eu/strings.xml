@@ -251,6 +251,8 @@
   <string name="field_value">Eremuaren balioa</string>
   <string name="protection">Babestutako eremua</string>
   <string name="add_binary">Gehitu erantsitako fitzategia</string>
+  <string name="capture_size_small">Txikia</string>
+  <string name="capture_size_medium">Ertaina</string>
   <string name="add_extra_string">Gehitu kate gehigarria</string>
   <string name="delete_extra_string">Ezabatu kate gehigarria</string>
   <string name="database_loaded_quickunlock_enabled">%1$s: Blokeatuta. QuickUnlock gaituta.</string>
@@ -309,6 +311,7 @@
   <string name="CannotMoveGroupHere">Ezin da taldea talde honetara ekarri.</string>
   <string name="ok_donate">Kontatu gehiago!</string>
   <string name="no_thanks">Ez, ez dut hain gustuko</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Idatzi WebDav saioaren datuak:</string>
   <string name="enter_owncloud_login_title">Idatzi OwnCloud saioaren datuak:</string>
   <string name="hint_sftp_host">ostalaria (adib. 192.168.0.1)</string>
@@ -452,4 +455,9 @@
     <item>Do not accept invalid certificates</item>
   </string-array>
   <string name="english_ime_settings">Android teklatuaren ezarpenak</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_app_unverified_continue">Jarraitu</string>
 </resources>

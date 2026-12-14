@@ -146,33 +146,33 @@ namespace keepass2android.Io
       {
         //AWS/Wasabi/B2: virtual-hosted style -> https://<bucket>.<regional-host>/<key>
         case S3Provider.Aws:
-        {
-          string host = region.Length == 0 ? "s3.amazonaws.com" : "s3." + region + ".amazonaws.com";
-          return "https://" + bucketOrPlaceholder + "." + host + "/" + objectKey;
-        }
+          {
+            string host = region.Length == 0 ? "s3.amazonaws.com" : "s3." + region + ".amazonaws.com";
+            return "https://" + bucketOrPlaceholder + "." + host + "/" + objectKey;
+          }
         case S3Provider.Wasabi:
-        {
-          string r = region.Length == 0 ? "<region>" : region;
-          return "https://" + bucketOrPlaceholder + ".s3." + r + ".wasabisys.com/" + objectKey;
-        }
+          {
+            string r = region.Length == 0 ? "<region>" : region;
+            return "https://" + bucketOrPlaceholder + ".s3." + r + ".wasabisys.com/" + objectKey;
+          }
         case S3Provider.BackblazeB2:
-        {
-          string r = region.Length == 0 ? "<region>" : region;
-          return "https://" + bucketOrPlaceholder + ".s3." + r + ".backblazeb2.com/" + objectKey;
-        }
+          {
+            string r = region.Length == 0 ? "<region>" : region;
+            return "https://" + bucketOrPlaceholder + ".s3." + r + ".backblazeb2.com/" + objectKey;
+          }
         //R2: path style under the account host -> https://<account>.r2.cloudflarestorage.com/<bucket>/<key>
         case S3Provider.CloudflareR2:
-        {
-          string acct = endpointOrAccount.Length == 0 ? "<account-id>" : endpointOrAccount;
-          return "https://" + acct + ".r2.cloudflarestorage.com/" + bucketOrPlaceholder + "/" + objectKey;
-        }
+          {
+            string acct = endpointOrAccount.Length == 0 ? "<account-id>" : endpointOrAccount;
+            return "https://" + acct + ".r2.cloudflarestorage.com/" + bucketOrPlaceholder + "/" + objectKey;
+          }
         //Custom/MinIO: path style under the user's endpoint -> <endpoint>/<bucket>/<key> (ForcePathStyle)
         case S3Provider.Custom:
-        {
-          string ep = endpointOrAccount.TrimEnd('/');
-          if (ep.Length == 0) ep = "<endpoint>";
-          return ep + "/" + bucketOrPlaceholder + "/" + objectKey;
-        }
+          {
+            string ep = endpointOrAccount.TrimEnd('/');
+            if (ep.Length == 0) ep = "<endpoint>";
+            return ep + "/" + bucketOrPlaceholder + "/" + objectKey;
+          }
         default:
           return "";
       }

@@ -42,6 +42,7 @@ using KeePassLib.Serialization;
 using Console = System.Console;
 using Object = Java.Lang.Object;
 using AndroidX.Core.Content;
+using Google.Android.Material.Dialog;
 using Uri = Android.Net.Uri;
 
 namespace keepass2android
@@ -231,6 +232,7 @@ namespace keepass2android
     {
       MenuInflater inflater = MenuInflater;
       inflater.Inflate(Resource.Menu.menu_selectdb, menu);
+      Util.PrepareDonateOptionMenu(menu, this);
       return base.OnCreateOptionsMenu(menu);
     }
 
@@ -249,7 +251,7 @@ namespace keepass2android
           App.Kp2a.Lock();
           return true;
         case Resource.Id.menu_donate:
-          return Util.GotoDonateUrl(this);
+          return Util.StartDonation(this);
         case Resource.Id.menu_app_settings:
           DatabaseSettingsActivity.Launch(this);
           return true;
@@ -262,6 +264,7 @@ namespace keepass2android
     protected override void OnCreate(Bundle savedInstanceState)
     {
       base.OnCreate(savedInstanceState);
+      PredictiveBack.Register(this, HandlePredictiveBackPressed);
       SetContentView(Resource.Layout.open_db_selection);
 
       var toolbar = FindViewById<AndroidX.AppCompat.Widget.Toolbar>(Resource.Id.mytoolbar);
@@ -333,8 +336,13 @@ namespace keepass2android
           }
           else
           {
-            GetIocFromViewIntent(Intent);
+            GetIocFromUri(Intent.Data);
           }
+        }
+        else if (Intent.Action == Intent.ActionSend && Intent.GetStringExtra(Intent.ExtraText) == null
+                 && Intent.GetParcelableExtra(Intent.ExtraStream) is Uri sharedFileUri)
+        {
+          ShowSharedFileDialog(sharedFileUri);
         }
         else if (Intent.Action == Intent.ActionSend)
         {
@@ -393,12 +401,78 @@ namespace keepass2android
       base.OnStop();
     }
 
-    private bool GetIocFromViewIntent(Intent intent)
+    /// <summary>
+    /// Asks the user whether a file shared to KP2A should be opened as database or attached to an entry
+    /// </summary>
+    private void ShowSharedFileDialog(Uri fileUri)
+    {
+      string fileName = EntryEditActivity.GetFileName(ContentResolver, fileUri) ?? fileUri.ToString();
+      bool canBeDatabase = HasKeePassSignature(fileUri);
+
+      string message = GetString(Resource.String.shared_file_message, fileName);
+      if (!canBeDatabase)
+        message += "\n\n" + GetString(Resource.String.shared_file_not_a_database);
+
+      //don't forward to other activities (OnResume) until the user has chosen
+      _waitingForSharedFileChoice = true;
+
+      MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
+      builder.SetTitle(GetString(Resource.String.shared_file_title));
+      builder.SetMessage(message);
+      builder.SetCancelable(false);
+      builder.SetPositiveButton(GetString(Resource.String.shared_file_open_as_database), (dlgSender, dlgEvt) =>
+      {
+        _waitingForSharedFileChoice = false;
+        GetIocFromUri(fileUri);
+      });
+      builder.SetNegativeButton(GetString(Resource.String.shared_file_attach_to_entry), (dlgSender, dlgEvt) =>
+      {
+        AppTask = new AttachFileToEntryTask { FileUri = fileUri.ToString(), FileName = fileName };
+        _waitingForSharedFileChoice = false;
+        //continue as for any other task (select/unlock database, then show groups)
+        OnResume();
+      });
+      builder.SetNeutralButton(GetString(Resource.String.cancel), (dlgSender, dlgEvt) => Finish());
+
+      var dialog = builder.Create();
+      dialog.Show();
+      dialog.GetButton((int)DialogButtonType.Positive).Enabled = canBeDatabase;
+    }
+
+    /// <summary>
+    /// Returns false only if the file can be read and does not start with the signature shared by KDB and KDBX files
+    /// </summary>
+    private bool HasKeePassSignature(Uri fileUri)
+    {
+      try
+      {
+        using (var stream = ContentResolver.OpenInputStream(fileUri))
+        {
+          byte[] signature = new byte[4];
+          int read = 0;
+          while (read < signature.Length)
+          {
+            int count = stream.Read(signature, read, signature.Length - read);
+            if (count <= 0)
+              return false;
+            read += count;
+          }
+          return signature[0] == 0x03 && signature[1] == 0xD9 && signature[2] == 0xA2 && signature[3] == 0x9A;
+        }
+      }
+      catch (Exception e)
+      {
+        Kp2aLog.Log(e.ToString());
+        return true;
+      }
+    }
+
+    private bool GetIocFromUri(Uri uri)
     {
       IOConnectionInfo ioc = new IOConnectionInfo();
 
-      //started from "view" intent (e.g. from file browser)
-      ioc.Path = intent.DataString;
+      //started from "view" intent (e.g. from file browser) or by sharing a file
+      ioc.Path = uri.ToString();
 
       if (ioc.Path.StartsWith("file://"))
       {
@@ -426,7 +500,7 @@ namespace keepass2android
           App.Kp2a.ShowMessage(this, Resource.String.error_can_not_handle_uri, MessageSeverity.Error);
           return false;
         }
-        IoUtil.TryTakePersistablePermissions(this.ContentResolver, intent.Data);
+        IoUtil.TryTakePersistablePermissions(this.ContentResolver, uri);
 
 
       }
@@ -450,11 +524,17 @@ namespace keepass2android
       return true;
     }
 
+    protected override void OnSaveInstanceState(Bundle outState)
+    {
+      base.OnSaveInstanceState(outState);
+      AppTask?.ToBundle(outState);
+    }
+
     protected override void OnResume()
     {
       _isForeground = true;
       base.OnResume();
-      if (!IsFinishing && !LaunchingOther)
+      if (!IsFinishing && !LaunchingOther && !_waitingForSharedFileChoice)
       {
         if (App.Kp2a.OpenDatabases.Any() == false)
         {
@@ -490,7 +570,7 @@ namespace keepass2android
         }
 
         //database(s) unlocked
-        if ((App.Kp2a.OpenDatabases.Count() == 1) || (AppTask is SearchUrlTask))
+        if (((App.Kp2a.OpenDatabases.Count() == 1) || (AppTask is SearchUrlTask)) && (AppTask?.ExplicitlySelectDatabase != true))
         {
           LaunchingOther = true;
           AppTask.LaunchFirstGroupActivity(this);
@@ -577,17 +657,33 @@ namespace keepass2android
 
     public override void OnBackPressed()
     {
+      HandleLegacyBackPressed();
+    }
+
+    private void HandleLegacyBackPressed()
+    {
       base.OnBackPressed();
+      ApplyBackNavigationExitState();
+    }
+
+    private void HandlePredictiveBackPressed()
+    {
+      ApplyBackNavigationExitState();
+      if (!IsFinishing)
+        Finish();
+    }
+
+    private void ApplyBackNavigationExitState()
+    {
       if (PreferenceManager.GetDefaultSharedPreferences(this)
           .GetBoolean(GetString(Resource.String.LockWhenNavigateBack_key), false))
       {
         App.Kp2a.Lock();
       }
+
       //by leaving the app with the back button, the user probably wants to cancel the task
       //The activity might be resumed (through Android's recent tasks list), then use a NullTask:
       AppTask = new NullTask();
-      if (!IsFinishing)
-        Finish();
     }
 
     public override void Finish()
@@ -730,6 +826,8 @@ namespace keepass2android
     }
 
     public bool LaunchingOther { get; set; }
+
+    private bool _waitingForSharedFileChoice;
 
 
     private class MyBroadcastReceiver : BroadcastReceiver

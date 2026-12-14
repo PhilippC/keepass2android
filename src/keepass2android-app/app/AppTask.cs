@@ -194,6 +194,14 @@ namespace keepass2android
       set;
     }
 
+    /// <summary>
+    /// If true, the SelectCurrentDbActivity doesn't forward to the already opened database
+    /// </summary>
+    public virtual bool ExplicitlySelectDatabase
+    {
+      get { return false; }
+    }
+
 
     /// <summary>
     /// Returns the parameters of the task for storage in a bundle or intent
@@ -411,6 +419,49 @@ namespace keepass2android
 
   }
 
+  public class UnlockThenCloseWithResultTask : AppTask
+  {
+    public UnlockThenCloseWithResultTask()
+    {
+    }
+    public UnlockThenCloseWithResultTask(bool explicitlySelectDatabase)
+    {
+      this.explicitlySelectDatabase = explicitlySelectDatabase;
+    }
+
+    public const String ResultCodeKey = "UnlockThenCloseWithResultTask_ResultCode";
+    public const String ExplicitlySelectDatabaseKey = "UnlockThenCloseWithResultTask_ExplicitlySelectDatabase";
+    public int ResultCode { get; set; }
+    public override void Setup(Bundle b)
+    {
+      base.Setup(b);
+      ResultCode = b.GetInt(ResultCodeKey, 0);
+      explicitlySelectDatabase = b.GetBoolean(ExplicitlySelectDatabaseKey, false);
+    }
+
+    private bool explicitlySelectDatabase;
+    public override bool ExplicitlySelectDatabase
+    {
+      get { return explicitlySelectDatabase; }
+    }
+
+    public override IEnumerable<IExtra> Extras
+    {
+      get
+      {
+        foreach (IExtra e in base.Extras)
+          yield return e;
+        yield return new IntExtra { Key = ResultCodeKey, Value = ResultCode };
+        yield return new BoolExtra { Key = ExplicitlySelectDatabaseKey, Value = ExplicitlySelectDatabase };
+      }
+    }
+    public override void LaunchFirstGroupActivity(Activity act)
+    {
+      SetActivityResult(act, (Result)ResultCode);
+      act.Finish();
+    }
+  }
+
   /// <summary>
   /// User is about to search an entry for a given URL
   /// </summary>
@@ -572,6 +623,97 @@ namespace keepass2android
 
   }
 
+
+  /// <summary>
+  /// User shared a file to KP2A and is about to select (or create) an entry to attach it to
+  /// </summary>
+  public class AttachFileToEntryTask : AppTask
+  {
+    public const String FileUriKey = "AttachFile_Uri";
+    public const String FileNameKey = "AttachFile_Name";
+
+    public string FileUri { get; set; }
+
+    public string FileName { get; set; }
+
+    public override void Setup(Bundle b)
+    {
+      base.Setup(b);
+      FileUri = b.GetString(FileUriKey);
+      FileName = b.GetString(FileNameKey);
+    }
+
+    public override IEnumerable<IExtra> Extras
+    {
+      get
+      {
+        foreach (IExtra e in base.Extras)
+          yield return e;
+        yield return new StringExtra { Key = FileUriKey, Value = FileUri };
+        yield return new StringExtra { Key = FileNameKey, Value = FileName };
+      }
+    }
+
+    public override void SetupGroupBaseActivityButtons(GroupBaseActivity groupBaseActivity)
+    {
+      groupBaseActivity.SetupNormalButtons();
+      groupBaseActivity.ShowAttachFileInfo(FileName);
+    }
+
+    public override void AfterAddNewEntry(EntryEditActivity entryEditActivity, PwEntry newEntry)
+    {
+      EntryActivity.Launch(entryEditActivity, newEntry, -1, this, ActivityFlags.ForwardResult);
+      //no need to call Finish here, that's done in EntryEditActivity ("closeOrShowError")
+    }
+
+    public override void CompleteOnCreateEntryActivity(EntryActivity activity, Thread notifyPluginsOnOpenThread)
+    {
+      if (!App.Kp2a.CurrentDb.CanWrite)
+      {
+        App.Kp2a.ShowMessage(activity, activity.GetString(Resource.String.FileReadOnlyMessagePre), MessageSeverity.Error);
+        return;
+      }
+
+      float density = activity.Resources.DisplayMetrics.Density;
+      int padding = (int)(24 * density);
+      var nameEdit = new EditText(activity) { Text = FileName, Hint = activity.GetString(Resource.String.attach_file_name_hint) };
+      nameEdit.SetSingleLine(true);
+      nameEdit.SetSelection(nameEdit.Text.Length);
+      var container = new FrameLayout(activity);
+      container.SetPadding(padding, padding / 2, padding, 0);
+      container.AddView(nameEdit);
+
+      MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+      builder.SetTitle(activity.GetString(Resource.String.attach_file_dialog_title));
+      builder.SetView(container);
+      builder.SetCancelable(false);
+      builder.SetPositiveButton(activity.GetString(Resource.String.attach_file_button), (dlgSender, dlgEvt) => { });
+      //Cancel closes the entry, the task stays active in the group list
+      builder.SetNegativeButton(activity.GetString(Resource.String.cancel), (dlgSender, dlgEvt) => activity.Finish());
+
+      var dialog = builder.Create();
+      dialog.Show();
+
+      //set the handler after Show so that the dialog is not dismissed when the name is invalid
+      dialog.GetButton((int)DialogButtonType.Positive).Click += (sender, args) =>
+      {
+        string name = nameEdit.Text.Trim();
+        if (name.Length == 0 || activity.Entry.Binaries.Get(name) != null)
+        {
+          nameEdit.Error = activity.GetString(name.Length == 0 ? Resource.String.attach_file_name_hint : Resource.String.attach_file_name_exists);
+          return;
+        }
+        activity.AddBinaryToEntry(name, Android.Net.Uri.Parse(FileUri), thenActiveActivity =>
+        {
+          dialog.Dismiss();
+          App.Kp2a.ShowMessage(thenActiveActivity,
+            thenActiveActivity.GetString(Resource.String.attach_file_done, name, thenActiveActivity.Entry.Strings.ReadSafe(PwDefs.TitleField)),
+            MessageSeverity.Info);
+          thenActiveActivity.CloseAfterTaskComplete();
+        });
+      };
+    }
+  }
 
   public enum ActivationCondition
   {
@@ -770,6 +912,10 @@ namespace keepass2android
     /// </summary>
     public const String ProtectedFieldsListKey = Keepass2android.Pluginsdk.Strings.ExtraProtectedFieldsList;
 
+    /// <summary>
+    /// extra key for CustomData as JSON string (key-value pairs). optional.
+    /// </summary>
+    public const String CustomDataKey = "CreateEntry_CustomData";
 
     /// <summary>
     /// Extra key to specify whether user notifications (e.g. for copy password or keyboard) should be displayed when the entry 
@@ -777,12 +923,21 @@ namespace keepass2android
     /// </summary>
     public const String ShowUserNotificationsKey = "ShowUserNotifications";
 
+    /// <summary>
+    /// Extra key to specify tags for the entry. Passed as StringArrayExtra. optional.
+    /// </summary>
+    public const String TagsKey = "CreateEntry_Tags";
+
 
     public string Url { get; set; }
 
     public string AllFields { get; set; }
 
     public IList<string> ProtectedFieldsList { get; set; }
+
+    public string CustomData { get; set; }
+
+    public IList<string> Tags { get; set; }
 
     public ActivationCondition ShowUserNotifications { get; set; }
 
@@ -795,6 +950,8 @@ namespace keepass2android
       Url = b.GetString(UrlKey);
       AllFields = b.GetString(AllFieldsKey);
       ProtectedFieldsList = b.GetStringArrayList(ProtectedFieldsListKey);
+      CustomData = b.GetString(CustomDataKey);
+      Tags = b.GetStringArrayList(TagsKey);
     }
     public override IEnumerable<IExtra> Extras
     {
@@ -806,6 +963,10 @@ namespace keepass2android
           yield return new StringExtra { Key = AllFieldsKey, Value = AllFields };
         if (ProtectedFieldsList != null)
           yield return new StringArrayListExtra { Key = ProtectedFieldsListKey, Value = ProtectedFieldsList };
+        if (CustomData != null)
+          yield return new StringExtra { Key = CustomDataKey, Value = CustomData };
+        if (Tags != null)
+          yield return new StringArrayListExtra { Key = TagsKey, Value = Tags };
 
         yield return new StringExtra { Key = ShowUserNotificationsKey, Value = ShowUserNotifications.ToString() };
       }
@@ -826,11 +987,35 @@ namespace keepass2android
         {
           string key = iter.Next().ToString();
           string value = allFields.Get(key).ToString();
-          bool isProtected = ((ProtectedFieldsList != null) && (ProtectedFieldsList.Contains(key)))
+          bool isProtected = ((ProtectedFieldsList != null) && ProtectedFieldsList.Contains(key))
               || (key == PwDefs.PasswordField);
           newEntry.Strings.Set(key, new ProtectedString(isProtected, value));
         }
 
+      }
+
+      if (CustomData != null)
+      {
+        var customDataJson = new Org.Json.JSONObject(CustomData);
+        for (var iter = customDataJson.Keys(); iter.HasNext;)
+        {
+          string key = iter.Next().ToString();
+          string value = customDataJson.Get(key).ToString();
+          newEntry.CustomData.Set(key, value);
+        }
+      }
+
+      if (Tags != null && Tags.Count > 0)
+      {
+        var existingTags = new List<string>(newEntry.Tags);
+        foreach (var tag in Tags)
+        {
+          if (!existingTags.Contains(tag))
+          {
+            existingTags.Add(tag);
+          }
+        }
+        newEntry.Tags = existingTags;
       }
 
     }

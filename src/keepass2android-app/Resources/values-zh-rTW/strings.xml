@@ -109,6 +109,7 @@
   <string name="disable_fingerprint_unlock">停用生物識別解鎖</string>
   <string name="enable_fingerprint_unlock">啟用完整生物識別解鎖</string>
   <string name="enable_fingerprint_quickunlock">啟用 QuickUnlock 生物識別解鎖</string>
+  <string name="password_based_quick_unlock_not_available">無法使用基於密碼的快速解鎖</string>
   <string name="fingerprint_unlock_failed">生物識別解鎖失敗。系統無法驗證解密金鑰，你可能更改了安全設定或生物識別設定。 </string>
   <string name="fingerprint_disabled_wrong_masterkey">解鎖資料庫失敗：無效複合金鑰。由於已儲存的主密碼不再有效，生物識別解鎖亦無效。 </string>
   <string name="fingerprint_reenable">請重新為新的主密碼啟用生物識別解鎖</string>
@@ -366,6 +367,8 @@
   <string name="field_value">欄位值</string>
   <string name="protection">受保護的欄位</string>
   <string name="add_binary">新增附件檔案</string>
+  <string name="capture_size_small">小</string>
+  <string name="capture_size_medium">中</string>
   <string name="add_extra_string">新增額外字串</string>
   <string name="configure_totp">設定 TOTP</string>
   <string name="totp_secret_key">祕密金鑰</string>
@@ -417,6 +420,8 @@
   <string name="ShowSeparateNotifications_summary">顯示分開的通知以便用於將使用者名和密碼複製到剪貼簿並啟動鍵盤。</string>
   <string name="AccServiceAutoFill_prefs">自動填入（無障礙服務）</string>
   <string name="AutoFill_prefs">自動填入服務</string>
+  <string name="AutoFillTotp_prefs_CopyTotpToClipboard_title">複製 TOTP 到剪貼簿</string>
+  <string name="TotpCopiedToClipboard">TOTP 已複製到剪貼簿</string>
   <string name="ShowKp2aKeyboardNotification_title">KP2A 鍵盤通知</string>
   <string name="ShowKp2aKeyboardNotification_summary">透過 KP2A 鍵盤取得項目全部資訊 (建議使用)。</string>
   <string name="OpenKp2aKeyboardAutomatically_title">切換鍵盤</string>
@@ -508,6 +513,7 @@
   <string name="donate_missedbday_question">哦，你錯過了我的 5 月 10 日生日！如果你喜歡這款應用程式，為什麼不給我一些生日問候和一個小小的生日禮物？現在仍然不會太晚使我高興！:-)</string>
   <string name="ok_donate">告訴我更多!</string>
   <string name="no_thanks">不，我並沒有那麼喜歡</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">輸入 WebDav 登入資訊：</string>
   <string name="hint_http_url">資料夾或檔案的連結（例：mycloud.me.com/webdav/）</string>
   <string name="enter_owncloud_login_title">輸入 OwnCloud 登入資訊︰</string>
@@ -836,4 +842,10 @@
   <string name="AutofillWarning_FillDomainInUntrustedApp">如你相信「%2$s」屬於「%1$s」，或「%2$s」應用程式不會誤用憑證（例如這是可信的瀏覽器）時，請繼續。反之請取消。</string>
   <string name="AutofillWarning_trustAsBrowser">一律接受「%1$s」</string>
   <string name="english_ime_settings">Keepass2Android 鍵盤設定</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">開啟設定</string>
+  <string name="passkey_app_unverified_continue">繼續</string>
 </resources>

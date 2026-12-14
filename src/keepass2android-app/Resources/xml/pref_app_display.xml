@@ -41,6 +41,12 @@
 		android:defaultValue="@bool/masktotp_default" />
 
 	<CheckBoxPreference
+		android:key="@string/masknotes_key"
+		android:title="@string/masknotes_title"
+		android:summary="@string/masknotes_summary"
+		android:defaultValue="@bool/masknotes_default" />
+
+	<CheckBoxPreference
 		android:key="@string/ShowUsernameInList_key"
 		android:title="@string/ShowUsernameInList_title"
 		android:summary="@string/ShowUsernameInList_summary"

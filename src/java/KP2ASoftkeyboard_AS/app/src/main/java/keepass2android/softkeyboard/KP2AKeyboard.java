@@ -1060,47 +1060,154 @@ public class KP2AKeyboard extends InputMethodService
                 applyNavBarInsetsToInputViewLayout();
             }
         }, 100);
+        mHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                applyNavBarInsetsToInputViewLayout();
+            }
+        }, 400);
     }
+
+    private View mInsetsLayoutListenerView;
 
     private void applyNavBarInsetsToInputViewLayout() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return;
         final View inputView = mKeyboardSwitcher.getInputView();
         if (inputView == null) return;
 
-        WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
-        android.view.WindowMetrics metrics = wm.getCurrentWindowMetrics();
-        android.graphics.Insets nav =
-                metrics.getWindowInsets().getInsets(WindowInsets.Type.navigationBars());
+        if (mInsetsLayoutListenerView != inputView) {
+            mInsetsLayoutListenerView = inputView;
+            // the input view is laid out after the window is shown or the keyboard was switched:
+            // re-evaluate then (the margin is only changed if the result differs)
+            inputView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
+                public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                           int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                    if (bottom - top != oldBottom - oldTop) {
+                        v.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                applyNavBarInsetsToInputViewLayout();
+                            }
+                        });
+                    }
+                }
+            });
+        }
 
-        android.view.Window win = getWindow() != null ? getWindow().getWindow() : null;
-        View decor = win != null ? win.getDecorView() : null;
-        int decorWidth = decor != null ? decor.getWidth() : 0;
-        int decorHeight = decor != null ? decor.getHeight() : 0;
-        int displayWidth = metrics.getBounds().width();
-        int displayHeight = metrics.getBounds().height();
-
-        final int tolerancePx = 2;
-        boolean windowAlreadyExcludesHorizontalNav = decorWidth > 0
-                && decorWidth <= (displayWidth - nav.left - nav.right + tolerancePx);
-
-        int effectiveLeft = windowAlreadyExcludesHorizontalNav ? 0 : nav.left;
-        int effectiveRight = windowAlreadyExcludesHorizontalNav ? 0 : nav.right;
-        // Do not infer bottom-nav exclusion from decor height: IME windows are naturally
-        // shorter than display height, so that heuristic wrongly drops bottom inset.
-        int effectiveBottom = nav.bottom;
-
-        ViewGroup.LayoutParams lp = inputView.getLayoutParams();
-        if (lp instanceof ViewGroup.MarginLayoutParams) {
-            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
-            if (mlp.leftMargin != effectiveLeft || mlp.rightMargin != effectiveRight
-                    || mlp.bottomMargin != effectiveBottom) {
-                mlp.leftMargin   = effectiveLeft;
-                mlp.rightMargin  = effectiveRight;
-                mlp.bottomMargin = effectiveBottom;
-                inputView.setLayoutParams(mlp);
+        // Make sure we are notified when the insets of the IME window change.
+        inputView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                applyInsetsToInputViewLayout(v, insets);
+                return insets;
             }
-        } 
+        });
+
+        // Use the insets that were actually dispatched to the IME window (not the display-wide
+        // metrics): they only contain the part of the system bars the IME window really
+        // overlaps. This avoids a blank strip if the window is already placed above the
+        // navigation bar and still covers the gesture/IME-switcher area if it is not.
+        WindowInsets rootInsets = inputView.getRootWindowInsets();
+        if (rootInsets == null) {
+            // not attached yet: use the display's insets, this is corrected later.
+            WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+            rootInsets = wm.getCurrentWindowMetrics().getWindowInsets();
+        }
+        applyInsetsToInputViewLayout(inputView, rootInsets);
     }
+
+    /**
+     * Returns the number of pixels between the bottom edge of the view and the
+     * bottom edge of the window's decor view (including a bottom margin of the view, if any).
+     * Returns 0 if the view is not laid out yet.
+     */
+    private int getSpaceBelowView(View view) {
+        if (!view.isAttachedToWindow() || view.getHeight() <= 0) return 0;
+        int bottom = view.getBottom();
+        View current = view;
+        while (current.getParent() instanceof View) {
+            View parent = (View) current.getParent();
+            if (parent.getParent() instanceof View) {
+                // parent is not the root: translate into the coordinates of its parent
+                bottom += parent.getTop() - parent.getScrollY();
+            }
+            current = parent;
+        }
+        return current.getHeight() - bottom;
+    }
+
+    private void applyInsetsToInputViewLayout(View inputView, WindowInsets windowInsets) {
+        android.graphics.Insets nav = windowInsets.getInsets(
+                WindowInsets.Type.navigationBars() | WindowInsets.Type.captionBar());
+        // The insets are applied as padding of the input view (not as margin): the padded area is
+        // then painted with the keyboard's own background instead of showing the (transparent)
+        // IME window, so the area behind the navigation bar matches the keyboard's theme.
+        if (mBasePaddingView != inputView) {
+            mBasePaddingView = inputView;
+            mBasePadding = new int[] { inputView.getPaddingLeft(), inputView.getPaddingTop(),
+                    inputView.getPaddingRight(), inputView.getPaddingBottom() };
+        }
+
+        int insetLeft = nav.left;
+        int insetRight = nav.right;
+        int insetBottom = nav.bottom;
+
+        // Depending on the Android version, the IME window already reserves space below the
+        // input view for the navigation bar (e.g. Android 13), or it does not (edge-to-edge,
+        // newer versions). Measure the space below the input view (in window coordinates, so
+        // independent of window animations; our padding is part of the view and does not
+        // count) and only add the part of the inset that is not reserved yet.
+        int reservedBelow = getSpaceBelowView(inputView);
+        if (reservedBelow > 0) {
+            insetBottom = Math.max(0, insetBottom - reservedBelow);
+        }
+
+        int left = mBasePadding[0] + insetLeft;
+        int top = mBasePadding[1];
+        int right = mBasePadding[2] + insetRight;
+        int bottom = mBasePadding[3] + insetBottom;
+        if (inputView.getPaddingLeft() != left || inputView.getPaddingTop() != top
+                || inputView.getPaddingRight() != right || inputView.getPaddingBottom() != bottom) {
+            inputView.setPadding(left, top, right, bottom);
+        }
+
+        updateWindowBackgroundFromInputView(inputView);
+    }
+
+    /**
+     * Some Android versions / vendors reserve space below the input view in the IME window itself
+     * (and draw the navigation bar transparently over it). Fill the window with the bottom colour
+     * of the keyboard background so this area does not show the app behind the keyboard.
+     */
+    private void updateWindowBackgroundFromInputView(View inputView) {
+        if (mWindowBackgroundView == inputView) return;
+        android.view.Window win = getWindow() != null ? getWindow().getWindow() : null;
+        android.graphics.drawable.Drawable bg = inputView.getBackground();
+        if (win == null || bg == null) return;
+        mWindowBackgroundView = inputView;
+        try {
+            android.graphics.drawable.Drawable copy = bg.getConstantState() != null
+                    ? bg.getConstantState().newDrawable(getResources()).mutate() : bg;
+            int h = 64;
+            android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(8, h,
+                    android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas canvas = new android.graphics.Canvas(bmp);
+            copy.setBounds(0, 0, 8, h);
+            copy.draw(canvas);
+            int color = bmp.getPixel(4, h - 1);
+            bmp.recycle();
+            if (android.graphics.Color.alpha(color) == 255) {
+                win.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(color));
+            }
+        } catch (RuntimeException e) {
+            Log.w("KP2AKeyboard", "could not set window background", e);
+        }
+    }
+
+    private View mWindowBackgroundView;
+    private View mBasePaddingView;
+    private int[] mBasePadding;
 
     @Override
     public void onComputeInsets(InputMethodService.Insets outInsets) {

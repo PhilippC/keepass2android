@@ -361,6 +361,8 @@
   <string name="field_value">Nome do campo</string>
   <string name="protection">Campo protexido</string>
   <string name="add_binary">Engadir arquivo adxunto</string>
+  <string name="capture_size_small">Pequeno</string>
+  <string name="capture_size_medium">Medio</string>
   <string name="add_extra_string">Engadir cadea de caracteres adicional</string>
   <string name="delete_extra_string">Eliminar cadea de caracteres adicional</string>
   <string name="database_loaded_quickunlock_enabled">%1$s: bloqueado. QuickUnlock habilitado.</string>
@@ -488,6 +490,7 @@
   <string name="donate_missedbday_question">Vaia oh, perdiches o meu aniversario, que foi o 10 de maio! Se che gusta esta app, porque non me das os parabéns e un pequeno regalo? Aínda non é tarde para alegrarme! :-)</string>
   <string name="ok_donate">Cóntame máis!</string>
   <string name="no_thanks">Non, non me gustou dabondo</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Introduce os datos de acceso a WebDav:</string>
   <string name="hint_http_url">URL do cartafol ou arquivo (ex: minhanube.me.com/webdav/)</string>
   <string name="enter_owncloud_login_title">Introduce os datos de acceso a OwnCloud:</string>
@@ -698,4 +701,10 @@
   <string name="backup_infotext_note">Para crear unha copia de seguranza, vai a %1$s&gt;%2$s&gt;%3$s.</string>
   <string name="emergency_infotext_head">Estás preparado para unha emerxencia?</string>
   <string name="emergency_infotext_main">Pensaches no que sucedería se non puideses acceder máis á tua base de datos de contrasinais? E se tes un accidente? É recomendable darlle o teu contrasinal mestre a unha persoa de confianza para casos de emerxencia. De non o faceres, ninguén terá acceso aos contrasinais.</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Abrir axustes</string>
+  <string name="passkey_app_unverified_continue">Continuar</string>
 </resources>

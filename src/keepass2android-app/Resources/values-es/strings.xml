@@ -373,6 +373,8 @@
   <string name="field_value">Valor del campo</string>
   <string name="protection">Campo protegido</string>
   <string name="add_binary">Agregar archivo adjunto...</string>
+  <string name="capture_size_small">Pequeño</string>
+  <string name="capture_size_medium">Mediano</string>
   <string name="add_extra_string">Añadir cadena adicional</string>
   <string name="configure_totp">Configurar TOTP</string>
   <string name="totp_secret_key">Llave secreta</string>
@@ -526,6 +528,7 @@
   <string name="donate_missedbday_question">¿Oh, Te perdiste mi cumpleaños el 10 de mayo? Si te gusta esta aplicación, ¿por qué no enviarme algunos saludos de cumpleaños y un pequeño regalo? Todavía no es demasiado tarde para hacerme feliz. :-)</string>
   <string name="ok_donate">¡Cuéntame más!</string>
   <string name="no_thanks">No, no me gusta mucho</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Introducir datos de acceso WebDav:</string>
   <string name="enter_smb_login_title">Introduzca los datos de acceso Samba:</string>
   <string name="hint_http_url">URL de la carpeta o del archivo (ex: mycloud.me.com/webdav/)</string>
@@ -760,7 +763,10 @@
   <string name="cleartextTrafficPermitted_title">Permitir tráfico de red de texto sin formato en WebDav</string>
   <string name="cleartextTrafficPermitted_summary">Las conexiones HTTP no son seguras. Habilita esta opción únicamente si tiene otras medidas de seguridad en su lugar.</string>
   <string-array name="ChangeLog_1_15_net">
+    <item>Update to Target SDK version 36</item>
     <item>Mejoras en el manejo de URL para WebDav con caracteres no ASCII</item>
+    <item>Improvements to OneDrive Authentication</item>
+    <item>Minor bug fixes</item>
   </string-array>
   <string-array name="ChangeLog_1_15">
     <item>Sincronización en segundo plano añadida: Keepass2Android ahora utiliza la copia en caché interna de la base de datos para cargar y guardar para hacer estas operaciones más rápidas. Después de esto, se inicia la sincronización con la base de datos remota. </item>
@@ -1282,4 +1288,10 @@
   <string name="pref_enable_periodic_background_sync_summary">Si se activa, la aplicación sincronizará periódicamente las bases de datos desbloqueadas. Esto respeta los ajustes de conexión de red desde arriba.</string>
   <string name="pref_periodic_background_sync_interval_title">Intervalo de tiempo de sincronización periódica en segundo plano</string>
   <string name="pref_periodic_background_sync_interval_summary">Establece el intervalo para la sincronización en segundo plano en minutos.</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Abrir ajustes</string>
+  <string name="passkey_app_unverified_continue">Continuar</string>
 </resources>

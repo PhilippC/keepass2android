@@ -370,6 +370,8 @@ JCraft ایجاد شده است. تحت مجوز BSD.</string>
   <string name="field_value">مقدار فیلد</string>
   <string name="protection">فیلد محافظت‌شده</string>
   <string name="add_binary">افزودن پیوست فایلی</string>
+  <string name="capture_size_small">کوچک</string>
+  <string name="capture_size_medium">متوسط</string>
   <string name="add_extra_string">افزودن رشتهٔ اضافی</string>
   <string name="configure_totp">پیکربندی TOTP</string>
   <string name="totp_secret_key">کلید رمزینه</string>
@@ -521,6 +523,7 @@ JCraft ایجاد شده است. تحت مجوز BSD.</string>
   <string name="donate_missedbday_question">تولدم دهم ماه می بود، از دستش دادید! ولی اگر از این برنامه راضی هستید، هنوز هم می‌توانید تبریک خودتان را با هدیه‌ای برایم بفرستید. برای خوشحال‌کردنم دیر نشده! :)</string>
   <string name="ok_donate">بیشتر توضیح بده!</string>
   <string name="no_thanks">نه، خیلی خوشم نمی‌آید</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">اطلاعات ورود به WebDav را وارد کنید:</string>
   <string name="hint_http_url">نشانی اینترنتی پوشه یا فایل ( مثال:
 mycloud.me.com/webdav/‎ )</string>
@@ -805,4 +808,10 @@ mycloud.me.com/webdav/‎ )</string>
   <string name="AutofillWarning_FillDomainInUntrustedApp">اگر اعتماد دارید که «%2$s» به «%1$s» تعلق دارد یا اعتماد دارید که برنامهٔ «%2$s» از اطلاعات شناسایی سوءاستفاده نمی‌کند (مثلاً مرورگری قابل‌اعتماد است)، بدون نگرانی ادامه دهید، در غیر این صورت لغو کنید.</string>
   <string name="AutofillWarning_trustAsBrowser">در «%1$s» همیشه بپذیر</string>
   <string name="english_ime_settings">تنظیمات صفحه کلید Keepass2Android</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">بازکردن تنظیمات</string>
+  <string name="passkey_app_unverified_continue">ادامه</string>
 </resources>

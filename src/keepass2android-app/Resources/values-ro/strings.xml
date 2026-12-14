@@ -331,7 +331,8 @@
   <string name="enter_filename_details_url">Trebuie specificat URL-ul complet inclusiv protocolul, de exemplu http://.</string>
   <string name="enter_filename_details_create_import">Fișierul de importat va fi selectat la pasul următor.</string>
   <string name="enable_quickunlock">Activare QuickUnlock</string>
-  <string name="QuickUnlock_label">Introdu ultimele %1$d caractere ale parolei.:</string>
+  <string name="QuickUnlock_label">Introdu ultimele %1$d caractere ale parolei.:
+</string>
   <string name="QuickUnlock_label_secure">Introdu codul pentru Deblocarea rapidă:</string>
   <string name="QuickUnlock_button">QuickUnlock!</string>
   <string name="QuickUnlock_lockButton">Închide baza de date</string>
@@ -371,6 +372,8 @@
   <string name="field_value">Valoarea câmpului</string>
   <string name="protection">Câmp protejat</string>
   <string name="add_binary">Ataşează fişier...</string>
+  <string name="capture_size_small">Mic</string>
+  <string name="capture_size_medium">Mediu</string>
   <string name="add_extra_string">Adaugă câmp adiţional</string>
   <string name="configure_totp">Configurare TOTP</string>
   <string name="totp_secret_key">Cheie secretă</string>
@@ -524,6 +527,7 @@
   <string name="donate_missedbday_question">Oh, ai pierdut ziua mea de naștere pe 10 mai! Dacă îți place această aplicație, de ce să nu-mi trimiți niște felicitări împreună cu un mic cadou? Încă nu e prea târziu să fiu fericit! :-)</string>
   <string name="ok_donate">Spune-mi mai multe!</string>
   <string name="no_thanks">Nu, nu-mi place atât de mult</string>
+  <!-- %1$s (label) is not shown, only the price -->
   <string name="enter_http_login_title">Introdu datele de conectare WebDav:</string>
   <string name="enter_smb_login_title">Introdu datele de conectare Samba:</string>
   <string name="hint_http_url">URL-ul folder sau fişier (ex: mycloud.me.com/webdav/)</string>
@@ -827,4 +831,10 @@
   <string name="kp2a_switch_on_sendgodone_summary">Comută înapoi după apăsarea trimitere/înainte/terminat</string>
   <string name="qr_scanning_error_no_google_play_services">Scanarea codului QR necesită servicii Google Play. Instalează sau actualizează serviciile Google Play de pe dispozitiv.</string>
   <string name="english_ime_settings">Setările tastaturii Keepass2Android</string>
+  <!-- Passkey Settings Screen -->
+  <!-- Passkey Backup Settings -->
+  <!-- Passkey User Verification -->
+  <!-- Passkey trusted (privileged) browsers -->
+  <string name="passkey_provider_enable">Deschide setările</string>
+  <string name="passkey_app_unverified_continue">Continuare</string>
 </resources>
