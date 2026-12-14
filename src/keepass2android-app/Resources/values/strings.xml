@@ -1314,6 +1314,8 @@
     <item>System settings</item>
   </string-array>
   <string name="design_title">Design</string>
+  <string name="use_dynamic_colors_title">Use Material You colors</string>
+  <string name="use_dynamic_colors_summary">Use the colors of your wallpaper (Android 12 and later)</string>
   <string-array name="ftp_encryption_modes">
     <item>No encryption (FTP)</item>
     <item>Implicit encryption (FTP over TLS, FTPS)</item>

@@ -20,6 +20,7 @@ using Android.Content.Res;
 using Android.OS;
 using Android.Preferences;
 using AndroidX.AppCompat.App;
+using Google.Android.Material.Color;
 using keepass2android;
 
 namespace keepass2android
@@ -35,6 +36,8 @@ namespace keepass2android
     private readonly string _attributeTheme;
 
     private bool _secureWindow;
+
+    private bool _dynamicColors;
 
     public ActivityDesign(Activity activity)
     {
@@ -60,11 +63,23 @@ namespace keepass2android
           _activity.GetString(Resource.String.ViewDatabaseSecure_key), true));
     }
 
+    private bool DynamicColorsPref()
+    {
+      return DynamicColors.IsDynamicColorAvailable
+             && PreferenceManager.GetDefaultSharedPreferences(_activity).GetBoolean(
+                 _activity.GetString(Resource.String.use_dynamic_colors_key), false);
+    }
+
     public void ApplyTheme()
     {
       _currentThemeId = NightModePreference;
       AppCompatDelegate.DefaultNightMode = _currentThemeId.Value;
       _secureWindow = SecureWindowPref();
+      _dynamicColors = DynamicColorsPref();
+      if (_dynamicColors)
+      {
+        DynamicColors.ApplyToActivityIfAvailable(_activity);
+      }
 
       _currentIconSet = PreferenceManager.GetDefaultSharedPreferences(_activity)
           .GetString("IconSetKey", _activity.PackageName);
@@ -75,7 +90,7 @@ namespace keepass2android
     {
 
       int newTheme = NightModePreference;
-      if (newTheme != _currentThemeId)
+      if (newTheme != _currentThemeId || DynamicColorsPref() != _dynamicColors)
       {
         Kp2aLog.Log("recreating due to theme change.");
         _activity.Recreate();
