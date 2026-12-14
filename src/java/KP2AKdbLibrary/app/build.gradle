@@ -31,3 +31,10 @@ android {
         }
     }
 }
+
+dependencies {
+    // Twofish (KeePass 1 .kdb) and Salsa20. compileOnly: at runtime the app gets bcprov from
+    // src/JavaFileStorageBindings/bcprov-jdk18on-1.87.jar, so the APK contains exactly one copy.
+    // Keep the version in sync with that jar.
+    compileOnly 'org.bouncycastle:bcprov-jdk18on:1.87'
+}

@@ -34,6 +34,7 @@
     <AndroidLibrary Bind="False" Update="okhttp-digest-3.1.0.jar" />
     <AndroidLibrary Bind="False" Update="okio-3.6.0.jar" />
     <AndroidLibrary Bind="False" Update="okio-jvm-3.6.0.jar" />
-    <AndroidLibrary Bind="False" Update="jsch-2.27.2.jar" />
+    <AndroidLibrary Bind="False" Update="jsch-2.28.9.jar" />
+    <AndroidLibrary Bind="False" Update="bcprov-jdk18on-1.87.jar" />
   </ItemGroup>
 </Project>
