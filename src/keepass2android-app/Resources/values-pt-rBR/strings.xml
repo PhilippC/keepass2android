@@ -1259,6 +1259,8 @@
     <item>Configurações do sistema</item>
   </string-array>
   <string name="design_title">Design</string>
+  <string name="use_dynamic_colors_title">Usar cores do Material You</string>
+  <string name="use_dynamic_colors_summary">Usar as cores do seu papel de parede</string>
   <string-array name="ftp_encryption_modes">
     <item>Sem criptografia (FTP)</item>
     <item>Criptografia implícita (FTP sobre TLS, FTPS)</item>
