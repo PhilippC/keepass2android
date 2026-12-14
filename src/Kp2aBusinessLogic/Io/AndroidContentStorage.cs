@@ -333,6 +333,21 @@ namespace keepass2android.Io
     {
       ParcelFileDescriptor fileDescriptor = _ctx.ContentResolver.OpenFileDescriptor(Android.Net.Uri.Parse(_path), "rwt");
 
+      //Some providers (e.g. OneDrive, which returns a read-only handle to its cache file whatever mode
+      //is requested) don't support writing at all. Writing then fails with the cryptic "EBADF (Bad file descriptor)".
+      if (IsReadOnlyDescriptor(fileDescriptor))
+      {
+        Kp2aLog.Log("Provider returned a read-only file descriptor for " + _path);
+        try
+        {
+          fileDescriptor.Close();
+        }
+        catch (Exception)
+        {
+        }
+        throw new ReadOnlyDocumentProviderException();
+      }
+
       using (var outputStream = new FileOutputStream(fileDescriptor.FileDescriptor))
       {
         byte[] data = _memoryStream.ToArray();
@@ -343,6 +358,34 @@ namespace keepass2android.Io
       fileDescriptor.Close();
 
 
+    }
+
+    /// <summary>
+    /// Returns true if the descriptor is known to be opened O_RDONLY (even though we asked for write access).
+    /// Returns false if it's writable or if we can't tell.
+    /// </summary>
+    private static bool IsReadOnlyDescriptor(ParcelFileDescriptor fileDescriptor)
+    {
+      try
+      {
+        int flags = Android.Systems.Os.FcntlInt(fileDescriptor.FileDescriptor, Android.Systems.OsConstants.FGetfl, 0);
+        return (flags & Android.Systems.OsConstants.OAccmode) == Android.Systems.OsConstants.ORdonly;
+      }
+      catch (Exception e)
+      {
+        Kp2aLog.Log("Could not check access mode of file descriptor: " + e.Message);
+        return false;
+      }
+    }
+  }
+
+  /// <summary>
+  /// Thrown when a document provider only gives read-only access to a file we want to write to.
+  /// </summary>
+  public class ReadOnlyDocumentProviderException : Exception
+  {
+    public ReadOnlyDocumentProviderException() : base("The storage provider only allows reading this file.")
+    {
     }
   }
 
