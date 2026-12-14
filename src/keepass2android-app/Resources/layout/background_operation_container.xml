@@ -5,7 +5,7 @@
     android:id="@+id/background_ops_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/md_theme_surfaceVariant"
+    android:background="?attr/colorSurfaceVariant"
     android:orientation="vertical"   
 >
 

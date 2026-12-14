@@ -83,6 +83,12 @@
 		android:dialogTitle="@string/design_title"
 		android:defaultValue="@string/design_default" />
 
+	<CheckBoxPreference
+		android:key="@string/use_dynamic_colors_key"
+		android:title="@string/use_dynamic_colors_title"
+		android:summary="@string/use_dynamic_colors_summary"
+		android:defaultValue="false" />
+
 	<ListPreference
 		android:key="@string/app_language_pref_key"
 		android:title="@string/app_language_pref_title"

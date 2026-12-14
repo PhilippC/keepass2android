@@ -170,7 +170,7 @@ namespace keepass2android.view
 
         if (_groupActivity.IsBeingMoved(_entry.Uuid))
         {
-          int elementBeingMoved = Context.Resources.GetColor(Resource.Color.md_theme_inversePrimary);
+          int elementBeingMoved = ActivityDesign.GetThemeColor(Context, Resource.Attribute.colorPrimaryInverse);
           _textView.SetTextColor(new Color(elementBeingMoved));
         }
         else

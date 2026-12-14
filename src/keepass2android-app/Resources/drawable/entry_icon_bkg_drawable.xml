@@ -6,7 +6,7 @@
         android:shape="oval">
 
       <solid
-          android:color="#add481"/>
+          android:color="?attr/colorTertiaryContainer"/>
 
       <size
           android:width="40dp"
@@ -19,7 +19,7 @@
         android:shape="oval">
 
       <solid
-          android:color="#757575"/>
+          android:color="?attr/colorOutline"/>
 
       <size
           android:width="40dp"

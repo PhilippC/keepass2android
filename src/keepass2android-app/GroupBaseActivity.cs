@@ -1697,7 +1697,7 @@ namespace keepass2android
       if (Build.VERSION.SdkInt >= BuildVersionCodes.Lollipop)
       {
         _statusBarColor = Activity.Window.StatusBarColor;
-        Activity.Window.SetStatusBarColor(Activity.Resources.GetColor(Resource.Color.md_theme_secondary));
+        Activity.Window.SetStatusBarColor(new Android.Graphics.Color(ActivityDesign.GetThemeColor(Activity, Resource.Attribute.colorSecondary)));
       }
       return true;
     }
