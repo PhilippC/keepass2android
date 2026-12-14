@@ -136,7 +136,8 @@ namespace Kp2aPasskey.Core
       var publicKeyBytes = Base64.Decode(publicKeyBase64, Base64Flags.Default)!;
       return keyTypeId switch
       {
-        PasskeyCryptoHelper.CoseAlgEs256 => GeneratePublicKey("EC", publicKeyBytes),
+        PasskeyCryptoHelper.CoseAlgEs256 or PasskeyCryptoHelper.CoseAlgEs384 or PasskeyCryptoHelper.CoseAlgEs512 =>
+          GeneratePublicKey("EC", publicKeyBytes),
         PasskeyCryptoHelper.CoseAlgRs256 => GeneratePublicKey("RSA", publicKeyBytes),
         // Java's Ed25519 KeyFactory requires the Keystore on Android, so use the wrapper.
         PasskeyCryptoHelper.CoseAlgEd25519 => new Ed25519PublicKeyWrapper(publicKeyBytes),
