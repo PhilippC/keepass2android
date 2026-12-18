@@ -27,7 +27,7 @@
   <string name="edit_group_title">ഗ്രൂപ്പ് തിരുത്തുക</string>
   <string name="algorithm">അൽഗോരിതം</string>
   <string name="algorithm_colon">അൽഗോരിതം</string>
-  <string name="app_name">Keepass2Android</string>
+  <string name="app_name"></string>
   <string name="short_app_name">KP2A</string>
   <string name="app_name_nonet">Keepass2Android Offline</string>
   <string name="short_app_name_nonet">KP2A Offline</string>
