@@ -816,6 +816,20 @@
   <string name="webdav_chunked_upload_size_summary">Veľkosť blokov pri odosielaní na servery WebDav v bajtoch.</string>
   <string name="cleartextTrafficPermitted_title">Povoliť prenos vo WebDav v čistom texte</string>
   <string name="cleartextTrafficPermitted_summary">HTTP pripojenia nie sú bezpečné. Túto voľbu zapnite iba v prípade prijatia iných bezpečnostných opatrení.</string>
+  <string-array name="ChangeLog_1_17_net">
+    <item>SFTP: pokus o pripojenie na každú rozlíšenú adresu domény</item>
+    <item>Implementácia hashcash na opätovné sprevádzkovanie integrácie Mega</item>
+  </string-array>
+  <string-array name="ChangeLog_1_17">
+    <item>Vylepšené indikátory postupu počas synchronizácie na pozadí.</item>
+    <item>Oprava chyby pre rozloženie klávesnice pri niektorých zariadeniach</item>
+    <item>Pridať prefix https k URL adresám v záznamoch prístupových kľúčov</item>
+    <item>Povoliť maskovanie poľa pre poznámky (pozrite si nastavenia)</item>
+    <item>Zapnuté rýchle rolovanie v zobrazení skupiny</item>
+    <item>Vylepšené chybové hlásenia pre chyby biometrického odomykania</item>
+    <item>Pridaná podpora pre silnejšie metódy šifrovania s prístupovými kľúčmi</item>
+    <item>Pridaná podpora pre farby MaterialYou</item>
+  </string-array>
   <string-array name="ChangeLog_1_16">
     <item>Pridaná podpora pre prístupové kľúče (Android 14 a novšie) 🎉. Ak chcete začať, otvorte Nastavenia - Aplikácia - Nastavenia prístupového kľúča.</item>
     <item>Prepnutie na zúčtovanie príspevkov cez Google Play (pre varianty publikované na Google Play), ako to požaduje Google</item>
@@ -1267,6 +1281,8 @@
     <item>Systémové nastavenia</item>
   </string-array>
   <string name="design_title">Dizajn</string>
+  <string name="use_dynamic_colors_title">Použiť farby Materil You</string>
+  <string name="use_dynamic_colors_summary">Použiť farby vašej tapety</string>
   <string-array name="ftp_encryption_modes">
     <item>Bez šifrovania (FTP)</item>
     <item>Implicitné šifrovanie (FTP cez TLS, FTPS)</item>
@@ -1364,6 +1380,7 @@
   </string>
   <string name="BackgroundSyncWifiSsids_title">Synchronizácia na pozadí založená na Wi-Fi SSID</string>
   <string name="BackgroundSyncWifiOnly_title">Synchron. na pozadí len pri Wi-Fi</string>
+  <string name="BackgroundSyncWifiOnly_summary">Ak je vybrané, synchronizácia na pozadí sa spustí len počas pripojenia k Wi-Fi.</string>
   <string name="pref_enable_periodic_background_sync_title">Pravidelná synchronizácia na pozadí</string>
   <string name="pref_enable_periodic_background_sync_summary">Ak je zapnuté, aplikácia pravidelne synchronizuje odomknuté databázy, s použitím nastavení pripojenia uvedených hore.</string>
   <string name="pref_periodic_background_sync_interval_title">Časový interval pravidelnej synchronizácie na pozadí</string>
