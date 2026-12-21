@@ -351,7 +351,7 @@
   <string name="field_value">بيانات الحقل</string>
   <string name="protection">حقل محمي</string>
   <string name="add_binary">إضافة مرفق</string>
-  <string name="attach_browse_file">…</string>
+  <string name="attach_browse_file">استعراض الملف…</string>
   <string name="capture_size_small">صغيرة</string>
   <string name="capture_size_medium">متوسطة</string>
   <string name="add_extra_string">إضافة نص إضافي</string>
