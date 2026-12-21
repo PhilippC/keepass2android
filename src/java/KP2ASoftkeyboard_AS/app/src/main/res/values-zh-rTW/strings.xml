@@ -72,9 +72,9 @@
     <!-- Option to enable auto completion -->
     <string name="auto_complete">自動完成</string>
     <!-- Description for auto completion -->
-    <string name="auto_complete_summary">在反白顯示的字詞處自動插入空白鍵和標點符號鍵盤</string>
+    <string name="auto_complete_summary">按下空白鍵和標點符號時自動插入反白顯示的字詞</string>
     <!-- Option to show/hide the settings key -->
-    <string name="prefs_settings_key">顯示設定金鑰</string>
+    <string name="prefs_settings_key">顯示設定鍵</string>
     <!-- Array of the settings key mode values -->
     <!-- Option to automatically decide to show/hide the settings key -->
     <string name="settings_key_mode_auto_name">自動</string>
@@ -106,7 +106,7 @@
     <!-- Tip to long press on keys -->
     <string name="tip_long_press">按住按鍵可查看重音符號 (ø、ö 等)</string>
     <!-- Tip to dismiss keyboard -->
-    <string name="tip_dismiss">隨時可以透過按後退鍵 ↶ 關閉鍵盤</string>
+    <string name="tip_dismiss">\u21B6 隨時按下返回鍵即可關閉鍵盤</string>
     <!-- Tip to press ?123 to access numbers and symbols -->
     <string name="tip_access_symbols">使用數字和符號</string>
     <!-- Tip to long press on typed word to add to dictionary -->
@@ -116,17 +116,17 @@
     <!-- Instruction to touch the bubble to start typing -->
     <string name="touch_to_finish">輕觸此處以關閉提示，並開始打字！</string>
     <!-- Tutorial tip 1 - The keyboard opens any time you touch a text field -->
-    <string name="tip_to_open_keyboard"><b>\"輕觸文字欄位時即會開啟鍵盤\"</b></string>
+    <string name="tip_to_open_keyboard"><b>輕觸文字欄位時即會開啟鍵盤</b></string>
     <!-- Tutorial tip 2 - Touch and hold a key to view accents (examples) -->
-    <string name="tip_to_view_accents"><b>\"輕觸並按住某個鍵即可查看聲調\"\n\"(ø、ö、ô、ó 等)\"</b></string>
+    <string name="tip_to_view_accents"><b>輕觸並按住按鍵即可查看重音符號\n（ø、ö、ô、ó 等）</b></string>
     <!-- Tutorial tip 3 - How to switch to number/symbol keyboard -->
-    <string name="tip_to_open_symbols"><b>\"輕觸此鍵即可切換到數字和符號鍵盤\"</b></string>
+    <string name="tip_to_open_symbols"><b>輕觸此鍵即可切換到數字和符號鍵盤</b></string>
     <!-- Tutorial tip 4 - How to switch back to alphabet keyboard -->
-    <string name="tip_to_close_symbols"><b>\"再次輕觸此鍵即可返回到字母鍵盤\"</b></string>
+    <string name="tip_to_close_symbols"><b>再次輕觸此鍵即可返回字母鍵盤</b></string>
     <!-- Tutorial tip 5 - How to launch keyboard settings -->
-    <string name="tip_to_launch_settings"><b>\"輕觸並按住此鍵即可變更鍵盤設定，例如自動完成\"</b></string>
+    <string name="tip_to_launch_settings"><b>輕觸並按住此鍵即可變更鍵盤設定，例如自動完成</b></string>
     <!-- Tutorial tip 6 - Done with the tutorial -->
-    <string name="tip_to_start_typing"><b>\"試試看！\"</b></string>
+    <string name="tip_to_start_typing"><b>試試看！</b></string>
     <!-- Label for soft enter key when it performs GO action.  Must be short to fit on key! -->
     <string name="label_go_key">開始</string>
     <!-- Label for soft enter key when it performs NEXT action.  Must be short to fit on key! -->
@@ -184,9 +184,9 @@
 	search is not installed. -->
     <string name="voice_not_installed">未安裝語音搜尋</string>
     <!-- Short hint shown in candidate view to explain voice input. -->
-    <string name="voice_swipe_hint"><b>\"提示：\"</b>\"滑過鍵盤即可說話\"</string>
+    <string name="voice_swipe_hint"><b>提示：</b>滑過鍵盤即可說話</string>
     <!-- Short hint shown in candidate view to explain that user can speak punctuation. -->
-    <string name="voice_punctuation_hint"><b>\"提示：\"</b>\"下次可嘗試說出標點符號，例如「句號」、「逗號」或「問號」。\"</string>
+    <string name="voice_punctuation_hint"><b>提示：</b>下次可嘗試說出標點符號，例如「句號」、「逗號」或「問號」。</string>
     <!-- Label on button to stop recognition. Must be short to fit on button. -->
     <string name="cancel">取消</string>
     <!-- Label on button when an error occurs -->
@@ -209,18 +209,18 @@
         <item>已停用語音輸入</item>
     </string-array>
     <!-- Press the "enter" key after the user speaks. Option on settings.-->
-    <string name="auto_submit">說話後自動提交</string>
+    <string name="auto_submit">語音輸入後自動送出</string>
     <!-- Press the "enter" key after the user speaks. Summary of option in settings.-->
-    <string name="auto_submit_summary">搜尋或前往下一個欄位時自動按下輸入。</string>
+    <string name="auto_submit_summary">搜尋或前往下一個欄位時自動按下 Enter 鍵。</string>
     <!-- IME Tutorial screen (ROMAN) -->
     <!-- appears above image showing the user to click on a TextView to show the IME -->
-    <string name="open_the_keyboard"><font size="17"><b>\"開啟鍵盤\"\n</b></font><font size="3">\n</font>\"輕觸任何文字欄位。\"</string>
+    <string name="open_the_keyboard"><font size="17"><b>開啟鍵盤\n</b></font><font size="3">\n</font>輕觸任何文字欄位。</string>
     <!-- appears above the image showing the back button used to close the keyboard -->
-    <string name="close_the_keyboard"><font size="17"><b>\"關閉鍵盤\"\n</b></font><font size="3">\n</font>\"按下 Back 鍵。\"</string>
+    <string name="close_the_keyboard"><font size="17"><b>關閉鍵盤\n</b></font><font size="3">\n</font>按下返回鍵。</string>
     <!-- appears above image showing how to use touch and hold -->
-    <string name="touch_and_hold"><font size="17"><b>\n\"輕觸並按住按鍵開啟選項\"</b></font><font size="3">\n</font>\"輸入標點與輕重音。\"</string>
+    <string name="touch_and_hold"><font size="17"><b>輕觸並按住按鍵以開啟選項\n</b></font><font size="3">\n</font>輸入標點與重音符號。</string>
     <!-- appears above image showing how to access keyboard settings -->
-    <string name="keyboard_settings"><font size="17"><b>\"鍵盤設定\"\n</b></font><font size="3">\n</font>\"輕觸並按住 \"<b>\"?123\"</b>\" 鍵。\"</string>
+    <string name="keyboard_settings"><font size="17"><b>鍵盤設定\n</b></font><font size="3">\n</font>輕觸並按住 <b>?123</b> 鍵。</string>
     <!-- popular web domains for the locale - most popular, displayed on the keyboard -->
     <string name="popular_domain_0">".com"</string>
     <!-- popular web domains for the locale - item 1, displayed in the popup -->
@@ -246,7 +246,7 @@
     <!-- Description for enabling to send user statistics to Google -->
     <string name="prefs_description_log">自動將使用統計資料和當機報告傳送給 Google，協助改善這個輸入法編輯器。</string>
     <!-- Preferences item for enabling to correct suggestions by touching words you have typed -->
-    <string name="prefs_enable_recorrection">輕觸此處可修正字詞</string>
+    <string name="prefs_enable_recorrection">輕觸即可修正字詞</string>
     <!-- The summary for the preferences item for enabling to correct suggestions by touching words you have typed -->
     <string name="prefs_enable_recorrection_summary">輕觸輸入的字詞即可加以修正</string>
     <!-- Description for keyboard theme switcher -->
