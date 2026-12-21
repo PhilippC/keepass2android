@@ -821,7 +821,7 @@ Anbei einige Tipps, die bei der Diagnose des Problems helfen können:\n
     <item>Erlaube die Maskierung des Notizfeldes (siehe Einstellungen)</item>
     <item>Schnelles Scrollen in der Gruppenansicht aktiviert</item>
     <item>Verbesserte Fehlermeldungen für biometrische Entsperrfehler</item>
-    <item>Unterstützung für stärkere Verschlüsselungsmethoden mit Passwörtern hinzugefügt</item>
+    <item>Unterstützung für stärkere Verschlüsselungsmethoden mit Passkeys hinzugefügt</item>
     <item>Unterstützung für MaterialYou Farben hinzugefügt</item>
   </string-array>
   <string-array name="ChangeLog_1_16">
