@@ -104,9 +104,14 @@ namespace keepass2android
             _saveDb.SyncInBackground = false;
             _saveDb.Run();
 
-            _database.UpdateGlobals();
+            //Run() returns while the "merge changes?" question is still on screen, so the UI
+            //may be reading the globals right now. Only touch them on the main thread.
+            new Handler(Looper.MainLooper).Post(() =>
+            {
+              _database.UpdateGlobals();
 
-            _app.MarkAllGroupsAsDirty();
+              _app.MarkAllGroupsAsDirty();
+            });
           }
           else
           {
