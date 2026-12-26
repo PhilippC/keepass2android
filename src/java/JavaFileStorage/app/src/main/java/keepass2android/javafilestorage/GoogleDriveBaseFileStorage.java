@@ -37,8 +37,6 @@ import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpResponse;
 import com.google.api.client.http.HttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.DriveScopes;
 import com.google.api.services.drive.Drive.Files;
@@ -46,6 +44,8 @@ import com.google.api.services.drive.model.About;
 import com.google.api.services.drive.model.File;
 import com.google.api.services.drive.model.FileList;
 import com.google.api.services.drive.model.ParentReference;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import android.Manifest;
 import android.accounts.AccountManager;
@@ -372,22 +372,25 @@ public abstract class GoogleDriveBaseFileStorage extends JavaFileStorageBase {
 	 * so that reading and writing operate on the real file.
 	 */
 	private File resolveShortcut(File shortcut, Drive driveService) throws IOException {
-		// The v2 client library does not expose shortcutDetails, so ask the v3 endpoint for it.
-		GenericUrl url = new GenericUrl("https://www.googleapis.com/drive/v3/files/"
-				+ shortcut.getId() + "?fields=shortcutDetails");
+
+		//the v2 client library doesn't expose shortcutDetails, so we ask the v3 endpoint
+		GenericUrl url = new GenericUrl("https://www.googleapis.com/drive/v3/files/" + shortcut.getId() + "?fields=shortcutDetails");
 		String json = driveService.getRequestFactory().buildGetRequest(url).execute().parseAsString();
-		JsonObject details = new JsonParser().parse(json).getAsJsonObject();
-		JsonObject shortcutDetails = details.has("shortcutDetails") && details.get("shortcutDetails").isJsonObject()
-				? details.getAsJsonObject("shortcutDetails") : null;
-		String targetId = (shortcutDetails != null && shortcutDetails.has("targetId"))
-				? shortcutDetails.get("targetId").getAsString() : null;
-		if (targetId == null || targetId.isEmpty())
+		JsonObject shortcutDetails = new JsonParser().parse(json).getAsJsonObject().getAsJsonObject("shortcutDetails");
+
+		String targetId = null;
+		if (shortcutDetails != null && shortcutDetails.has("targetId"))
+			targetId = shortcutDetails.get("targetId").getAsString();
+
+		if (TextUtils.isEmpty(targetId))
 			throw new IOException("Google Drive shortcut has no target: " + shortcut.getId());
 
 		logDebug("resolving shortcut " + shortcut.getId() + " to " + targetId);
+
 		File target = driveService.files().get(targetId).execute();
 		if (target.getLabels().getTrashed())
 			throw new FileNotFoundException("Target of shortcut " + shortcut.getId() + " is trashed!");
+
 		return target;
 	}
 
