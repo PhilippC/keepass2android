@@ -796,6 +796,20 @@
   <string name="webdav_chunked_upload_size_summary">上传到 WebDav 服务器的分块大小，单位为字节。</string>
   <string name="cleartextTrafficPermitted_title">允许 WebDAV 中的明文网络流量</string>
   <string name="cleartextTrafficPermitted_summary">HTTP 连接不安全。只有当您有其他安全措施时才启用它。</string>
+  <string-array name="ChangeLog_1_17_net">
+    <item>SFTP：尝试连接到域名中每个已解析的地址</item>
+    <item>已实现 Hashcash，使 Mega 集成恢复正常</item>
+  </string-array>
+  <string-array name="ChangeLog_1_17">
+    <item>改进了后台同步期间的进度指示器。</item>
+    <item>修复了某些设备上键盘布局的错误</item>
+    <item>将 https 前缀添加到通行密钥条目中的 URL</item>
+    <item>允许隐藏备注字段（参见设置）</item>
+    <item>在群组视图中启用快速滚动</item>
+    <item>改进了生物识别解锁错误的错误消息</item>
+    <item>添加了对使用通行密钥的更强加密方法的支持</item>
+    <item>添加了对 Material You 配色的支持</item>
+  </string-array>
   <string-array name="ChangeLog_1_16">
     <item>新增通行密钥支持（Android 14 及更高版本）🎉。要开始使用，请打开“设置 - 应用 - 通行密钥设置”。</item>
     <item>根据 Google 的要求，捐赠功能已切换为 Google Play 结算（适用于在 Google Play 发布的版本）</item>
@@ -1002,6 +1016,8 @@
     <item>系统设置</item>
   </string-array>
   <string name="design_title">设计</string>
+  <string name="use_dynamic_colors_title">使用 Material You 配色</string>
+  <string name="use_dynamic_colors_summary">使用壁纸的配色</string>
   <string-array name="ftp_encryption_modes">
     <item>无加密 (FTP)</item>
     <item>隐式加密 (FTP over TLS, FTPS)</item>
