@@ -62,6 +62,27 @@ namespace keepass2android
     private readonly string _schemeSeparator = "://";
     private bool _tryGetPermanentAccess;
 
+    //request code used when asking the user for access to the folder containing a selected document
+    public const int RequestCodeSelectContainingFolder = 28731;
+    //the document selected before launching the folder picker, used to check whether the granted folder covers it.
+    //static because the helper may be re-created while the system picker is active.
+    //Activities using HandleActivityResult must save and restore it, so that it also survives if the process is killed.
+    private static Android.Net.Uri _documentUriForPendingTreeAccess;
+    private const string BundleKeyDocumentUriForPendingTreeAccess = "DocumentUriForPendingTreeAccess";
+
+    public static void SavePendingTreeAccess(Bundle outState)
+    {
+      if (_documentUriForPendingTreeAccess != null)
+        outState.PutString(BundleKeyDocumentUriForPendingTreeAccess, _documentUriForPendingTreeAccess.ToString());
+    }
+
+    public static void RestorePendingTreeAccess(Bundle savedInstanceState)
+    {
+      string documentUri = savedInstanceState?.GetString(BundleKeyDocumentUriForPendingTreeAccess, null);
+      if ((documentUri != null) && (_documentUriForPendingTreeAccess == null))
+        _documentUriForPendingTreeAccess = Android.Net.Uri.Parse(documentUri);
+    }
+
     private const int SftpModeSpinnerPasswd = 0;
     private const int SftpModeSpinnerPubKey = 1;
     private const int SftpModeSpinnerCustomKey = 2;
@@ -799,8 +820,142 @@ namespace keepass2android
 
     }
 
+    /** Android may revoke our access to a document when another app replaces the file, e.g. when
+     * a sync tool downloads a new version of it. A permission for a containing folder survives
+     * such replacements. Offer the user to grant such a folder permission once. */
+    private void TryOfferTreeAccessAfterDocumentSelection(Activity activity, Android.Net.Uri documentUri)
+    {
+      if (!IsTreeAccessOfferNeeded(activity, documentUri))
+        return;
+      ShowTreeAccessOffer(activity, documentUri, () =>
+      {
+        _documentUriForPendingTreeAccess = documentUri;
+        if (!LaunchContainingFolderPicker(activity, documentUri))
+          _documentUriForPendingTreeAccess = null;
+      });
+    }
+
+    private static string GetTreeAccessDeclinedKey(Context context, Android.Net.Uri documentUri)
+    {
+      //"Not now" is remembered per file
+      return context.GetString(Resource.String.document_tree_access_declined_key) + "_" + documentUri;
+    }
+
+    public static bool IsTreeAccessOfferNeeded(Activity activity, Android.Net.Uri documentUri)
+    {
+      try
+      {
+        if ((int)Build.VERSION.SdkInt < 21)
+          return false;
+        if ((documentUri == null) || (!"content".Equals(documentUri.Scheme)))
+          return false;
+        //only for files on the local storage, where replacement by other apps is the relevant case:
+        if (!"com.android.externalstorage.documents".Equals(documentUri.Authority))
+          return false;
+        if (TreeDocumentAccess.IsTreeUri(documentUri))
+          return false; //document was selected through a folder already, no additional grant needed
+        if (TreeDocumentAccess.HasCoveringTreePermission(activity.ContentResolver, documentUri))
+          return false; //we already have a suitable folder permission
+
+        ISharedPreferences prefs = PreferenceManager.GetDefaultSharedPreferences(activity);
+        return !prefs.GetBoolean(GetTreeAccessDeclinedKey(activity, documentUri), false);
+      }
+      catch (Exception e)
+      {
+        Kp2aLog.Log(e.ToString());
+        return false;
+      }
+    }
+
+    /** Asks the user whether to grant access to the folder containing the document.
+     * onNotNow is called after "Not now", onCancel if the dialog is dismissed without a choice. */
+    public static Dialog ShowTreeAccessOffer(Activity activity, Android.Net.Uri documentUri, Action onGrant,
+        Action onNotNow = null, Action onCancel = null)
+    {
+      var dialog = new MaterialAlertDialogBuilder(activity)
+        .SetTitle(Resource.String.DocumentTreeAccess_title)
+        .SetMessage(Resource.String.DocumentTreeAccess_message)
+        .SetPositiveButton(Resource.String.DocumentTreeAccess_grant, (sender, args) => onGrant())
+        .SetNegativeButton(Resource.String.DocumentTreeAccess_not_now, (sender, args) =>
+        {
+          PreferenceManager.GetDefaultSharedPreferences(activity).Edit()
+              .PutBoolean(GetTreeAccessDeclinedKey(activity, documentUri), true).Apply();
+          onNotNow?.Invoke();
+        })
+        .Create();
+      dialog.CancelEvent += (sender, args) => onCancel?.Invoke();
+      dialog.Show();
+      return dialog;
+    }
+
+    /** Lets the user select the folder containing the document. Returns false if no folder picker is available. */
+    public static bool LaunchContainingFolderPicker(Activity activity, Android.Net.Uri documentUri)
+    {
+      Intent treeIntent = new Intent(Intent.ActionOpenDocumentTree);
+      treeIntent.AddFlags(ActivityFlags.GrantReadUriPermission | ActivityFlags.GrantWriteUriPermission);
+      //for a file, the picker tries to start in the folder containing it
+      if ((int)Build.VERSION.SdkInt >= 26)
+        treeIntent.PutExtra(Android.Provider.DocumentsContract.ExtraInitialUri, documentUri);
+      try
+      {
+        activity.StartActivityForResult(treeIntent, RequestCodeSelectContainingFolder);
+        return true;
+      }
+      catch (ActivityNotFoundException e)
+      {
+        Kp2aLog.Log(e.ToString());
+        return false;
+      }
+    }
+
+    public static void HandleSelectContainingFolderResult(Activity activity, Android.Net.Uri documentUri,
+        Result resultCode, Intent data)
+    {
+      if (resultCode != Result.Ok)
+        return;
+      if ((data == null) || (data.Data == null))
+        return;
+      if (documentUri == null)
+      {
+        //we can't check whether the folder contains the file, so don't keep a permission for it
+        Kp2aLog.Log("Ignoring folder " + data.Data + " because the selected file is unknown");
+        return;
+      }
+      try
+      {
+        var takeFlags = ActivityFlags.GrantReadUriPermission | ActivityFlags.GrantWriteUriPermission;
+        //the folder might already be in use, e.g. for another file. Such a permission must not be released below.
+        bool alreadyPersisted = activity.ContentResolver.PersistedUriPermissions
+            .Any(p => data.Data.Equals(p.Uri));
+        activity.ContentResolver.TakePersistableUriPermission(data.Data, takeFlags);
+        Kp2aLog.Log("Took persistable permission for folder " + data.Data);
+        if (!TreeDocumentAccess.HasCoveringTreePermission(activity.ContentResolver, documentUri))
+        {
+          if (!alreadyPersisted)
+          {
+            activity.ContentResolver.ReleasePersistableUriPermission(data.Data, takeFlags);
+            Kp2aLog.Log("Released permission for folder " + data.Data + " as it does not contain the file");
+          }
+          Toast.MakeText(activity, activity.GetString(Resource.String.DocumentTreeAccess_wrong_folder),
+              ToastLength.Long).Show();
+        }
+      }
+      catch (Exception e)
+      {
+        Kp2aLog.Log(e.ToString());
+      }
+    }
+
     public bool HandleActivityResult(Activity activity, int requestCode, Result resultCode, Intent data)
     {
+      if (requestCode == RequestCodeSelectContainingFolder)
+      {
+        var documentUri = _documentUriForPendingTreeAccess;
+        _documentUriForPendingTreeAccess = null;
+        HandleSelectContainingFolderResult(activity, documentUri, resultCode, data);
+        return true;
+      }
+
       if (requestCode != _requestCode)
         return false;
 
@@ -843,6 +998,8 @@ namespace keepass2android
             }
 
           }
+
+          TryOfferTreeAccessAfterDocumentSelection(activity, data.Data);
         }
 
 
