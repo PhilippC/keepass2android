@@ -825,7 +825,8 @@ namespace keepass2android
           return; //we already have a suitable folder permission
 
         ISharedPreferences prefs = PreferenceManager.GetDefaultSharedPreferences(activity);
-        string declinedKey = activity.GetString(Resource.String.document_tree_access_declined_key);
+        //"Not now" is remembered per file
+        string declinedKey = activity.GetString(Resource.String.document_tree_access_declined_key) + "_" + documentUri;
         if (prefs.GetBoolean(declinedKey, false))
           return;
 
@@ -860,11 +861,19 @@ namespace keepass2android
       try
       {
         var takeFlags = ActivityFlags.GrantReadUriPermission | ActivityFlags.GrantWriteUriPermission;
+        //the folder might already be in use, e.g. for another file. Such a permission must not be released below.
+        bool alreadyPersisted = activity.ContentResolver.PersistedUriPermissions
+            .Any(p => data.Data.Equals(p.Uri));
         activity.ContentResolver.TakePersistableUriPermission(data.Data, takeFlags);
         Kp2aLog.Log("Took persistable permission for folder " + data.Data);
         if ((_documentUriForPendingTreeAccess != null)
             && (!TreeDocumentAccess.HasCoveringTreePermission(activity.ContentResolver, _documentUriForPendingTreeAccess)))
         {
+          if (!alreadyPersisted)
+          {
+            activity.ContentResolver.ReleasePersistableUriPermission(data.Data, takeFlags);
+            Kp2aLog.Log("Released permission for folder " + data.Data + " as it does not contain the file");
+          }
           Toast.MakeText(activity, activity.GetString(Resource.String.DocumentTreeAccess_wrong_folder),
               ToastLength.Long).Show();
         }

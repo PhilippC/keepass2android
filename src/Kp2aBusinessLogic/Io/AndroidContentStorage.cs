@@ -516,14 +516,20 @@ namespace keepass2android.Io
     {
       ParcelFileDescriptor fileDescriptor = _ctx.ContentResolver.OpenFileDescriptor(uri, "rwt");
 
-      using (var outputStream = new FileOutputStream(fileDescriptor.FileDescriptor))
+      try
       {
-        byte[] data = _memoryStream.ToArray();
+        using (var outputStream = new FileOutputStream(fileDescriptor.FileDescriptor))
+        {
+          byte[] data = _memoryStream.ToArray();
 
-        outputStream.Write(data);
-        outputStream.Close();
+          outputStream.Write(data);
+          outputStream.Close();
+        }
       }
-      fileDescriptor.Close();
+      finally
+      {
+        fileDescriptor.Close();
+      }
     }
   }
 
