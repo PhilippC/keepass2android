@@ -810,49 +810,77 @@ namespace keepass2android
      * such replacements. Offer the user to grant such a folder permission once. */
     private void TryOfferTreeAccessAfterDocumentSelection(Activity activity, Android.Net.Uri documentUri)
     {
+      if (!IsTreeAccessOfferNeeded(activity, documentUri))
+        return;
+      ShowTreeAccessOffer(activity, documentUri, () =>
+      {
+        _documentUriForPendingTreeAccess = documentUri;
+        LaunchContainingFolderPicker(activity);
+      });
+    }
+
+    private static string GetTreeAccessDeclinedKey(Context context, Android.Net.Uri documentUri)
+    {
+      //"Not now" is remembered per file
+      return context.GetString(Resource.String.document_tree_access_declined_key) + "_" + documentUri;
+    }
+
+    public static bool IsTreeAccessOfferNeeded(Activity activity, Android.Net.Uri documentUri)
+    {
       try
       {
         if ((int)Build.VERSION.SdkInt < 21)
-          return;
+          return false;
         if ((documentUri == null) || (!"content".Equals(documentUri.Scheme)))
-          return;
+          return false;
         //only for files on the local storage, where replacement by other apps is the relevant case:
         if (!"com.android.externalstorage.documents".Equals(documentUri.Authority))
-          return;
+          return false;
         if (TreeDocumentAccess.IsTreeUri(documentUri))
-          return; //document was selected through a folder already, no additional grant needed
+          return false; //document was selected through a folder already, no additional grant needed
         if (TreeDocumentAccess.HasCoveringTreePermission(activity.ContentResolver, documentUri))
-          return; //we already have a suitable folder permission
+          return false; //we already have a suitable folder permission
 
         ISharedPreferences prefs = PreferenceManager.GetDefaultSharedPreferences(activity);
-        //"Not now" is remembered per file
-        string declinedKey = activity.GetString(Resource.String.document_tree_access_declined_key) + "_" + documentUri;
-        if (prefs.GetBoolean(declinedKey, false))
-          return;
-
-        new MaterialAlertDialogBuilder(activity)
-          .SetTitle(Resource.String.DocumentTreeAccess_title)
-          .SetMessage(Resource.String.DocumentTreeAccess_message)
-          .SetPositiveButton(Resource.String.DocumentTreeAccess_grant, (sender, args) =>
-          {
-            _documentUriForPendingTreeAccess = documentUri;
-            Intent treeIntent = new Intent(Intent.ActionOpenDocumentTree);
-            treeIntent.AddFlags(ActivityFlags.GrantReadUriPermission | ActivityFlags.GrantWriteUriPermission);
-            activity.StartActivityForResult(treeIntent, RequestCodeSelectContainingFolder);
-          })
-          .SetNegativeButton(Resource.String.DocumentTreeAccess_not_now, (sender, args) =>
-          {
-            prefs.Edit().PutBoolean(declinedKey, true).Apply();
-          })
-          .Show();
+        return !prefs.GetBoolean(GetTreeAccessDeclinedKey(activity, documentUri), false);
       }
       catch (Exception e)
       {
         Kp2aLog.Log(e.ToString());
+        return false;
       }
     }
 
-    private void HandleSelectContainingFolderResult(Activity activity, Result resultCode, Intent data)
+    /** Asks the user whether to grant access to the folder containing the document.
+     * onNotNow is called after "Not now", onCancel if the dialog is dismissed without a choice. */
+    public static Dialog ShowTreeAccessOffer(Activity activity, Android.Net.Uri documentUri, Action onGrant,
+        Action onNotNow = null, Action onCancel = null)
+    {
+      var dialog = new MaterialAlertDialogBuilder(activity)
+        .SetTitle(Resource.String.DocumentTreeAccess_title)
+        .SetMessage(Resource.String.DocumentTreeAccess_message)
+        .SetPositiveButton(Resource.String.DocumentTreeAccess_grant, (sender, args) => onGrant())
+        .SetNegativeButton(Resource.String.DocumentTreeAccess_not_now, (sender, args) =>
+        {
+          PreferenceManager.GetDefaultSharedPreferences(activity).Edit()
+              .PutBoolean(GetTreeAccessDeclinedKey(activity, documentUri), true).Apply();
+          onNotNow?.Invoke();
+        })
+        .Create();
+      dialog.CancelEvent += (sender, args) => onCancel?.Invoke();
+      dialog.Show();
+      return dialog;
+    }
+
+    public static void LaunchContainingFolderPicker(Activity activity)
+    {
+      Intent treeIntent = new Intent(Intent.ActionOpenDocumentTree);
+      treeIntent.AddFlags(ActivityFlags.GrantReadUriPermission | ActivityFlags.GrantWriteUriPermission);
+      activity.StartActivityForResult(treeIntent, RequestCodeSelectContainingFolder);
+    }
+
+    public static void HandleSelectContainingFolderResult(Activity activity, Android.Net.Uri documentUri,
+        Result resultCode, Intent data)
     {
       if (resultCode != Result.Ok)
         return;
@@ -866,8 +894,8 @@ namespace keepass2android
             .Any(p => data.Data.Equals(p.Uri));
         activity.ContentResolver.TakePersistableUriPermission(data.Data, takeFlags);
         Kp2aLog.Log("Took persistable permission for folder " + data.Data);
-        if ((_documentUriForPendingTreeAccess != null)
-            && (!TreeDocumentAccess.HasCoveringTreePermission(activity.ContentResolver, _documentUriForPendingTreeAccess)))
+        if ((documentUri != null)
+            && (!TreeDocumentAccess.HasCoveringTreePermission(activity.ContentResolver, documentUri)))
         {
           if (!alreadyPersisted)
           {
@@ -888,7 +916,7 @@ namespace keepass2android
     {
       if (requestCode == RequestCodeSelectContainingFolder)
       {
-        HandleSelectContainingFolderResult(activity, resultCode, data);
+        HandleSelectContainingFolderResult(activity, _documentUriForPendingTreeAccess, resultCode, data);
         return true;
       }
 

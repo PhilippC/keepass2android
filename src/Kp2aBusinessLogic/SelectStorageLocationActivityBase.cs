@@ -137,7 +137,7 @@ namespace keepass2android
             {
               IoUtil.TryTakePersistablePermissions(this.ContentResolver, data.Data);
 
-              IocSelected(IOConnectionInfo.FromPath(data.DataString), requestCode);
+              OnContentDocumentSelected(data.Data, requestCode);
 
             }
             else
@@ -159,6 +159,15 @@ namespace keepass2android
 
 
 
+    }
+
+    /// <summary>
+    /// Called after the user selected a document with the system file picker. Overrides may interact with the user
+    /// first, but must call the base method to continue with the selection.
+    /// </summary>
+    protected virtual void OnContentDocumentSelected(Android.Net.Uri documentUri, int requestCode)
+    {
+      IocSelected(IOConnectionInfo.FromPath(documentUri.ToString()), requestCode);
     }
 
     protected abstract void StartFileChooser(string path, int requestCode, bool isForSave);

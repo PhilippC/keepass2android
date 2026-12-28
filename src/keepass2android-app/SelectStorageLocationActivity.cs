@@ -33,6 +33,15 @@ namespace keepass2android
     private ActivityDesign _design;
 
     private const string BundleKeySelectedIoc = "BundleKeySelectedIoc";
+    private const string BundleKeyPendingDocumentUri = "BundleKeyPendingDocumentUri";
+    private const string BundleKeyPendingRequestCode = "BundleKeyPendingRequestCode";
+    private const string BundleKeyFolderPickerOpen = "BundleKeyFolderPickerOpen";
+
+    //document which was selected but is not processed yet because we are asking for access to its folder
+    private Android.Net.Uri _pendingDocumentUri;
+    private int _pendingRequestCode;
+    private bool _folderPickerOpen;
+    private Dialog _treeAccessDialog;
 
 
     public const string ExtraKeyWritableRequirements = "EXTRA_KEY_WRITABLE_REQUIREMENTS";
@@ -71,6 +80,17 @@ namespace keepass2android
         if (selectedIocString != null)
           _selectedIoc = IOConnectionInfo.UnserializeFromString(selectedIocString);
         isRecreated = true;
+
+        var pendingUri = bundle.GetString(BundleKeyPendingDocumentUri, null);
+        if (pendingUri != null)
+        {
+          _pendingDocumentUri = Android.Net.Uri.Parse(pendingUri);
+          _pendingRequestCode = bundle.GetInt(BundleKeyPendingRequestCode);
+          _folderPickerOpen = bundle.GetBoolean(BundleKeyFolderPickerOpen);
+          //the dialog is gone after re-creation. If the folder picker is open, we wait for its result instead.
+          if (!_folderPickerOpen)
+            ShowTreeAccessDialog();
+        }
       }
 
       //todo: handle orientation change while dialog is shown
@@ -84,6 +104,53 @@ namespace keepass2android
     }
 
     protected Bundle State { get; set; }
+
+    protected override void OnContentDocumentSelected(Android.Net.Uri documentUri, int requestCode)
+    {
+      if (!FileSelectHelper.IsTreeAccessOfferNeeded(this, documentUri))
+      {
+        base.OnContentDocumentSelected(documentUri, requestCode);
+        return;
+      }
+      _pendingDocumentUri = documentUri;
+      _pendingRequestCode = requestCode;
+      ShowTreeAccessDialog();
+    }
+
+    private void ShowTreeAccessDialog()
+    {
+      _treeAccessDialog = FileSelectHelper.ShowTreeAccessOffer(this, _pendingDocumentUri,
+          onGrant: () =>
+          {
+            _folderPickerOpen = true;
+            try
+            {
+              FileSelectHelper.LaunchContainingFolderPicker(this);
+            }
+            catch (ActivityNotFoundException e)
+            {
+              Kp2aLog.Log(e.ToString());
+              ContinueWithPendingDocument();
+            }
+          },
+          onNotNow: ContinueWithPendingDocument,
+          onCancel: ContinueWithPendingDocument);
+    }
+
+    private void ContinueWithPendingDocument()
+    {
+      var documentUri = _pendingDocumentUri;
+      _pendingDocumentUri = null;
+      _folderPickerOpen = false;
+      if (documentUri != null)
+        base.OnContentDocumentSelected(documentUri, _pendingRequestCode);
+    }
+
+    protected override void OnDestroy()
+    {
+      _treeAccessDialog?.Dismiss();
+      base.OnDestroy();
+    }
 
     protected override void ShowErrorToast(string text)
     {
@@ -147,6 +214,15 @@ namespace keepass2android
       outState.PutAll(State);
       if (_selectedIoc != null)
         outState.PutString(BundleKeySelectedIoc, IOConnectionInfo.SerializeToString(_selectedIoc));
+      //outState may contain entries of an earlier selection, which were copied from State
+      if (_pendingDocumentUri == null)
+        outState.Remove(BundleKeyPendingDocumentUri);
+      else
+      {
+        outState.PutString(BundleKeyPendingDocumentUri, _pendingDocumentUri.ToString());
+        outState.PutInt(BundleKeyPendingRequestCode, _pendingRequestCode);
+        outState.PutBoolean(BundleKeyFolderPickerOpen, _folderPickerOpen);
+      }
     }
 
     protected override void OnResume()
@@ -228,6 +304,13 @@ namespace keepass2android
     protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
     {
       Kp2aLog.Log("onAR");
+      if (requestCode == FileSelectHelper.RequestCodeSelectContainingFolder)
+      {
+        FileSelectHelper.HandleSelectContainingFolderResult(this, _pendingDocumentUri, resultCode, data);
+        //continue with the selected file, also if the user did not grant folder access
+        ContinueWithPendingDocument();
+        return;
+      }
       base.OnActivityResult(requestCode, resultCode, data);
     }
 
