@@ -665,6 +665,7 @@ namespace keepass2android
       }
 
       base.OnCreate(savedInstanceState);
+      FileSelectHelper.RestorePendingTreeAccess(savedInstanceState);
       PredictiveBack.Register(this, HandlePredictiveBackPressed);
 
       AppTask = AppTask.GetTaskInOnCreate(savedInstanceState, Intent);
@@ -1366,6 +1367,7 @@ namespace keepass2android
     {
       base.OnSaveInstanceState(outState);
       AppTask.ToBundle(outState);
+      FileSelectHelper.SavePendingTreeAccess(outState);
     }
 
     public override void OnBackPressed()

@@ -147,14 +147,22 @@ namespace keepass2android.Io
         string treeAuthority = persistedUri.Authority;
         if ((documentAuthority == null) || (!documentAuthority.Equals(treeAuthority, StringComparison.OrdinalIgnoreCase)))
           continue;
-        if (documentId.Equals(treeDocumentId, StringComparison.Ordinal)
-            || documentId.StartsWith(treeDocumentId + "/", StringComparison.Ordinal))
+        if (IsSameOrDescendant(treeDocumentId, documentId))
         {
           treeUri = persistedUri;
           return true;
         }
       }
       return false;
+    }
+
+    private static bool IsSameOrDescendant(string treeDocumentId, string documentId)
+    {
+      if (documentId.Equals(treeDocumentId, StringComparison.Ordinal))
+        return true;
+      //the id of a storage root ends with a colon (e.g. "primary:"), its children follow without a slash ("primary:Sync/db.kdbx")
+      string childPrefix = treeDocumentId.EndsWith(":", StringComparison.Ordinal) ? treeDocumentId : treeDocumentId + "/";
+      return documentId.StartsWith(childPrefix, StringComparison.Ordinal);
     }
   }
 
@@ -508,7 +516,14 @@ namespace keepass2android.Io
         Android.Net.Uri treeResolvedUri = TreeDocumentAccess.TryResolveThroughTree(_ctx.ContentResolver, uri);
         if (treeResolvedUri == null)
           throw new DocumentAccessRevokedException(e.Message, e);
-        WriteTo(treeResolvedUri);
+        try
+        {
+          WriteTo(treeResolvedUri);
+        }
+        catch (Exception treeException) when (TreeDocumentAccess.IsAccessFailure(treeException))
+        {
+          throw new DocumentAccessRevokedException(treeException.Message, treeException);
+        }
       }
     }
 

@@ -75,12 +75,15 @@ namespace keepass2android
 
       if (_keyfileFilename != null)
         outState.PutString(KeyfilefilenameBundleKey, _keyfileFilename);
+
+      FileSelectHelper.SavePendingTreeAccess(outState);
     }
 
     protected override void OnCreate(Bundle bundle)
     {
       _design.ApplyTheme();
       base.OnCreate(bundle);
+      FileSelectHelper.RestorePendingTreeAccess(bundle);
 
 
       SupportActionBar.SetDisplayHomeAsUpEnabled(true);

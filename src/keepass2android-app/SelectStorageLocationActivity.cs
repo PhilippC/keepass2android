@@ -123,15 +123,8 @@ namespace keepass2android
           onGrant: () =>
           {
             _folderPickerOpen = true;
-            try
-            {
-              FileSelectHelper.LaunchContainingFolderPicker(this);
-            }
-            catch (ActivityNotFoundException e)
-            {
-              Kp2aLog.Log(e.ToString());
+            if (!FileSelectHelper.LaunchContainingFolderPicker(this, _pendingDocumentUri))
               ContinueWithPendingDocument();
-            }
           },
           onNotNow: ContinueWithPendingDocument,
           onCancel: ContinueWithPendingDocument);

@@ -66,7 +66,22 @@ namespace keepass2android
     public const int RequestCodeSelectContainingFolder = 28731;
     //the document selected before launching the folder picker, used to check whether the granted folder covers it.
     //static because the helper may be re-created while the system picker is active.
+    //Activities using HandleActivityResult must save and restore it, so that it also survives if the process is killed.
     private static Android.Net.Uri _documentUriForPendingTreeAccess;
+    private const string BundleKeyDocumentUriForPendingTreeAccess = "DocumentUriForPendingTreeAccess";
+
+    public static void SavePendingTreeAccess(Bundle outState)
+    {
+      if (_documentUriForPendingTreeAccess != null)
+        outState.PutString(BundleKeyDocumentUriForPendingTreeAccess, _documentUriForPendingTreeAccess.ToString());
+    }
+
+    public static void RestorePendingTreeAccess(Bundle savedInstanceState)
+    {
+      string documentUri = savedInstanceState?.GetString(BundleKeyDocumentUriForPendingTreeAccess, null);
+      if ((documentUri != null) && (_documentUriForPendingTreeAccess == null))
+        _documentUriForPendingTreeAccess = Android.Net.Uri.Parse(documentUri);
+    }
 
     private const int SftpModeSpinnerPasswd = 0;
     private const int SftpModeSpinnerPubKey = 1;
@@ -815,7 +830,8 @@ namespace keepass2android
       ShowTreeAccessOffer(activity, documentUri, () =>
       {
         _documentUriForPendingTreeAccess = documentUri;
-        LaunchContainingFolderPicker(activity);
+        if (!LaunchContainingFolderPicker(activity, documentUri))
+          _documentUriForPendingTreeAccess = null;
       });
     }
 
@@ -872,11 +888,24 @@ namespace keepass2android
       return dialog;
     }
 
-    public static void LaunchContainingFolderPicker(Activity activity)
+    /** Lets the user select the folder containing the document. Returns false if no folder picker is available. */
+    public static bool LaunchContainingFolderPicker(Activity activity, Android.Net.Uri documentUri)
     {
       Intent treeIntent = new Intent(Intent.ActionOpenDocumentTree);
       treeIntent.AddFlags(ActivityFlags.GrantReadUriPermission | ActivityFlags.GrantWriteUriPermission);
-      activity.StartActivityForResult(treeIntent, RequestCodeSelectContainingFolder);
+      //for a file, the picker tries to start in the folder containing it
+      if ((int)Build.VERSION.SdkInt >= 26)
+        treeIntent.PutExtra(Android.Provider.DocumentsContract.ExtraInitialUri, documentUri);
+      try
+      {
+        activity.StartActivityForResult(treeIntent, RequestCodeSelectContainingFolder);
+        return true;
+      }
+      catch (ActivityNotFoundException e)
+      {
+        Kp2aLog.Log(e.ToString());
+        return false;
+      }
     }
 
     public static void HandleSelectContainingFolderResult(Activity activity, Android.Net.Uri documentUri,
@@ -886,6 +915,12 @@ namespace keepass2android
         return;
       if ((data == null) || (data.Data == null))
         return;
+      if (documentUri == null)
+      {
+        //we can't check whether the folder contains the file, so don't keep a permission for it
+        Kp2aLog.Log("Ignoring folder " + data.Data + " because the selected file is unknown");
+        return;
+      }
       try
       {
         var takeFlags = ActivityFlags.GrantReadUriPermission | ActivityFlags.GrantWriteUriPermission;
@@ -894,8 +929,7 @@ namespace keepass2android
             .Any(p => data.Data.Equals(p.Uri));
         activity.ContentResolver.TakePersistableUriPermission(data.Data, takeFlags);
         Kp2aLog.Log("Took persistable permission for folder " + data.Data);
-        if ((documentUri != null)
-            && (!TreeDocumentAccess.HasCoveringTreePermission(activity.ContentResolver, documentUri)))
+        if (!TreeDocumentAccess.HasCoveringTreePermission(activity.ContentResolver, documentUri))
         {
           if (!alreadyPersisted)
           {
@@ -916,7 +950,9 @@ namespace keepass2android
     {
       if (requestCode == RequestCodeSelectContainingFolder)
       {
-        HandleSelectContainingFolderResult(activity, _documentUriForPendingTreeAccess, resultCode, data);
+        var documentUri = _documentUriForPendingTreeAccess;
+        _documentUriForPendingTreeAccess = null;
+        HandleSelectContainingFolderResult(activity, documentUri, resultCode, data);
         return true;
       }
 
