@@ -1302,10 +1302,36 @@ Initial public release
   <string name="pref_enable_periodic_background_sync_summary">Αν ενεργοποιηθεί, η εφαρμογή θα συγχρονίζει περιοδικά τις ξεκλείδωτες βάσεις δεδομένων. Αυτό σέβεται τις ρυθμίσεις σύνδεσης δικτύου από πάνω.</string>
   <string name="pref_periodic_background_sync_interval_title">Χρονικό διάστημα για περιοδικό συγχρονισμό στο παρασκήνιο</string>
   <string name="pref_periodic_background_sync_interval_summary">Ορίστε το διάστημα για συγχρονισμό στο παρασκήνιο σε λεπτά.</string>
+  <string name="open_app_name">Άνοιγμα %1$s</string>
+  <string name="manage_credentials"></string>
   <!-- Passkey Settings Screen -->
+  <string name="pref_passkeys_screen_summary"></string>
+  <string name="pref_passkeys_backup_category_title">Συγχρονισμός &amp; αντίγραφο ασφαλείας</string>
+  <string name="pref_passkeys_uv_category_title">Επαλήθευση χρήστη</string>
+  <string name="passkeys_uv_setting_change_subtitle">Επιβεβαιώστε την ταυτότητά σας για να αλλάξετε αυτή τη ρύθμιση.</string>
   <!-- Passkey Backup Settings -->
+  <string name="passkeys_backup_eligibility_title">Επιτρέπεται ο συγχρονισμός των κλειδιών πρόσβασης</string>
   <!-- Passkey User Verification -->
   <!-- Passkey trusted (privileged) browsers -->
   <string name="passkey_provider_enable">Άνοιγμα ρυθμίσεων</string>
+  <string name="chrome_autofill_hint_title">Χρήση του Keepass2Android στο Chrome</string>
+  <string name="chrome_autofill_hint">Το Chrome έχει οριστεί να συμπληρώνει τους κωδικούς πρόσβασης με τον Google Password Manager. Για να χρησιμοποιήσετε το Keepass2Android στο Chrome, ανοίξτε τις ρυθμίσεις του Chrome και επιλέξτε \"Αυτόματη συμπλήρωση χρησιμοποιώντας άλλη υπηρεσία\".</string>
+  <string name="chrome_autofill_open_settings">Άνοιγμα ρυθμίσεων του Chrome</string>
+  <string name="passkeys_privileged_apps_title">Έμπιστα προγράμματα περιήγησης</string>
+  <string name="passkeys_privileged_apps_summary">Προγράμματα περιήγησης που μπορεί να χρησιμοποιούν κλειδιά πρόσβασης για ιστοσελίδες, εκτός από την ενσωματωμένη λίστα γνωστών προγραμμάτων περιήγησης. Επιλέξτε μόνο προγράμματα περιήγησης που εμπιστεύεστε: ένα αξιόπιστο πρόγραμμα περιήγησης μπορεί να χρησιμοποιήσει τα κλειδιά πρόσβασής σας για οποιαδήποτε ιστοσελίδα.</string>
+  <string name="passkeys_privileged_apps_none">Δεν υπάρχουν εγκατεστημένα προγράμματα περιήγησης που δεν είναι ήδη στην ενσωματωμένη λίστα.</string>
+  <string name="passkeys_privileged_apps_not_installed">%1$s (δεν έχει εγκατασταθεί)</string>
+  <string name="passkey_unknown_browser_title">Άγνωστο πρόγραμμα περιήγησης</string>
+  <string name="passkey_unknown_browser_add">Έμπιστο πρόγραμμα περιήγησης</string>
+  <string name="passkey_request_interrupted">Το αίτημα διακόπηκε. Παρακαλώ δοκιμάστε ξανά.</string>
+  <string name="passkey_create_failed">Δεν ήταν δυνατή η καταχώριση του κλειδιού πρόσβασης. Η εγγραφή αποθηκεύτηκε στη βάση δεδομένων, αλλά δεν θα λειτουργεί. Μπορείτε να τη διαγράψετε.</string>
+  <string name="passkey_user_verification_unavailable">Αυτή η ιστοσελίδα απαιτεί επαλήθευση χρήστη. Ρυθμίστε ένα κλείδωμα οθόνης για να χρησιμοποιήσετε το κλειδί πρόσβασής σας.</string>
+  <string name="credential_provider_no_match_open_database">Δεν υπάρχει κατάλληλο κλειδί πρόσβασης. Άνοιγμα άλλης βάσης δεδομένων</string>
+  <string name="passkey_group_not_searchable">Το κλειδί πρόσβασης αποθηκεύτηκε στην ομάδα \"%1$s\", όπου η αναζήτηση είναι απενεργοποιημένη. Το %2$s δεν θα το προσφέρει για σύνδεση, μέχρι να το μετακινήσετε σε άλλη ομάδα.</string>
+  <string name="passkey_already_registered">Ένα κλειδί πρόσβασης για αυτόν τον λογαριασμό είναι ήδη αποθηκευμένο στο %1$s.</string>
+  <string name="credential_provider_entry_not_found">Η εγγραφή δεν βρέθηκε. Ξεκλειδώστε τη βάση δεδομένων που την περιέχει και προσπαθήστε ξανά.</string>
+  <string name="passkey_app_not_linked">Το %1$s δεν επιτρέπεται να χρησιμοποιεί κλειδιά πρόσβασης για το %2$s: η ιστοσελίδα δεν αναφέρει αυτή την εφαρμογή ως μία από τις εφαρμογές της.</string>
+  <string name="passkey_app_unverified_title">Δεν ήταν δυνατή η επαλήθευση της εφαρμογής</string>
+  <string name="passkey_app_unverified_message">Το Keepass2Android δεν μπόρεσε να ελέγξει αν επιτρέπεται η χρήση %1$s (%2$s) για το %3$s, επειδή η λίστα εφαρμογών της ιστοσελίδας δεν μπόρεσε να φορτωθεί.\n\nΣυνεχίστε μόνο αν εμπιστεύεστε αυτήν την εφαρμογή. Θα γίνει ξανά έλεγχος την επόμενη φορά.</string>
   <string name="passkey_app_unverified_continue">Συνέχεια</string>
 </resources>
