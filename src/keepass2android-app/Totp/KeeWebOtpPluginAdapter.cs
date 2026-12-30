@@ -44,8 +44,8 @@ namespace keepass2android
         Uri myUri = new Uri(data);
         var parsedQuery = HttpUtility.ParseQueryString(myUri.Query);
         res.TotpSeed = parsedQuery.Get("secret");
-        res.Length = parsedQuery.Get("digits");
-        res.Duration = parsedQuery.Get("period");
+        res.Length = GetPositiveNumberOrDefault(parsedQuery.Get("digits"), "6");
+        res.Duration = GetPositiveNumberOrDefault(parsedQuery.Get("period"), "30");
         res.Encoder = parsedQuery.Get("encoder");
         string algo = parsedQuery.Get("algorithm");
         if (algo == "SHA512")
@@ -55,10 +55,6 @@ namespace keepass2android
 
 
         //set defaults according to https://github.com/google/google-authenticator/wiki/Key-Uri-Format
-        if (res.Length == null)
-          res.Length = "6";
-        if (res.Duration == null)
-          res.Duration = "30";
         if (res.Encoder == null)
           res.Encoder = TotpData.EncoderRfc6238;
       }
@@ -69,6 +65,14 @@ namespace keepass2android
 
       res.IsTotpEntry = true;
       return res;
+    }
+
+    /// <summary>
+    /// Falls back to the default if the value is missing, empty or not a positive number.
+    /// </summary>
+    private static string GetPositiveNumberOrDefault(string value, string defaultValue)
+    {
+      return short.TryParse(value, out short number) && number > 0 ? number.ToString() : defaultValue;
     }
   }
 }
