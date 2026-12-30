@@ -106,6 +106,7 @@ Der Android Robot wird genutzt und wurde modifiziert basierend auf Arbeiten, die
   <string name="fingerprint_success">Biometrische Authentifizierung erfolgreich</string>
   <string name="fingerprint_os_error">Biometrische Entsperrung erfordert Android 6.0 oder höher.</string>
   <string name="fingerprint_hardware_error">Keine biometrische Hardware erkannt.</string>
+  <string name="fingerprint_weak_only">Auf diesem Gerät ist kein biometrischer Wert vorhanden, der derzeit als stark gilt (Class 3). Biometrische Entsperrung erfordert eine starke Biometrie. Schwache Biometrie, wie z. B. Kamera-basiertes entsperren via Gesicht, können nicht verwendet werden.</string>
   <string name="fingerprint_no_enrolled">Es wurde keine biometrische Authentifizierung auf diesem Gerät konfiguriert. Bitte zuerst zu den Systemeinstellungen gehen.</string>
   <string name="disable_fingerprint_unlock">Biometrisches Entsperren deaktivieren</string>
   <string name="enable_fingerprint_unlock">Komplettes biometrisches Entsperren aktivieren</string>
@@ -113,6 +114,7 @@ Der Android Robot wird genutzt und wurde modifiziert basierend auf Arbeiten, die
   <string name="password_based_quick_unlock_not_available">Passwort-basiertes QuickUnlock nicht verfügbar</string>
   <string name="password_based_quick_unlock_not_available_text">QuickUnlock mit einem Teil des Passworts wird blockiert, da die Bildschirmsperre auf deinem Gerät nicht aktiviert ist. Dieses Verhalten schützt dich, wenn jemand gesehen hat, wie du den QuickUnlock-Schlüssel eingegeben hast.</string>
   <string name="fingerprint_unlock_failed">Biometrisches Entsperren fehlgeschlagen. Entschlüsselungsschlüssel wurde vom Android-System für ungültig erklärt. Das kommt üblicherweise vor, wenn die Biometrische Authentifizierung oder die Sicherheitseinstellungen geändert wurden. </string>
+  <string name="fingerprint_key_unavailable">Biometrische Entsperrung wurde deaktiviert: Der dafür gespeicherte Schlüssel ist nicht mehr verfügbar. Dies kann passieren, nachdem ein Gerät geändert oder aus einem Backup wiederhergestellt wurde, oder wenn ein Fingerabdruck hinzugefügt oder Sicherheitseinstellungen geändert wurden. </string>
   <string name="fingerprint_disabled_wrong_masterkey">Entsperren der Datenbank fehlgeschlagen: Ungültiger zusammengesetzter Schlüssel. Biometrisches Entsperren wurde deaktiviert, da das gespeicherte Hauptpasswort nicht länger gültig ist.</string>
   <string name="fingerprint_reenable">Bitte Biometrisches Entsperren für das neue Hauptpasswort erneut aktivieren.</string>
   <string name="fingerprint_reenable2">Bitte mit Passwort entsperren und anschließend in den Datenbankeinstellungen das Biometrische Entsperren erneut aktivieren.</string>
@@ -193,6 +195,8 @@ Der Android Robot wird genutzt und wurde modifiziert basierend auf Arbeiten, die
   <string name="maskpass_summary">Kennwörter standardmäßig ausgeblendet</string>
   <string name="masktotp_title">TOTP-Feld verdecken</string>
   <string name="masktotp_summary">TOTP-Feld standardmäßig ausblenden</string>
+  <string name="masknotes_title">maskiere Notizfeld</string>
+  <string name="masknotes_summary">Notizfeld standardmäßig ausblenden</string>
   <string name="NoAutofillDisabling_title">Keine Option, um Autofill zu deaktivieren</string>
   <string name="NoAutofillDisabling_summary">Wenn aktiviert, wird die App die Option zum Abschalten von Autofill für bestimmte Einträge nicht angezeigt.
  </string>
@@ -480,6 +484,17 @@ Der Android Robot wird genutzt und wurde modifiziert basierend auf Arbeiten, die
   <string name="AskOverwriteBinary_yes">Überschreiben</string>
   <string name="AskOverwriteBinary_no">Umbenennen</string>
   <string name="AttachFailed">Fehler beim Hinzufügen des Anhangs.</string>
+  <string name="shared_file_title">Freigegebene Datei</string>
+  <string name="shared_file_message">Was möchtest du mit %1$s machen?</string>
+  <string name="shared_file_not_a_database">Diese Datei sieht nicht wie eine KeePass Datenbank aus.</string>
+  <string name="shared_file_open_as_database">Öffne eine Datenbank</string>
+  <string name="shared_file_attach_to_entry">An Eintrag anhängen</string>
+  <string name="attach_file_info">Öffne einen vorhandenen Eintrag oder füge einen neuen Eintrag zum Anhängen von \"%1$s \" hinzu.</string>
+  <string name="attach_file_dialog_title">Datei anhängen</string>
+  <string name="attach_file_button">Anhängen</string>
+  <string name="attach_file_name_hint">Name des Anhangs</string>
+  <string name="attach_file_name_exists">Ein Anhang mit diesem Namen existiert bereits.</string>
+  <string name="attach_file_done"> %1$s an %2$s angehängt.</string>
   <string name="RecycleBin">Papierkorb</string>
   <string name="AskDeletePermanentlyEntry">Soll dieser Eintrag endgültig gelöscht werden? Nein drücken, um ihn in den Papierkorb zu verschieben.</string>
   <string name="AskDeletePermanentlyGroup">Soll diese Gruppe endgültig gelöscht werden? Drücke nein, um sie in den Papierkorb zu verschieben.</string>
@@ -795,6 +810,20 @@ Anbei einige Tipps, die bei der Diagnose des Problems helfen können:\n
   <string name="webdav_chunked_upload_size_summary">Größe der Chunks beim Hochladen auf WebDav-Server in Bytes.</string>
   <string name="cleartextTrafficPermitted_title">Klartext-Netzwerkverkehr in WebDav erlauben</string>
   <string name="cleartextTrafficPermitted_summary">HTTP-Verbindungen sind nicht sicher. Diese Option nur aktivieren, wenn weitere Sicherheitsmaßnahmen vorhanden sind.</string>
+  <string-array name="ChangeLog_1_17_net">
+    <item>Sftp: Versuch eine Verbindung zu jeder aufgelösten Adresse einer Domäne herzustellen</item>
+    <item>Hashcash implementiert, damit die Mega Integration wieder funktioniert</item>
+  </string-array>
+  <string-array name="ChangeLog_1_17">
+    <item>Verbesserte Fortschrittsindikatoren während der Hintergrundsynchronisation.</item>
+    <item>Bugfix für Tastaturlayout auf einigen Geräten</item>
+    <item>HTTPs-Präfix zu URLs in Passkey-Einträgen hinzufügen</item>
+    <item>Erlaube die Maskierung des Notizfeldes (siehe Einstellungen)</item>
+    <item>Schnelles Scrollen in der Gruppenansicht aktiviert</item>
+    <item>Verbesserte Fehlermeldungen für biometrische Entsperrfehler</item>
+    <item>Unterstützung für stärkere Verschlüsselungsmethoden mit Passkeys hinzugefügt</item>
+    <item>Unterstützung für MaterialYou Farben hinzugefügt</item>
+  </string-array>
   <string-array name="ChangeLog_1_16">
     <item>Unterstützung für Passkeys (Android 14 und höher) wurde hinzugefügt 🎉. Um loszulegen, öffne Einstellungen – Anwendung – Passkey-Einstellungen.</item>
     <item>Umstellung auf die Google Play-Abrechnung für Spenden (für auf Google Play veröffentlichte Varianten), wie von Google gefordert</item>
@@ -1206,6 +1235,8 @@ Erstes öffentliches Release</string>
     <item>Systemeinstellungen</item>
   </string-array>
   <string name="design_title">Design</string>
+  <string name="use_dynamic_colors_title">MaterialYou Farben verwenden</string>
+  <string name="use_dynamic_colors_summary">Verwende die Farben Ihres Hintergrunds</string>
   <string-array name="ftp_encryption_modes">
     <item>Keine Verschlüsselung (FTP)</item>
     <item>Implizite Verschlüsselung (FTP über TLS, FTPS)</item>

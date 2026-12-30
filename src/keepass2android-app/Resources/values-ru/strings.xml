@@ -813,6 +813,20 @@
   <string name="webdav_chunked_upload_size_summary">Размер части (чанков) при загрузке на серверы WebDav в байтах.</string>
   <string name="cleartextTrafficPermitted_title">Разрешить текстовый сетевой трафик в WebDav</string>
   <string name="cleartextTrafficPermitted_summary">HTTP-соединения небезопасны. Включите эту опцию, только если у вас есть другие меры безопасности.</string>
+  <string-array name="ChangeLog_1_17_net">
+    <item>SFTP: попытка подключения к каждому из разрешённых адресов домена</item>
+    <item>Внедрён hashcash, чтобы восстановить работу интеграции с Mega</item>
+  </string-array>
+  <string-array name="ChangeLog_1_17">
+    <item>Улучшенные индикаторы хода выполнения во время фоновой синхронизации.</item>
+    <item>Исправление ошибки, связанной с раскладкой клавиатуры на некоторых устройствах</item>
+    <item>Добавьте префикс «https://» к URL-адресам в записях ключей доступа (passkeys)</item>
+    <item>Позволяет скрыть поле для заметок (см. настройки)</item>
+    <item>Включена быстрая прокрутка в режиме просмотра групп</item>
+    <item>Улучшенные сообщения об ошибках при разблокировке с помощью биометрии</item>
+    <item>Добавлена ​​поддержка более надежных методов шифрования с использованием ключей доступа (passkeys)</item>
+    <item>Добавлена поддержка цветов Material You</item>
+  </string-array>
   <string-array name="ChangeLog_1_16">
     <item>Добавлена поддержка паролей (Android 14 и выше) 🎉. Чтобы начать, откройте Настройки - Приложение - Настройки ключа доступа.</item>
     <item>Переключено на платеж Google Play для пожертвований (для вариантов опубликованных в Google Play), по запросу Google</item>
@@ -1220,6 +1234,8 @@
     <item>Системные настройки</item>
   </string-array>
   <string name="design_title">Дизайн</string>
+  <string name="use_dynamic_colors_title">Используйте цвета Material You</string>
+  <string name="use_dynamic_colors_summary">Используйте цвета ваших обоев</string>
   <string-array name="ftp_encryption_modes">
     <item>Без шифрования (FTP)</item>
     <item>Неявное шифрование (FTP через TLS, FTPS)</item>

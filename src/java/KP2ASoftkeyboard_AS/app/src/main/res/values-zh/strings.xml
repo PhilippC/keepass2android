@@ -51,28 +51,28 @@
     <!-- Dialog title for auto complete choices -->
     <string name="auto_complete_dialog_title">自动补全</string>
     <!-- Option to enable text prediction in landscape -->
-    <string name="prediction_landscape">增大填写文字</string>
+    <string name="prediction_landscape">增大文本框大小</string>
     <!-- Description for text prediction -->
     <string name="prediction_landscape_summary">横屏隐藏输入建议</string>
     <!-- Option to enable auto capitalization of sentences -->
     <string name="auto_cap">自动首字母大写</string>
     <!-- Description for auto cap -->
-    <string name="auto_cap_summary">将句首的首字母大写</string>
+    <string name="auto_cap_summary">将句首字母大写</string>
     <!-- Option to enable auto punctuate -->
     <string name="auto_punctuate">自动加标点符号</string>
     <!-- Description for auto punctuate -->
     <!-- Option to enable quick fixes -->
-    <string name="quick_fixes">智能匹配标点符号</string>
+    <string name="quick_fixes">快速修正</string>
     <!-- Description for quick fixes -->
     <string name="quick_fixes_summary">自动纠正常见书写错误</string>
     <!-- Option to enable showing suggestions -->
     <string name="show_suggestions">显示输入建议</string>
     <!-- Description for show suggestions -->
-    <string name="show_suggestions_summary">输入时提示输入建议</string>
+    <string name="show_suggestions_summary">输入时显示建议字词</string>
     <!-- Option to enable auto completion -->
     <string name="auto_complete">自动补全</string>
     <!-- Description for auto completion -->
-    <string name="auto_complete_summary">自动插入符号空格至高亮文字</string>
+    <string name="auto_complete_summary">按空格键和标点符号时自动插入高亮显示的词</string>
     <!-- Option to show/hide the settings key -->
     <string name="prefs_settings_key">显示设置按钮</string>
     <!-- Array of the settings key mode values -->
@@ -104,7 +104,7 @@
     <!-- Indicates that a word has been added to the dictionary -->
     <string name="added_word"><xliff:g id="word">%s</xliff:g> : 已保存</string>
     <!-- Tip to long press on keys -->
-    <string name="tip_long_press">长按按键显示音标 (ø, ö, etc.)</string>
+    <string name="tip_long_press">长按按键显示重音符号（ø、ö 等）</string>
     <!-- Tip to dismiss keyboard -->
     <string name="tip_dismiss">随时按返回键 \u21B6  来关闭键盘</string>
     <!-- Tip to press ?123 to access numbers and symbols -->
@@ -119,14 +119,13 @@
     <!-- Tutorial tip 1 - The keyboard opens any time you touch a text field -->
     <string name="tip_to_open_keyboard"><b>只要触摸文本框时就显示键盘</b></string>
     <!-- Tutorial tip 2 - Touch and hold a key to view accents (examples) -->
-    <string name="tip_to_view_accents"><b>长按按键查看音标\n(ø, oIndivid, ox, ox, ox, ox, 等)</b>
-    </string>
+    <string name="tip_to_view_accents"><b>长按按键查看重音符号\n（ø、ö、ô、ó 等）</b></string>
     <!-- Tutorial tip 3 - How to switch to number/symbol keyboard -->
     <string name="tip_to_open_symbols"><b>触摸此键可切换到数字和符号键盘</b></string>
     <!-- Tutorial tip 4 - How to switch back to alphabet keyboard -->
     <string name="tip_to_close_symbols"><b>再次触摸此按键返回字母键盘</b></string>
     <!-- Tutorial tip 5 - How to launch keyboard settings -->
-    <string name="tip_to_launch_settings"><b>触摸 &amp; 按住此键以更改键盘设置，比如自动完成</b></string>
+    <string name="tip_to_launch_settings"><b>轻触并按住此键以更改键盘设置，例如自动补全</b></string>
     <!-- Tutorial tip 6 - Done with the tutorial -->
     <string name="tip_to_start_typing"><b>快试试吧！</b></string>
     <!-- Label for soft enter key when it performs GO action.  Must be short to fit on key! -->
@@ -161,7 +160,7 @@
     <string name="voice_warning_how_to_turn_off">如要关闭语音输入，请转到键盘设置。</string>
     <!-- Message to show when user clicks the swiping hint (which says
         "Swipe across keyboard to speak"). Also shown when enabling settings. -->
-    <string name="voice_hint_dialog_message">如要使用语音输入，请按下麦克风按钮或在屏幕上滑动您的手指。</string>
+    <string name="voice_hint_dialog_message">如要使用语音输入，请按下麦克风按钮或在屏幕键盘上滑动手指。</string>
     <!-- Short message to tell the user the system is ready for them to speak. -->
     <string name="voice_listening">请开始说话</string>
     <!-- Short message shown after the user finishes speaking. -->
@@ -177,18 +176,18 @@
     <!-- Short message shown for an audio error. -->
     <string name="voice_audio_error">音频问题导致错误</string>
     <!-- Short message shown for an error with the voice server. -->
-    <string name="voice_server_error">服务端错误</string>
+    <string name="voice_server_error">服务器错误</string>
     <!-- Short message shown when no speech is heard. -->
-    <string name="voice_speech_timeout">没有听到你说什么</string>
+    <string name="voice_speech_timeout">未检测到语音</string>
     <!-- Short message shown when the server couldn't parse any speech. -->
     <string name="voice_no_match">无法识别当前语音</string>
     <!-- Short message shown when the user initiates voice and voice
 	search is not installed. -->
     <string name="voice_not_installed">未安装语音搜索</string>
     <!-- Short hint shown in candidate view to explain voice input. -->
-    <string name="voice_swipe_hint"><b>提示：</b> 滑动键盘说话。</string>
+    <string name="voice_swipe_hint"><b>提示：</b>在键盘上滑动即可说话</string>
     <!-- Short hint shown in candidate view to explain that user can speak punctuation. -->
-    <string name="voice_punctuation_hint"><b>提示：</b> 下一次，请试着说“句号”“逗号”“问号”等标点符号。</string>
+    <string name="voice_punctuation_hint"><b>提示：</b>下次可以尝试说出标点符号，如“句号”、“逗号”或“问号”。</string>
     <!-- Label on button to stop recognition. Must be short to fit on button. -->
     <string name="cancel">取消</string>
     <!-- Label on button when an error occurs -->
@@ -216,13 +215,13 @@
     <string name="auto_submit_summary">搜索或前往下一个字段时自动按回车键。</string>
     <!-- IME Tutorial screen (ROMAN) -->
     <!-- appears above image showing the user to click on a TextView to show the IME -->
-    <string name="open_the_keyboard"><font size="17"><b>打开键盘\n</b></font><font size="3">\n</font>触摸任何文本字段。</string>
+    <string name="open_the_keyboard"><font size="17"><b>打开键盘\n</b></font><font size="3">\n</font>轻触任意文本框。</string>
     <!-- appears above the image showing the back button used to close the keyboard -->
     <string name="close_the_keyboard"><font size="17"><b>关闭键盘\n</b></font><font size="3">\n</font>按返回键。</string>
     <!-- appears above image showing how to use touch and hold -->
-    <string name="touch_and_hold"><font size="17"><b>触摸 \u0026 长按选项\n</b></font><font size="3">\n</font>访问标点和重音。</string>
+    <string name="touch_and_hold"><font size="17"><b>轻触并按住按键以查看选项\n</b></font><font size="3">\n</font>输入标点和重音符号。</string>
     <!-- appears above image showing how to access keyboard settings -->
-    <string name="keyboard_settings"><font size="17"><b>键盘设置\n</b></font><font size="3">\n</font>触摸 \u0026 按住 <b>\?123\</b> 键。</string>
+    <string name="keyboard_settings"><font size="17"><b>键盘设置\n</b></font><font size="3">\n</font>轻触并按住 <b>?123</b> 键。</string>
     <!-- popular web domains for the locale - most popular, displayed on the keyboard -->
     <string name="popular_domain_0">".com"</string>
     <!-- popular web domains for the locale - item 1, displayed in the popup -->
@@ -234,11 +233,11 @@
     <!-- popular web domains for the locale - item 4, displayed in the popup -->
     <string name="popular_domain_4">".edu"</string>
     <!-- Menu item for launching Input method picker -->
-    <string name="selectInputMethod">选择输入方式</string>
+    <string name="selectInputMethod">选择输入法</string>
     <!-- Title for input language selection screen -->
-    <string name="language_selection_title">输入语言:</string>
+    <string name="language_selection_title">输入语言</string>
     <!-- Title summary for input language selection screen -->
-    <string name="language_selection_summary">在空格栏上滑动手指以更改语言</string>
+    <string name="language_selection_summary">滑动空格键以切换语言</string>
     <!-- Add to dictionary hint -->
     <string name="hint_add_to_dictionary">\u2190 再次触摸以保存</string>
     <!-- Inform the user that a particular language has an available dictionary -->
@@ -246,9 +245,9 @@
     <!-- Preferences item for enabling to send user statistics to Google -->
     <string name="prefs_enable_log">启用用户反馈</string>
     <!-- Description for enabling to send user statistics to Google -->
-    <string name="prefs_description_log">通过自动向Google发送使用情况统计数据和崩溃报告来帮助改进此输入方法编辑器。</string>
+    <string name="prefs_description_log">通过自动向 Google 发送输入法编辑器使用统计信息，帮助改进此输入法。</string>
     <!-- Preferences item for enabling to correct suggestions by touching words you have typed -->
-    <string name="prefs_enable_recorrection">触摸以改正单词</string>
+    <string name="prefs_enable_recorrection">轻触以修正字词</string>
     <!-- The summary for the preferences item for enabling to correct suggestions by touching words you have typed -->
     <string name="prefs_enable_recorrection_summary">触摸输入的单词来修正这些单词</string>
     <!-- Description for keyboard theme switcher -->
