@@ -73,6 +73,15 @@ namespace keepass2android
     }
     public static string BuildOtpString(string entryTitle, string userName, string secret, string totpLength, string timeStep, TotpEncoding encoding, int algorithm)
     {
+      // A complete URI (e.g. from the backup of another app) is stored as is, like a scanned QR code.
+      if (secret.Trim().StartsWith("otpauth://"))
+        return secret.Trim();
+
+      if (string.IsNullOrWhiteSpace(totpLength))
+        totpLength = "6";
+      if (string.IsNullOrWhiteSpace(timeStep))
+        timeStep = "30";
+
       string entryEncoded = string.IsNullOrWhiteSpace(entryTitle)
           ? "Keepass2Android"
           : System.Uri.EscapeUriString(entryTitle);
