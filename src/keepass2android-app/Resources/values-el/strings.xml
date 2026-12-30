@@ -105,6 +105,7 @@
   <string name="fingerprint_success">Επιτυχής βιομετρική αυθεντικοποίηση</string>
   <string name="fingerprint_os_error">Η βιομετρική αυθεντικοποίηση απαιτεί Android 6.0 τουλάχιστον.</string>
   <string name="fingerprint_hardware_error">Δεν ανιχνεύτηκε βιομετρική συσκευή.</string>
+  <string name="fingerprint_weak_only">Καμιά βιομετρική μέθοδος που επί του παρόντος μετρά ως ισχυρή (Κλάση 3) δεν είναι διαθέσιμη σε αυτή τη συσκευή. Το βιομετρικό ξεκλείδωμα απαιτεί ισχυρές βιομετρικές μεθόδους. Ασθενείς βιομετρικές μέθοδοι, όπως το ξεκλείδωμα προσώπου με κάμερα, δεν μπορούν να χρησιμοποιηθούν.</string>
   <string name="fingerprint_no_enrolled">Δεν έχει ρυθμιστεί βιομετρική αυθεντικοποίηση σε αυτή τη συσκευή. Πηγαίνετε πρώτα στις ρυθμίσεις συστήματος.</string>
   <string name="disable_fingerprint_unlock">Απενεργοποίηση βιομετρικού ξεκλειδώματος</string>
   <string name="enable_fingerprint_unlock">Ενεργοποίηση πλήρους βιομετρικού ξεκλειδώματος</string>
@@ -112,6 +113,7 @@
   <string name="password_based_quick_unlock_not_available">Το QuickUnlock βασισμένο σε συνθηματικό δεν είναι διαθέσιμο.</string>
   <string name="password_based_quick_unlock_not_available_text">Το QuickUnlock που χρησιμοποιεί ένα τμήμα του συνθηματικού έχει αποκλειστεί, επειδή το κλείδωμα οθόνης είναι απενεργοποιημένο στη συσκευή σας. Αυτό σας προστατεύει σε περίπτωση που κάποιος σας παρακολουθεί όταν εισάγετε το QuickUnlock.</string>
   <string name="fingerprint_unlock_failed">Αποτυχία βιομετρικού ξεκλειδώματος. Το κλειδί αποκρυπτογράφησης ακυρώθηκε από το Android. Αυτό συμβαίνει συνήθως αν αλλάξει η βιομετρική αυθεντικοποίηση ή οι ρυθμίσεις ασφάλειας. </string>
+  <string name="fingerprint_key_unavailable">Το βιομετρικό ξεκλείδωμα απενεργοποιήθηκε: το κλειδί που είναι αποθηκευμένο για αυτό δεν είναι πλέον διαθέσιμο. Αυτό μπορεί να συμβεί μετά από αλλαγή συσκευής, επαναφορά αντιγράφου ασφαλείας, προσθήκη δακτυλικού αποτυπώματος ή αλλαγή στις ρυθμίσεις ασφαλείας. </string>
   <string name="fingerprint_disabled_wrong_masterkey">Το ξεκλείδωμα της βάσης δεδομένων απέτυχε: άκυρο σύνθετο κλειδί. Το βιομετρικό ξεκλείδωμα απενεργοποιήθηκε επειδή το αποθηκευμένο πρωτεύον συνθηματικό δεν είναι πλέον έγκυρο. </string>
   <string name="fingerprint_reenable">Ενεργοποιήστε ξανά το βιομετρικό ξεκλείδωμα για το νέο πρωτεύον συνθηματικό.</string>
   <string name="fingerprint_reenable2">Ξεκλειδώστε με το συνθηματικό και μετά ενεργοποιήστε εκ νέου το βιομετρικό ξεκλείδωμα στις ρυθμίσεις της βάσης δεδομένων.</string>
@@ -188,10 +190,12 @@
   <string name="loading_database">Φόρτωση βάσης δεδομένων…</string>
   <string name="lowercase">Πεζά</string>
   <string name="MaskedPassword">*****</string>
-  <string name="maskpass_title">Μάσκα συνθηματικού</string>
-  <string name="maskpass_summary">Απόκρυψη συνθηματικών από προεπιλογή</string>
+  <string name="maskpass_title">Μάσκα στο συνθηματικό</string>
+  <string name="maskpass_summary">Απόκρυψη  των χαρακτήρων των συνθηματικών από προεπιλογή</string>
   <string name="masktotp_title">Μάσκα στο πεδίο TOTP</string>
   <string name="masktotp_summary">Απόκρυψη του πεδίου TOTP εξ ορισμού</string>
+  <string name="masknotes_title">Μάσκα στο πεδίο σημειώσεων</string>
+  <string name="masknotes_summary">Απόκρυψη πεδίου σημειώσεων από προεπιλογή</string>
   <string name="NoAutofillDisabling_title">Χωρίς επιλογή για απενεργοποίηση της αυτόματης συμπλήρωσης</string>
   <string name="NoAutofillDisabling_summary">Εάν ενεργοποιηθεί, η εφαρμογή δεν θα προβάλει την επιλογή που απενεργοποιεί την αυτόματη συμπλήρωση για συγκεκριμένες εγγραφές.</string>
   <string name="menu_about">Πληροφορίες</string>
@@ -478,6 +482,17 @@
   <string name="AskOverwriteBinary_yes">Αντικατάσταση</string>
   <string name="AskOverwriteBinary_no">Μετονομασία</string>
   <string name="AttachFailed">Απέτυχε η προσθήκη του συνημμένου αρχείου.</string>
+  <string name="shared_file_title">Κοινοποίηση αρχείου</string>
+  <string name="shared_file_message">Τι θέλετε να κάνετε με το %1$s;</string>
+  <string name="shared_file_not_a_database">Αυτό το αρχείο δεν μοιάζει με βάση δεδομένων του KeePass.</string>
+  <string name="shared_file_open_as_database">Άνοιγμα ως βάση δεδομένων</string>
+  <string name="shared_file_attach_to_entry">Επισύναψη στην καταχώριση</string>
+  <string name="attach_file_info">Άνοιγμα μιας υπάρχουσας καταχώρισης ή προσθήκη μιας νέας καταχώρισης για επισύναψη \"%1$s\".</string>
+  <string name="attach_file_dialog_title">Επισύναψη αρχείου</string>
+  <string name="attach_file_button">Επισύναψη</string>
+  <string name="attach_file_name_hint">Όνομα συνημμένου</string>
+  <string name="attach_file_name_exists">Υπάρχει ήδη συνημμένο με αυτό το όνομα.</string>
+  <string name="attach_file_done">Επισύναψη του %1$s σε %2$s.</string>
   <string name="RecycleBin">Κάδος ανακύκλωσης</string>
   <string name="AskDeletePermanentlyEntry">Θέλετε να διαγράψετε οριστικά αυτή την καταχώριση; Πατήστε όχι για ανακύκλωση.</string>
   <string name="AskDeletePermanentlyGroup">Θέλετε να διαγράψετε οριστικά αυτή την ομάδα; Πατήστε όχι για ανακύκλωση.</string>
@@ -543,7 +558,26 @@
   <string name="donate_missedbday_question">Ω, χάσατε τα γενέθλιά μου στις 10η Μαΐου! Αν σας αρέσει αυτή η εφαρμογή, γιατί δεν μου στέλνετε ένα μικρό δώρο γενεθλίων; Δεν είναι ακόμη πολύ αργά για να με κάνετε ευτυχισμένο! :-)</string>
   <string name="ok_donate">Πείτε μου περισσότερα!</string>
   <string name="no_thanks">Όχι, δεν το συμπαθώ τόσο πολύ</string>
+  <string name="donate_title">Δωρεά για το Keepass2Android</string>
+  <string name="donate_author_description">Καρλσρούη, Γερμανία\nΧομπίστας προγραμματιστής</string>
+  <string name="donate_open_source_info">Το Keepass2Android είναι δωρεάν λογισμικό ανοικτού κώδικα (GPLv3), χωρίς διαφημίσεις και χωρίς πληρωμένες λειτουργίες. Το αναπτύσσω στον ελεύθερο χρόνο μου – αν το βρείτε χρήσιμο, μια δωρεά με βοηθά να συνεχίσω. Ευχαριστώ!</string>
+  <string name="donate_intro">Αν με συναντούσατε στο δρόμο, θα με καλούσατε για μια μπύρα; Γιατί να μην το κάνετε αυτό ηλεκτρονικά;</string>
+  <string name="donate_intro2">Θεωρείς ότι δεν θα έπρεπε να προγραμματίζω και να πίνω μπύρα; Τι θα έλεγες για ένα αναψυκτικό και πατατάκια;</string>
+  <string name="donate_oktoberfest_beer">Μπύρα στο Oktoberfest</string>
+  <string name="donate_small_beer">Μικρή μπύρα</string>
+  <string name="donate_coke">Αναψυκτικό και πατατάκια</string>
+  <string name="donate_product_with_price">%1$s (%2$s)</string>
+  <string name="donate_other_amount">Ή επιλέξτε ένα ποσό (μία φορά):</string>
   <!-- %1$s (label) is not shown, only the price -->
+  <string name="donate_amount_price">%2$s</string>
+  <string name="donate_yearly">Ετησίως</string>
+  <string name="donate_one_time">Εφάπαξ</string>
+  <string name="donate_product_yearly_with_price">%1$s κάθε χρόνο (%2$s ανά έτος)</string>
+  <string name="donate_subscription_active">%1$s κάθε χρόνο: ενεργό, ευχαριστούμε! Πατήστε για να διαχειριστείτε.</string>
+  <string name="donate_thank_you">Σας ευχαριστώ πολύ :-) Ξέρετε ότι μπορείτε να κρύψετε την επιλογή δωρεάς στις ρυθμίσεις οθόνης; Αν είναι γκριζαρισμένο, παρακαλώ συνεχίστε να χρησιμοποιείτε το Keepass2Android για λίγο μέχρι να ενεργοποιηθεί.</string>
+  <string name="donate_pending">Ευχαριστώ! Η δωρεά σας θα ολοκληρωθεί μόλις ολοκληρωθεί η πληρωμή.</string>
+  <string name="donate_billing_unavailable">Δωρεές μέσω του Google Play προς το παρόν δεν είναι διαθέσιμες: %1$s</string>
+  <string name="donate_failed">Η δωρεά δεν μπόρεσε να ολοκληρωθεί: %1$s</string>
   <string name="enter_http_login_title">Εισαγωγή δεδομένων WebDav:</string>
   <string name="enter_smb_login_title">Εισάγετε δεδομένα σύνδεσης Samba:</string>
   <string name="hint_http_url">Διεύθυνση φακέλου ή αρχείο (πχ mycloud.me.com/webdav/)</string>
@@ -650,6 +684,7 @@
   <string name="TrayTotp_SettingsField_title">Όνομα πεδίου στις ρυθμίσεις TOTP</string>
   <string name="TrayTotp_SettingsField_summary">Εισάγετε όνομα πεδίου από ρυθμίσεις TrayTotp.</string>
   <string name="TrayTotp_prefs">TrayTotp</string>
+  <string name="Passkey_prefs">Ρυθμίσεις κλειδιού πρόσβασης</string>
   <string name="DebugLog_prefs_prefs">Αρχείο καταγραφών για αποσφαλμάτωση</string>
   <string name="DebugLog_title">Χρήση αρχείου καταγραφών</string>
   <string name="FtpDebug_title">Καταγραφή σφαλμάτων FTP/SFTP</string>
@@ -772,6 +807,26 @@
   <string name="webdav_chunked_upload_size_summary">Μέγεθος κομματιών κατά τη μεταφόρτωση σε διακομιστές WebDav σε bytes.</string>
   <string name="cleartextTrafficPermitted_title">Να επιτρέπεται η διακίνηση μη κρυπτογραφημένου κειμένου στο WebDav</string>
   <string name="cleartextTrafficPermitted_summary">Οι συνδέσεις HTTP δεν είναι ασφαλείς. Ενεργοποιήστε αυτήν την επιλογή μόνο αν έχετε άλλα μέτρα ασφαλείας.</string>
+  <string-array name="ChangeLog_1_17_net">
+    <item>Sftp: προσπάθεια σύνδεσης σε κάθε διεύθυνση που αντιστοιχεί σε ένα τομέα (domain)</item>
+    <item>Υλοποίηση hashcash ώστε να λειτουργεί πάλι η σύνδεση με το Mega</item>
+  </string-array>
+  <string-array name="ChangeLog_1_17">
+    <item>Βελτιωμένοι δείκτες προόδου κατά τον συγχρονισμό στο παρασκήνιο.</item>
+    <item>Διόρθωση σφαλμάτων για τη διάταξη πληκτρολογίου σε ορισμένες συσκευές</item>
+    <item>Προσθήκη του προθέματος https στα URL των καταχωρημένων κλειδιών πρόσβασης</item>
+    <item>Επιτρέπει απόκρυψη του πεδίου σημειώσεων (δείτε Ρυθμίσεις)</item>
+    <item>Ενεργοποιημένη γρήγορη κύλιση στην προβολή ομάδας</item>
+    <item>Βελτιωμένα μηνύματα για τα σφάλματα βιομετρικού ξεκλειδώματος</item>
+    <item>Προστέθηκε υποστήριξη για ισχυρότερες μεθόδους κρυπτογράφησης με κλειδιά πρόσβασης</item>
+    <item>Προστέθηκε υποστήριξη για χρώματα Material You</item>
+  </string-array>
+  <string-array name="ChangeLog_1_16">
+    <item>Προστέθηκε υποστήριξη για κλειδιά πρόσβασης (Android 14 και πάνω) 🎉. Για να ξεκινήσετε, ανοίξτε Ρυθμίσεις - Εφαρμογή - Ρυθμίσεις κλειδιών πρόσβασης.</item>
+    <item>Αλλαγή σε χρέωση Google-Play για δωρεές (για παραλλαγές που δημοσιεύονται στο Google Play), όπως ζητήθηκε από την Google</item>
+    <item>Προστέθηκε δυνατότητα λήψης φωτογραφιών</item>
+    <item>Βελτιωμένη συμβατότητα με Talkback</item>
+  </string-array>
   <string-array name="ChangeLog_1_15_net">
     <item>Ενημέρωση σε Target SDK έκδοση 36</item>
     <item>Βελτιώσεις στο χειρισμό URL για WebDav με μη-ASCII χαρακτήρες</item>
@@ -1156,6 +1211,7 @@
     * πιθανώς εισήγαγε νέα σφάλματα :-)
   </string>
   <string name="ChangeLog_keptDonate">Εκτεταμένη δυνατότητα προσφοράς μπύρας ή κάτι άλλου</string>
+  <string name="ChangeLog_tryInAppDonation">Δοκίμασε τη νέα επιλογή δωρεάς εντός εφαρμογής!</string>
   <string name="ChangeLog_0_7">Έκδοση 0.7\n
 * Increased loading speed: key transformations now 10x faster!\n
 * Added Keepass2Android soft-keyboard: Switch to this keyboard for entering credentials. Shields you from clipboard-based password sniffers (disable old clipboard notifications in the options)\n
@@ -1200,6 +1256,8 @@ Initial public release
     <item>Ρυθμίσεις συστήματος</item>
   </string-array>
   <string name="design_title">Θέμα</string>
+  <string name="use_dynamic_colors_title">Χρησιμοποιήστε χρώματα Material You</string>
+  <string name="use_dynamic_colors_summary">Χρησιμοποιήστε τα χρώματα της ταπετσαρίας σας</string>
   <string-array name="ftp_encryption_modes">
     <item>Χωρίς κρυπτογράφηση (FTP)</item>
     <item>Έμμεση κρυπρογράφηση (FTP πάνω από TLS, FTPS)</item>
@@ -1302,6 +1360,12 @@ Initial public release
   <string name="pref_enable_periodic_background_sync_summary">Αν ενεργοποιηθεί, η εφαρμογή θα συγχρονίζει περιοδικά τις ξεκλείδωτες βάσεις δεδομένων. Αυτό σέβεται τις ρυθμίσεις σύνδεσης δικτύου από πάνω.</string>
   <string name="pref_periodic_background_sync_interval_title">Χρονικό διάστημα για περιοδικό συγχρονισμό στο παρασκήνιο</string>
   <string name="pref_periodic_background_sync_interval_summary">Ορίστε το διάστημα για συγχρονισμό στο παρασκήνιο σε λεπτά.</string>
+  <string name="credential_provider_service_subtitle">Συνθηματικά και κλειδιά πρόσβασης</string>
+  <string name="credential_provider_password_creation_description">Αποθήκευση συνθηματικού σε νέα καταχώριση</string>
+  <string name="credential_provider_locked_database_description">Η βάση δεδομένων είναι κλειδωμένη. Πατήστε για ξεκλείδωμα.</string>
+  <string name="credential_provider_passkey_creation_description">Αποθήκευση κλειδιού πρόσβασης</string>
+  <string name="passkey_entry_title">Κλειδί πρόσβασης για %1$s</string>
+  <string name="passkey_unknown_username">Άγνωστο</string>
   <string name="open_app_name">Άνοιγμα %1$s</string>
   <string name="manage_credentials"></string>
   <!-- Passkey Settings Screen -->
@@ -1311,8 +1375,22 @@ Initial public release
   <string name="passkeys_uv_setting_change_subtitle">Επιβεβαιώστε την ταυτότητά σας για να αλλάξετε αυτή τη ρύθμιση.</string>
   <!-- Passkey Backup Settings -->
   <string name="passkeys_backup_eligibility_title">Επιτρέπεται ο συγχρονισμός των κλειδιών πρόσβασης</string>
+  <string name="passkeys_backup_eligibility_summary">Εμφανίζει τις ιστοσελίδες όπου τα συνθηματικά μπορεί να αντιγραφούν σε άλλες συσκευές, π.χ. συγχρονίζοντας τη βάση δεδομένων σας. Ορισμένες ιστοσελίδες αντιμετωπίζουν τέτοια συνθηματικά διαφορετικά.</string>
+  <string name="passkeys_backup_state_title">Αναφορά κλειδιών πρόσβασης ως συγχρονισμένα</string>
+  <string name="passkeys_backup_state_summary">Εμφανίζει τις ιστοσελίδες όπου τα κλειδιά πρόσβασης αποθηκεύονται ή συγχρονίζονται με άλλες συσκευές. Ενεργοποιήστε αν συγχρονίσετε ή δημιουργήσετε αντίγραφα ασφαλείας της βάσης δεδομένων σας.</string>
   <!-- Passkey User Verification -->
+  <string name="passkeys_force_user_verification_when_preferred_title">Επιβολή επαλήθευσης χρήστη όταν προτιμάτε</string>
+  <string name="passkeys_force_user_verification_when_preferred_summary">Όταν ένας ιστότοπος ζητά \"προτιμώμενη\" επαλήθευση του χρήστη, εξακολουθεί να απαιτεί βιομετρικό κλειδί ή κλειδί συσκευής πριν από τη χρήση κλειδιού πρόσβασης.</string>
+  <string name="passkeys_force_uv_not_available">Αυτή η επιλογή απαιτεί ένα κλείδωμα οθόνης (PIN, μοτίβο, συνθηματικό) ή ένα ισχυρό βιομετρικό κλείδωμα σε αυτή τη συσκευή. Χωρίς αυτό, τα κλειδιά πρόσβασης δεν μπορούν πλέον να χρησιμοποιηθούν. Παρακαλώ ρυθμίστε πρώτα το κλείδωμα οθόνης.</string>
+  <string name="passkey_user_verification_required_title">Απαιτείται επαλήθευση χρήστη</string>
+  <string name="passkey_user_verification_required_description">Επιβεβαιώστε την ταυτότητά σας για να αλλάξετε αυτό το κλειδί πρόσβασης.</string>
   <!-- Passkey trusted (privileged) browsers -->
+  <string name="pref_passkeys_browsers_category_title">Προγράμματα περιήγησης</string>
+  <string name="passkeys_enable_provider_title">Χρήση ως πάροχος κλειδιού πρόσβασης</string>
+  <string name="passkeys_enable_provider_summary">Ανοίγει τις ρυθμίσεις Android για συνθηματικά και κλειδιά πρόσβασης, όπου μπορείτε να ενεργοποιήσετε το Keepass2Android.</string>
+  <string name="passkeys_provider_enabled_summary">Το Keepass2Android είναι ενεργοποιημένο για συνθηματικά και κλειδιά πρόσβασης. Πατήστε για να ανοίξετε τις ρυθμίσεις του Android.</string>
+  <string name="passkeys_provider_not_enabled_summary">Δεν είναι ενεργοποιημένο. Πατήστε για να ανοίξετε τις ρυθμίσεις του Android για συνθηματικά και κλειδιά πρόσβασης και επιλέξτε το Keepass2Android ως προτιμώμενη υπηρεσία. Αν είναι ήδη επιλεγμένο, επιλέξτε πρώτα το \"Κανένα\" και στη συνέχεια το Keepass2Android ξανά.</string>
+  <string name="passkey_provider_hint">Το Keepass2Android υποστηρίζει τώρα κλειδιά πρόσβασης, αλλά δεν είναι ακόμα ενεργοποιημένο ως πάροχος κλειδιών πρόσβασης. Ανοίξτε τις ρυθμίσεις του Android και επιλέξτε το Keepass2Android ως προτιμώμενη υπηρεσία. Αν είναι ήδη επιλεγμένο, επιλέξτε πρώτα το \"Κανένα\" και στη συνέχεια το Keepass2Android ξανά.</string>
   <string name="passkey_provider_enable">Άνοιγμα ρυθμίσεων</string>
   <string name="chrome_autofill_hint_title">Χρήση του Keepass2Android στο Chrome</string>
   <string name="chrome_autofill_hint">Το Chrome έχει οριστεί να συμπληρώνει τους κωδικούς πρόσβασης με τον Google Password Manager. Για να χρησιμοποιήσετε το Keepass2Android στο Chrome, ανοίξτε τις ρυθμίσεις του Chrome και επιλέξτε \"Αυτόματη συμπλήρωση χρησιμοποιώντας άλλη υπηρεσία\".</string>
@@ -1322,6 +1400,7 @@ Initial public release
   <string name="passkeys_privileged_apps_none">Δεν υπάρχουν εγκατεστημένα προγράμματα περιήγησης που δεν είναι ήδη στην ενσωματωμένη λίστα.</string>
   <string name="passkeys_privileged_apps_not_installed">%1$s (δεν έχει εγκατασταθεί)</string>
   <string name="passkey_unknown_browser_title">Άγνωστο πρόγραμμα περιήγησης</string>
+  <string name="passkey_unknown_browser_message">Το %1$s (%2$s) θέλει να χρησιμοποιήσει ένα κλειδί πρόσβασης για μια ιστοσελίδα, αλλά δεν είναι στη λίστα των γνωστών προγραμμάτων περιήγησης.\n\nΕμπιστευτείτε αυτό το πρόγραμμα περιήγησης μόνον αν είστε σίγουροι ότι είναι αξιόπιστο: ένα έμπιστο πρόγραμμα περιήγησης μπορεί να χρησιμοποιήσει τα κλειδιά πρόσβασής σας για οποιαδήποτε ιστοσελίδα.\n\nπιστοποιητικό υπογραφής (SHA-256):\n%3$s</string>
   <string name="passkey_unknown_browser_add">Έμπιστο πρόγραμμα περιήγησης</string>
   <string name="passkey_request_interrupted">Το αίτημα διακόπηκε. Παρακαλώ δοκιμάστε ξανά.</string>
   <string name="passkey_create_failed">Δεν ήταν δυνατή η καταχώριση του κλειδιού πρόσβασης. Η εγγραφή αποθηκεύτηκε στη βάση δεδομένων, αλλά δεν θα λειτουργεί. Μπορείτε να τη διαγράψετε.</string>
@@ -1329,7 +1408,7 @@ Initial public release
   <string name="credential_provider_no_match_open_database">Δεν υπάρχει κατάλληλο κλειδί πρόσβασης. Άνοιγμα άλλης βάσης δεδομένων</string>
   <string name="passkey_group_not_searchable">Το κλειδί πρόσβασης αποθηκεύτηκε στην ομάδα \"%1$s\", όπου η αναζήτηση είναι απενεργοποιημένη. Το %2$s δεν θα το προσφέρει για σύνδεση, μέχρι να το μετακινήσετε σε άλλη ομάδα.</string>
   <string name="passkey_already_registered">Ένα κλειδί πρόσβασης για αυτόν τον λογαριασμό είναι ήδη αποθηκευμένο στο %1$s.</string>
-  <string name="credential_provider_entry_not_found">Η εγγραφή δεν βρέθηκε. Ξεκλειδώστε τη βάση δεδομένων που την περιέχει και προσπαθήστε ξανά.</string>
+  <string name="credential_provider_entry_not_found">Η καταχώριση δεν βρέθηκε. Ξεκλειδώστε τη βάση δεδομένων που την περιέχει και προσπαθήστε ξανά.</string>
   <string name="passkey_app_not_linked">Το %1$s δεν επιτρέπεται να χρησιμοποιεί κλειδιά πρόσβασης για το %2$s: η ιστοσελίδα δεν αναφέρει αυτή την εφαρμογή ως μία από τις εφαρμογές της.</string>
   <string name="passkey_app_unverified_title">Δεν ήταν δυνατή η επαλήθευση της εφαρμογής</string>
   <string name="passkey_app_unverified_message">Το Keepass2Android δεν μπόρεσε να ελέγξει αν επιτρέπεται η χρήση %1$s (%2$s) για το %3$s, επειδή η λίστα εφαρμογών της ιστοσελίδας δεν μπόρεσε να φορτωθεί.\n\nΣυνεχίστε μόνο αν εμπιστεύεστε αυτήν την εφαρμογή. Θα γίνει ξανά έλεγχος την επόμενη φορά.</string>
