@@ -105,11 +105,9 @@ public class Kp2aDialog extends Activity {
         listview.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int item, long l) {
-                Log.d("KP2AK", "clicked item: " + items.get(item).key);
 
                 if (items.get(item).value.startsWith("KP2ASPECIAL")) {
                     //change entry
-                    Log.d("KP2AK", "clicked item: " + items.get(item).value);
 
                     String packageName = getApplicationContext().getPackageName();
                     Intent startKp2aIntent = getPackageManager().getLaunchIntentForPackage(packageName);

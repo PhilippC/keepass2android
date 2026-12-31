@@ -789,13 +789,11 @@ public class KP2AKeyboard extends InputMethodService
 				SharedPreferences prefs = getApplicationContext().getSharedPreferences(KP2A_SAVED_FIELD_HINTS, MODE_PRIVATE);
 				
 				String key = editorInfo.packageName+"/"+keepass2android.kbbridge.KeyboardData.entryId+"/"+editorInfo.hintText;
-				Log.d("KP2AK", "looking up saved field hint for "+key);
 				
 				String savedKey = prefs.getString(key, "");
 				
 				if ("".equals(savedKey) == false)
 				{
-					Log.d("KP2AK","Found field "+savedKey);
 					if (commitTextForKey(editorInfo, savedKey))
 						return true;
 				}
@@ -1008,12 +1006,6 @@ public class KP2AKeyboard extends InputMethodService
 
     @Override
     public void onDisplayCompletions(CompletionInfo[] completions) {
-        if (DEBUG) {
-            Log.i("foo", "Received completions:");
-            for (int i=0; i<(completions != null ? completions.length : 0); i++) {
-                Log.i("foo", "  #" + i + ": " + completions[i]);
-            }
-        }
         if (mCompletionOn) {
             mCompletions = completions;
             if (completions == null) {
